@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Mod economia: le merci in magazzino, in una seconda riga di contatori sotto le materie prime. -->
+<object name="economiaContatori" size="0 37 470 115" z="40">
+	<action on="Tick">economiaAggiornaContatori();</action>
+
+	<object name="economiaFascia" size="0 0 100% 100%" hidden="true">
+		<object type="image" size="0 0 100% 100%" sprite="EcoScheda" ghost="true"/>
+		<object name="economiaBottone_pane" size="4 0 78 38" type="button" style="resourceCounter" tooltip_style="sessionToolTip">
+			<action on="Press">economiaMostraCitta();</action>
+			<object size="2 1 36 35" type="image" sprite="stretched:session/icons/merci/pane.png" ghost="true"/>
+			<object name="economiaConta_pane" size="38 3 74 21" type="text" style="resourceText" ghost="true"/>
+			<object name="economiaContaSotto_pane" size="38 19 74 37" type="text" style="gathererCounts" ghost="true"/>
+		</object>
+		<object name="economiaBottone_attrezzi" size="82 0 156 38" type="button" style="resourceCounter" tooltip_style="sessionToolTip">
+			<action on="Press">economiaMostraCitta();</action>
+			<object size="2 1 36 35" type="image" sprite="stretched:session/icons/merci/attrezzi.png" ghost="true"/>
+			<object name="economiaConta_attrezzi" size="38 3 74 21" type="text" style="resourceText" ghost="true"/>
+			<object name="economiaContaSotto_attrezzi" size="38 19 74 37" type="text" style="gathererCounts" ghost="true"/>
+		</object>
+		<object name="economiaBottone_spade" size="160 0 234 38" type="button" style="resourceCounter" tooltip_style="sessionToolTip">
+			<action on="Press">economiaMostraCitta();</action>
+			<object size="2 1 36 35" type="image" sprite="stretched:session/icons/merci/spade.png" ghost="true"/>
+			<object name="economiaConta_spade" size="38 3 74 21" type="text" style="resourceText" ghost="true"/>
+			<object name="economiaContaSotto_spade" size="38 19 74 37" type="text" style="gathererCounts" ghost="true"/>
+		</object>
+		<object name="economiaBottone_scudi" size="238 0 312 38" type="button" style="resourceCounter" tooltip_style="sessionToolTip">
+			<action on="Press">economiaMostraCitta();</action>
+			<object size="2 1 36 35" type="image" sprite="stretched:session/icons/merci/scudi.png" ghost="true"/>
+			<object name="economiaConta_scudi" size="38 3 74 21" type="text" style="resourceText" ghost="true"/>
+			<object name="economiaContaSotto_scudi" size="38 19 74 37" type="text" style="gathererCounts" ghost="true"/>
+		</object>
+		<object name="economiaBottone_archi" size="316 0 390 38" type="button" style="resourceCounter" tooltip_style="sessionToolTip">
+			<action on="Press">economiaMostraCitta();</action>
+			<object size="2 1 36 35" type="image" sprite="stretched:session/icons/merci/archi.png" ghost="true"/>
+			<object name="economiaConta_archi" size="38 3 74 21" type="text" style="resourceText" ghost="true"/>
+			<object name="economiaContaSotto_archi" size="38 19 74 37" type="text" style="gathererCounts" ghost="true"/>
+		</object>
+		<object name="economiaBottone_vino" size="4 40 78 78" type="button" style="resourceCounter" tooltip_style="sessionToolTip">
+			<action on="Press">economiaMostraCitta();</action>
+			<object size="2 1 36 35" type="image" sprite="stretched:session/icons/merci/vino.png" ghost="true"/>
+			<object name="economiaConta_vino" size="38 3 74 21" type="text" style="resourceText" ghost="true"/>
+			<object name="economiaContaSotto_vino" size="38 19 74 37" type="text" style="gathererCounts" ghost="true"/>
+		</object>
+		<object name="economiaBottone_ceramiche" size="82 40 156 78" type="button" style="resourceCounter" tooltip_style="sessionToolTip">
+			<action on="Press">economiaMostraCitta();</action>
+			<object size="2 1 36 35" type="image" sprite="stretched:session/icons/merci/ceramiche.png" ghost="true"/>
+			<object name="economiaConta_ceramiche" size="38 3 74 21" type="text" style="resourceText" ghost="true"/>
+			<object name="economiaContaSotto_ceramiche" size="38 19 74 37" type="text" style="gathererCounts" ghost="true"/>
+		</object>
+		<object name="economiaBottone_medicine" size="160 40 234 78" type="button" style="resourceCounter" tooltip_style="sessionToolTip">
+			<action on="Press">economiaMostraCitta();</action>
+			<object size="2 1 36 35" type="image" sprite="stretched:session/icons/merci/medicine.png" ghost="true"/>
+			<object name="economiaConta_medicine" size="38 3 74 21" type="text" style="resourceText" ghost="true"/>
+			<object name="economiaContaSotto_medicine" size="38 19 74 37" type="text" style="gathererCounts" ghost="true"/>
+		</object>
+		<object name="economiaBottone_vestiti" size="238 40 312 78" type="button" style="resourceCounter" tooltip_style="sessionToolTip">
+			<action on="Press">economiaMostraCitta();</action>
+			<object size="2 1 36 35" type="image" sprite="stretched:session/icons/merci/vestiti.png" ghost="true"/>
+			<object name="economiaConta_vestiti" size="38 3 74 21" type="text" style="resourceText" ghost="true"/>
+			<object name="economiaContaSotto_vestiti" size="38 19 74 37" type="text" style="gathererCounts" ghost="true"/>
+		</object>
+		<object name="economiaBottone_gioielli" size="316 40 390 78" type="button" style="resourceCounter" tooltip_style="sessionToolTip">
+			<action on="Press">economiaMostraCitta();</action>
+			<object size="2 1 36 35" type="image" sprite="stretched:session/icons/merci/gioielli.png" ghost="true"/>
+			<object name="economiaConta_gioielli" size="38 3 74 21" type="text" style="resourceText" ghost="true"/>
+			<object name="economiaContaSotto_gioielli" size="38 19 74 37" type="text" style="gathererCounts" ghost="true"/>
+		</object>
+		<object name="economiaBottone_lance" size="394 40 468 78" type="button" style="resourceCounter" tooltip_style="sessionToolTip">
+			<action on="Press">economiaMostraCitta();</action>
+			<object size="2 1 36 35" type="image" sprite="stretched:session/icons/merci/lance.png" ghost="true"/>
+			<object name="economiaConta_lance" size="38 3 74 21" type="text" style="resourceText" ghost="true"/>
+			<object name="economiaContaSotto_lance" size="38 19 74 37" type="text" style="gathererCounts" ghost="true"/>
+		</object>
+		<object type="button" name="economiaTastoCitta" size="396 5 466 33" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip">
+			<translatableAttribute id="caption">City</translatableAttribute>
+			<translatableAttribute id="tooltip">City prices and merchant trips (Alt+R).</translatableAttribute>
+			<action on="Press">economiaMostraCitta();</action>
+		</object>
+	</object>
+</object>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mod economia: il drago. Lo crea un prete (Barter_drago.js): vola, morde (70, cacciatore) e sputa fuoco (fuoco del mod).
+     Aspetto: il drago del gioco (verde), con scheletro aggiunto dal mod. -->
+<Entity parent="template_unit_fauna_wild_passive">
+  <Attack>
+    <Melee>
+      <AttackName>Dragon bite</AttackName>
+      <Damage>
+        <Hack>70</Hack>
+      </Damage>
+      <Bonuses>
+        <BonusMura>
+          <Classes>Structure</Classes>
+          <Multiplier>0.2</Multiplier>
+        </BonusMura>
+      </Bonuses>
+      <MaxRange>14.0</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1100</RepeatTime>
+      <RestrictedClasses datatype="tokens">-Structure -Siege -Ship</RestrictedClasses>
+    </Melee>
+  </Attack>
+  <Footprint replace="">
+    <Circle radius="2.0"/>
+    <Height>3.0</Height>
+  </Footprint>
+  <Health>
+    <Max>800</Max>
+    <DeathType>vanish</DeathType>
+  </Health>
+  <Identity>
+    <GenericName>Hunter dragon</GenericName>
+    <SpecificName>Draco</SpecificName>
+    <Classes datatype="tokens">Dragon</Classes>
+    <Tooltip>Created by a priest: 800 health, fast, bite 70 and fire. Strong against units, weak against walls.</Tooltip>
+    <Icon>economia/drago_cacciatore.png</Icon>
+  </Identity>
+  <Loot>
+    <xp>0</xp>
+  </Loot>
+  <Obstruction>
+    <BlockMovement>false</BlockMovement>
+    <BlockPathfinding>false</BlockPathfinding>
+  </Obstruction>
+  <Position>
+    <Altitude>3.4</Altitude>
+    <Anchor>upright</Anchor>
+    <Floating>true</Floating>
+    <FloatDepth>0</FloatDepth>
+  </Position>
+  <StatusBars>
+    <HeightOffset>9.0</HeightOffset>
+  </StatusBars>
+  <UnitAI>
+    <RoamDistance>30.0</RoamDistance>
+    <RoamTimeMin>3000</RoamTimeMin>
+    <RoamTimeMax>9000</RoamTimeMax>
+    <FeedTimeMin>2000</FeedTimeMin>
+    <FeedTimeMax>8000</FeedTimeMax>
+    <Formations datatype="tokens" replace="">
+      special/formations/null
+      special/formations/line_closed
+      special/formations/line_open
+      special/formations/column_closed
+      special/formations/column_open
+      special/formations/box
+      special/formations/flank
+      special/formations/battle_line
+    </Formations>
+  </UnitAI>
+  <UnitMotion>
+    <WalkSpeed op="mul">2.2</WalkSpeed>
+    <Acceleration op="mul">2.0</Acceleration>
+    <PassabilityClass>unrestricted</PassabilityClass>
+  </UnitMotion>
+  <VisualActor>
+    <Actor>fauna/economia_drago_gioco.xml</Actor>
+  </VisualActor>
+</Entity>

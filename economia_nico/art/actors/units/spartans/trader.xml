@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="Trader Cart">
+      <animations>
+        <animation file="mechanical/trader_cart_idle.dae" name="Idle" speed="80"/>
+        <animation file="mechanical/trader_cart_move.dae" name="Walk" speed="10"/>
+        <animation file="mechanical/trader_cart_move.dae" name="Run" speed="10"/>
+        <animation file="mechanical/trader_cart_idle.dae" name="Death" id="death1" speed="80"/>
+        <animation file="mechanical/trader_cart_idle.dae" name="Death" id="death2" speed="80"/>
+      </animations>
+      <mesh>skeletal/trader_cart.dae</mesh>
+      <props>
+        <prop actor="units/spartans/trader_h.xml" attachpoint="horse"/>
+        <prop actor="units/spartans/trader_r.xml" attachpoint="trader"/>
+      </props>
+      <textures>
+        <texture file="structural/rome_ram.png" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="economia_senzacarico"/>
+    <variant frequency="0" name="economia_carico_food">
+      <props>
+        <prop actor="props/special/eyecandy/food_sack.xml" attachpoint="goodsa"/>
+        <prop actor="props/special/eyecandy/food_sack.xml" attachpoint="goodsb"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_wood">
+      <props>
+        <prop actor="props/special/eyecandy/wood_sm_pile_a.xml" attachpoint="goodsa"/>
+        <prop actor="props/special/eyecandy/wood_sm_pile_a.xml" attachpoint="goodsb"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_stone">
+      <props>
+        <prop actor="props/units/shuttle_stone.xml" attachpoint="goodsa"/>
+        <prop actor="props/units/shuttle_stone.xml" attachpoint="goodsb"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_metal">
+      <props>
+        <prop actor="props/units/shuttle_metal.xml" attachpoint="goodsa"/>
+        <prop actor="props/units/shuttle_metal.xml" attachpoint="goodsb"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_pane">
+      <props>
+        <prop actor="props/economia/cesta_pane.xml" attachpoint="goodsa"/>
+        <prop actor="props/economia/cesta_pane.xml" attachpoint="goodsb"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_attrezzi">
+      <props>
+        <prop actor="props/special/eyecandy/storehouse_tools_heap.xml" attachpoint="goodsa"/>
+        <prop actor="props/special/eyecandy/storehouse_tools_heap.xml" attachpoint="goodsb"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_spada">
+      <props>
+        <prop actor="props/special/eyecandy/sword_heap_03.xml" attachpoint="goodsa"/>
+        <prop actor="props/special/eyecandy/sword_heap_03.xml" attachpoint="goodsb"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_lancia">
+      <props>
+        <prop actor="props/special/eyecandy/treasure_weapons.xml" attachpoint="goodsa"/>
+        <prop actor="props/special/eyecandy/treasure_weapons.xml" attachpoint="goodsb"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_scudo">
+      <props>
+        <prop actor="props/special/eyecandy/tables_weapons_iber_shields.xml" attachpoint="goodsa"/>
+        <prop actor="props/special/eyecandy/tables_weapons_iber_shields.xml" attachpoint="goodsb"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_arco">
+      <props>
+        <prop actor="props/special/eyecandy/treasure_weapons_barrels.xml" attachpoint="goodsa"/>
+        <prop actor="props/special/eyecandy/treasure_weapons_barrels.xml" attachpoint="goodsb"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_vino">
+      <props>
+        <prop actor="props/special/eyecandy/barrel_a.xml" attachpoint="goodsa"/>
+        <prop actor="props/special/eyecandy/barrel_a.xml" attachpoint="goodsb"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_ceramiche">
+      <props>
+        <prop actor="props/special/eyecandy/vase_hele_a.xml" attachpoint="goodsa"/>
+        <prop actor="props/special/eyecandy/vase_hele_a.xml" attachpoint="goodsb"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_medicine">
+      <props>
+        <prop actor="props/special/eyecandy/basket_hele_a.xml" attachpoint="goodsa"/>
+        <prop actor="props/special/eyecandy/basket_hele_a.xml" attachpoint="goodsb"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_vestiti">
+      <props>
+        <prop actor="props/special/eyecandy/box.xml" attachpoint="goodsa"/>
+        <prop actor="props/special/eyecandy/box.xml" attachpoint="goodsb"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_gioielli">
+      <props>
+        <prop actor="props/special/eyecandy/produce_bin_a.xml" attachpoint="goodsa"/>
+        <prop actor="props/special/eyecandy/produce_bin_a.xml" attachpoint="goodsb"/>
+      </props>
+    </variant>
+  </group>
+  <material>player_trans_norm_spec.xml</material>
+</actor>

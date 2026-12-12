@@ -1,0 +1,4 @@
+Code (simulation/ and gui/): GNU General Public License v2 or later, like the code of 0 A.D.
+Text: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+Artwork (art/): CC BY-SA 3.0 unless stated otherwise in CREDITS.md and art/LICENZA.txt.
+0 A.D. belongs to Wildfire Games (https://play0ad.com). This mod is not an official product.

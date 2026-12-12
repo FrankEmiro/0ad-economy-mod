@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<skeletons>
+	<standard_skeleton title="EconomiaDragoOga" id="EconomiaDragoOga">
+		<bone name="drago_base">
+			<bone name="neck1">
+				<bone name="neck2">
+					<bone name="neck3">
+						<bone name="jaw_upper"/>
+						<bone name="jaw_lower"/>
+						<bone name="tongue"/>
+					</bone>
+				</bone>
+			</bone>
+			<bone name="leg_front_shoulder_L">
+				<bone name="leg_front_upper_L">
+					<bone name="leg_front_lower_L">
+						<bone name="leg_front_foot_L"/>
+					</bone>
+				</bone>
+			</bone>
+			<bone name="wing_lower_L">
+				<bone name="wing_upper_L"/>
+			</bone>
+			<bone name="leg_front_shoulder_R">
+				<bone name="leg_front_upper_R">
+					<bone name="leg_front_lower_R">
+						<bone name="leg_front_foot_R"/>
+					</bone>
+				</bone>
+			</bone>
+			<bone name="wing_lower_R">
+				<bone name="wing_upper_R"/>
+			</bone>
+			<bone name="back1">
+				<bone name="back2">
+					<bone name="tail1">
+						<bone name="tail2">
+							<bone name="tail3"/>
+						</bone>
+					</bone>
+				</bone>
+				<bone name="leg_back_hip_L">
+					<bone name="leg_back_upper_L">
+						<bone name="leg_back_lower_L">
+							<bone name="leg_back_foot_L"/>
+						</bone>
+					</bone>
+				</bone>
+				<bone name="leg_back_hip_R">
+					<bone name="leg_back_upper_R">
+						<bone name="leg_back_lower_R">
+							<bone name="leg_back_foot_R"/>
+						</bone>
+					</bone>
+				</bone>
+			</bone>
+		</bone>
+	</standard_skeleton>
+	<skeleton title="EconomiaDragoOga" target="EconomiaDragoOga">
+		<identifier><root>drago_base</root></identifier>
+		<bone name="drago_base"><target>drago_base</target>
+			<bone name="neck1"><target>neck1</target>
+				<bone name="neck2"><target>neck2</target>
+					<bone name="neck3"><target>neck3</target>
+						<bone name="jaw_upper"><target>jaw_upper</target></bone>
+						<bone name="jaw_lower"><target>jaw_lower</target></bone>
+						<bone name="tongue"><target>tongue</target></bone>
+					</bone>
+				</bone>
+			</bone>
+			<bone name="leg_front_shoulder_L"><target>leg_front_shoulder_L</target>
+				<bone name="leg_front_upper_L"><target>leg_front_upper_L</target>
+					<bone name="leg_front_lower_L"><target>leg_front_lower_L</target>
+						<bone name="leg_front_foot_L"><target>leg_front_foot_L</target></bone>
+					</bone>
+				</bone>
+			</bone>
+			<bone name="wing_lower_L"><target>wing_lower_L</target>
+				<bone name="wing_upper_L"><target>wing_upper_L</target></bone>
+			</bone>
+			<bone name="leg_front_shoulder_R"><target>leg_front_shoulder_R</target>
+				<bone name="leg_front_upper_R"><target>leg_front_upper_R</target>
+					<bone name="leg_front_lower_R"><target>leg_front_lower_R</target>
+						<bone name="leg_front_foot_R"><target>leg_front_foot_R</target></bone>
+					</bone>
+				</bone>
+			</bone>
+			<bone name="wing_lower_R"><target>wing_lower_R</target>
+				<bone name="wing_upper_R"><target>wing_upper_R</target></bone>
+			</bone>
+			<bone name="back1"><target>back1</target>
+				<bone name="back2"><target>back2</target>
+					<bone name="tail1"><target>tail1</target>
+						<bone name="tail2"><target>tail2</target>
+							<bone name="tail3"><target>tail3</target></bone>
+						</bone>
+					</bone>
+				</bone>
+				<bone name="leg_back_hip_L"><target>leg_back_hip_L</target>
+					<bone name="leg_back_upper_L"><target>leg_back_upper_L</target>
+						<bone name="leg_back_lower_L"><target>leg_back_lower_L</target>
+							<bone name="leg_back_foot_L"><target>leg_back_foot_L</target></bone>
+						</bone>
+					</bone>
+				</bone>
+				<bone name="leg_back_hip_R"><target>leg_back_hip_R</target>
+					<bone name="leg_back_upper_R"><target>leg_back_upper_R</target>
+						<bone name="leg_back_lower_R"><target>leg_back_lower_R</target>
+							<bone name="leg_back_foot_R"><target>leg_back_foot_R</target></bone>
+						</bone>
+					</bone>
+				</bone>
+			</bone>
+		</bone>
+	</skeleton>
+</skeletons>

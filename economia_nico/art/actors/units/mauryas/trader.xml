@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="100" name="Trader Cart">
+      <animations>
+        <animation file="mechanical/maur_ch_idle.dae" name="Idle" speed="100"/>
+        <animation file="mechanical/maur_ch_move.dae" name="Walk" speed="20"/>
+        <animation file="mechanical/maur_ch_move.dae" name="Run" speed="20"/>
+        <animation file="mechanical/maur_ch_death.dae" name="Death" speed="105"/>
+      </animations>
+      <mesh>skeletal/maur_trader.dae</mesh>
+      <props>
+        <prop actor="fauna/zebu.xml" attachpoint="horseright"/>
+        <prop actor="fauna/zebu.xml" attachpoint="horseleft"/>
+        <prop actor="units/mauryas/trader_r.xml" attachpoint="driver"/>
+        <prop actor="props/units/maur_trader_rein_right.xml" attachpoint="horseleft_rein"/>
+        <prop actor="props/units/maur_trader_rein_left.xml" attachpoint="horseright_rein"/>
+      </props>
+      <textures>
+        <texture file="props/maur_trader.png" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="economia_senzacarico"/>
+    <variant frequency="0" name="economia_carico_food">
+      <props>
+        <prop actor="props/special/eyecandy/food_sack.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_wood">
+      <props>
+        <prop actor="props/special/eyecandy/wood_sm_pile_a.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_stone">
+      <props>
+        <prop actor="props/units/shuttle_stone.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_metal">
+      <props>
+        <prop actor="props/units/shuttle_metal.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_pane">
+      <props>
+        <prop actor="props/economia/cesta_pane.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_attrezzi">
+      <props>
+        <prop actor="props/special/eyecandy/storehouse_tools_heap.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_spada">
+      <props>
+        <prop actor="props/special/eyecandy/sword_heap_03.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_lancia">
+      <props>
+        <prop actor="props/special/eyecandy/treasure_weapons.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_scudo">
+      <props>
+        <prop actor="props/special/eyecandy/tables_weapons_iber_shields.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_arco">
+      <props>
+        <prop actor="props/special/eyecandy/treasure_weapons_barrels.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_vino">
+      <props>
+        <prop actor="props/special/eyecandy/barrel_a.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_ceramiche">
+      <props>
+        <prop actor="props/special/eyecandy/vase_hele_a.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_medicine">
+      <props>
+        <prop actor="props/special/eyecandy/basket_hele_a.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_vestiti">
+      <props>
+        <prop actor="props/special/eyecandy/box.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_gioielli">
+      <props>
+        <prop actor="props/special/eyecandy/produce_bin_a.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+  </group>
+  <material>player_trans_norm_spec.xml</material>
+</actor>

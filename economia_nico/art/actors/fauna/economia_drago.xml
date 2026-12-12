@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mod economia: drago con scheletro (modello OpenGameArt riesportato con Blender: art/skeletons/economia_drago_oga.xml). -->
+<actor version="1">
+  <castshadow/>
+  <float/>
+  <group>
+    <variant frequency="1" name="Base">
+      <mesh>skeletal/economia_drago_oga.dae</mesh>
+      <textures>
+        <texture file="skeletal/economia_drago_oga.png" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <!-- Modo di movimento (bottoni Vola / Cammina): scelto dal codice con SetVariant("economiaDragoModo", ...) -->
+  <group>
+    <variant frequency="1" name="economia_dragovola">
+      <animations>
+        <animation file="economia_drago_volo.dae" name="Idle" speed="25"/>
+        <animation file="economia_drago_volo.dae" name="Walk" speed="30"/>
+        <animation file="economia_drago_volo.dae" name="Run" speed="40"/>
+        <animation file="economia_drago_attack.dae" name="Melee" speed="30"/>
+        <animation file="economia_drago_die.dae" name="Death" speed="30"/>
+      </animations>
+    </variant>
+    <variant frequency="0" name="economia_dragoterra">
+      <animations>
+        <animation file="economia_drago_idle.dae" name="Idle" speed="30"/>
+        <animation file="economia_drago_walk.dae" name="Walk" speed="30"/>
+        <animation file="economia_drago_walk.dae" name="Run" speed="40"/>
+        <animation file="economia_drago_attack.dae" name="Melee" speed="30"/>
+        <animation file="economia_drago_die.dae" name="Death" speed="30"/>
+      </animations>
+    </variant>
+  </group>
+</actor>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mod economia: pezzo decorativo della villa (solo da vedere). -->
+<Entity parent="special/actor">
+  <Ownership/>
+  <VisualActor>
+    <Actor>structures/hellenes/wall_tower.xml</Actor>
+  </VisualActor>
+</Entity>

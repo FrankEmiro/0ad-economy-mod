@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mod economia: la bomba nascosta. Il gioco mostra le entita' con Preview=true solo al loro proprietario (Visibility.js). -->
+<Entity parent="special/actor">
+  <Ownership/>
+  <Visibility>
+    <RetainInFog>true</RetainInFog>
+    <AlwaysVisible>false</AlwaysVisible>
+    <Corpse>false</Corpse>
+    <Preview>true</Preview>
+  </Visibility>
+  <VisualActor>
+    <Actor>props/special/eyecandy/barrel_a.xml</Actor>
+  </VisualActor>
+</Entity>

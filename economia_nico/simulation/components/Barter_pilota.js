@@ -1,0 +1,342 @@
+// Mod economia: pilota automatico della citta'. Il giocatore lo accende sul centro civico e gli da due limiti
+// (lavoratori e guerrieri). Finche' in citta' c'e' un nobile (o il Re), lui la gestisce: fa addestrare uomini nel centro civico
+// fino ai limiti, apre le botteghe, costruisce mercato, fucina e case, manda i disoccupati al lavoro (anche nelle miniere).
+// Il giocatore lo spegne quando vuole. Tutto avviene nella simulazione (uguale su tutti i computer, niente Math.random).
+
+Barter.prototype.economiaPilotaDati = {
+	"lavoratoriInizio": 20,
+	"guerrieriInizio": 10,
+	"passo": 10,
+	"massimo": 300,
+	"ogniSecondi": 5,
+	"attesaCostruzione": 30,   // secondi fra due tentativi di costruire
+	"raggioRisorse": 250,      // metri dal centro in cui cerca miniere, alberi e cibo
+	"massimoPerGiro": 5        // uomini a cui da' un ordine per volta
+};
+
+/** Ordine del giocatore sui centri civici scelti: "on", "off", "lav" o "guer" (con delta positivo o negativo). */
+Barter.prototype.EconomiaOrdinePilota = function(giocatore, scelti, azione, delta)
+{
+	const cmpPlayer = QueryPlayerIDInterface(giocatore);
+	if (!cmpPlayer || cmpPlayer.IsAI())
+		return;
+	const d = this.economiaPilotaDati;
+	const miei = this.EconomiaCentri(giocatore);
+	if (!this.economiaPiloti)
+		this.economiaPiloti = new Map();
+	for (const centro of scelti.slice(0, 40))
+	{
+		if (miei.indexOf(centro) === -1)
+			continue;
+		const p = this.economiaPiloti.get(centro);
+		if (azione === "on" && !p)
+		{
+			this.economiaPiloti.set(centro, { "lav": d.lavoratoriInizio, "guer": d.guerrieriInizio, "attesa": 0 });
+			this.EconomiaAvviso(giocatore, "Autopilot on: workers at most " + d.lavoratoriInizio + ", warriors at most " + d.guerrieriInizio + "." +
+				(this.EconomiaPilotaNobile(giocatore, centro) === null ? " It starts when there is a noble in this city." : ""));
+		}
+		else if (azione === "off" && p)
+		{
+			this.economiaPiloti.delete(centro);
+			this.EconomiaAvviso(giocatore, "Autopilot off: the city goes back to your orders.");
+		}
+		else if ((azione === "lav" || azione === "guer") && p)
+		{
+			const n = Math.round(+delta);
+			if (!Number.isFinite(n))
+				continue;
+			p[azione] = Math.max(0, Math.min(d.massimo, p[azione] + n));
+			this.EconomiaAvviso(giocatore, "Autopilot: workers at most " + p.lav + ", warriors at most " + p.guer + ".");
+		}
+	}
+};
+
+/** I dati del pilota per i bottoni del centro civico; null se non e' un tuo centro. Solo lettura. */
+Barter.prototype.EconomiaStatoPilota = function(giocatore, ent)
+{
+	if (!(giocatore > 0) || Engine.QueryInterface(ent, IID_Ownership)?.GetOwner() !== giocatore ||
+		!Engine.QueryInterface(ent, IID_Identity)?.HasClass("CivilCentre") || Engine.QueryInterface(ent, IID_Foundation))
+		return null;
+	const p = this.economiaPiloti && this.economiaPiloti.get(ent);
+	const nobile = this.EconomiaPilotaNobile(giocatore, ent);
+	return {
+		"acceso": !!p,
+		"lav": p ? p.lav : 0,
+		"guer": p ? p.guer : 0,
+		"passo": this.economiaPilotaDati.passo,
+		"nobile": nobile === null ? "" : this.economiaUnita.get(nobile).nome
+	};
+};
+
+/** La citta' (centro civico) in cui si trova il nobile; null se e' fuori da ogni citta' sua. Solo lettura. */
+Barter.prototype.EconomiaPilotaCentro = function(giocatore, nobile)
+{
+	const pos = Engine.QueryInterface(nobile, IID_Position);
+	if (!pos || !pos.IsInWorld())
+		return null;
+	return this.EconomiaCittaPunto(pos.GetPosition2D(), giocatore);
+};
+
+/** Un nobile vivo del giocatore che si trova nella citta' di quel centro; null se non c'e'. Solo lettura. */
+Barter.prototype.EconomiaPilotaNobile = function(giocatore, centro)
+{
+	if (!this.economiaUnita)
+		return null;
+	for (const [ent, scheda] of this.economiaUnita)
+		if (scheda.nobile && !scheda.ribelle && Engine.QueryInterface(ent, IID_Ownership)?.GetOwner() === giocatore &&
+			Engine.QueryInterface(ent, IID_Health)?.GetHitpoints() && this.EconomiaPilotaCentro(giocatore, ent) === centro)
+			return ent;
+	return null;
+};
+
+Barter.prototype.EconomiaPilotaModello = function(civ, nome)
+{
+	const modello = "structures/" + civ + "/" + nome;
+	return Engine.QueryInterface(SYSTEM_ENTITY, IID_TemplateManager).TemplateExists(modello) ? modello : null;
+};
+
+/** Un posto libero dentro la citta' per un edificio, provando un anello di punti attorno al centro; null se non c'e'. */
+Barter.prototype.EconomiaPilotaPosto = function(giocatore, modello, centro)
+{
+	const c = Engine.QueryInterface(centro, IID_Position).GetPosition2D();
+	for (const raggio of [32, 46, 60, 76])
+		for (let i = 0; i < 8; ++i)
+		{
+			const angolo = (i + (raggio / 16) % 2 * 0.5) * Math.PI / 4;
+			const x = c.x + raggio * Math.cos(angolo), z = c.y + raggio * Math.sin(angolo);
+			const prova = Engine.AddEntity("foundation|" + modello);
+			if (prova === INVALID_ENTITY)
+				return null;
+			const cmpPos = Engine.QueryInterface(prova, IID_Position);
+			cmpPos.JumpTo(x, z);
+			Engine.QueryInterface(prova, IID_Ownership).SetOwner(giocatore);
+			const ok = !!Engine.QueryInterface(prova, IID_BuildRestrictions)?.CheckPlacement().success;
+			cmpPos.MoveOutOfWorld();
+			Engine.DestroyEntity(prova);
+			if (ok)
+				return { "x": x, "z": z };
+		}
+	return null;
+};
+
+/** Costruisce un edificio con un lavoratore libero; true se ha dato l'ordine. */
+Barter.prototype.EconomiaPilotaCostruisci = function(giocatore, cmpPlayer, nome, costruttore, centro)
+{
+	const modello = this.EconomiaPilotaModello(Engine.QueryInterface(centro, IID_Identity).GetCiv(), nome);
+	const cmpTech = QueryPlayerIDInterface(giocatore, IID_TechnologyManager);
+	if (!modello || !cmpTech || !cmpTech.CanProduce(modello))
+		return false;
+	const posto = this.EconomiaPilotaPosto(giocatore, modello, centro);
+	if (!posto)
+		return false;
+	// Passa dal comando normale di costruzione (come se il giocatore avesse piazzato l'edificio).
+	g_Commands["construct"](giocatore, { "type": "construct", "entities": [costruttore], "template": modello,
+		"x": posto.x, "z": posto.z, "angle": 0, "autorepair": true, "autocontinue": true, "queued": false },
+		{ "cmpPlayer": cmpPlayer, "controlAllUnits": false, "entities": [costruttore] });
+	return true;
+};
+
+/** La risorsa piu' vicina al centro di un tipo ("wood", "metal", "stone", "food") che il lavoratore sa raccogliere; null se non c'e'. */
+Barter.prototype.EconomiaPilotaRisorsa = function(centroPos, tipi, ent, risorse)
+{
+	const cmpUnitAI = Engine.QueryInterface(ent, IID_UnitAI);
+	for (const tipo of tipi)
+	{
+		let scelta = null, distanza = Infinity;
+		for (const r of risorse)
+		{
+			if (r.tipo !== tipo || r.distanza >= distanza)
+				continue;
+			const cmpSupply = Engine.QueryInterface(r.ent, IID_ResourceSupply);
+			if (!cmpSupply || !(cmpSupply.GetCurrentAmount() > 0) || !cmpUnitAI.CanGather(r.ent))
+				continue;
+			scelta = r.ent;
+			distanza = r.distanza;
+		}
+		if (scelta !== null)
+			return scelta;
+	}
+	return null;
+};
+
+/** Ogni 5 secondi: ogni citta' con il pilota acceso e un nobile dentro si gestisce da sola. */
+Barter.prototype.EconomiaPilotaSecondo = function()
+{
+	const d = this.economiaPilotaDati;
+	if (!this.economiaUnita || this.economiaSecondo % d.ogniSecondi !== 0)
+		return;
+	// Partite salvate con la versione di prima, dove il pilota stava sul nobile: passa alla sua citta'.
+	for (const [ent, scheda] of this.economiaUnita)
+	{
+		if (!scheda.pilota)
+			continue;
+		const giocatore = Engine.QueryInterface(ent, IID_Ownership)?.GetOwner();
+		const centro = giocatore > 0 ? this.EconomiaPilotaCentro(giocatore, ent) : null;
+		if (centro !== null)
+		{
+			if (!this.economiaPiloti)
+				this.economiaPiloti = new Map();
+			this.economiaPiloti.set(centro, scheda.pilota);
+		}
+		delete scheda.pilota;
+	}
+	if (!this.economiaPiloti || !this.economiaPiloti.size)
+		return;
+	const cmpRange = Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager);
+	for (const [centro, p] of this.economiaPiloti)
+	{
+		const giocatore = Engine.QueryInterface(centro, IID_Ownership)?.GetOwner();
+		const cmpPlayer = giocatore > 0 && QueryPlayerIDInterface(giocatore);
+		// Il centro distrutto o conquistato perde il pilota.
+		if (!cmpPlayer || cmpPlayer.IsAI() || this.EconomiaCentri(giocatore).indexOf(centro) === -1)
+		{
+			this.economiaPiloti.delete(centro);
+			continue;
+		}
+		if (this.EconomiaPilotaNobile(giocatore, centro) !== null)
+			this.EconomiaPilotaCitta(giocatore, cmpPlayer, p, centro, cmpRange);
+	}
+};
+
+Barter.prototype.EconomiaPilotaCitta = function(giocatore, cmpPlayer, p, centro, cmpRange)
+{
+	const d = this.economiaPilotaDati;
+	const centroPos = Engine.QueryInterface(centro, IID_Position).GetPosition2D();
+	const mie = cmpRange.GetEntitiesByPlayer(giocatore);
+	const lavoratori = [], guerrieri = [], liberi = [];
+	const edifici = { "mercato": 0, "fucina": 0, "casaInCorso": 0, "apribili": [], "aperte": 0 };
+	for (const ent of mie)
+	{
+		const cmpPos = Engine.QueryInterface(ent, IID_Position);
+		if (!cmpPos || !cmpPos.IsInWorld() || this.EconomiaCittaPunto(cmpPos.GetPosition2D(), giocatore) !== centro)
+			continue;
+		const id = Engine.QueryInterface(ent, IID_Identity);
+		if (!id)
+			continue;
+		if (Engine.QueryInterface(ent, IID_UnitAI))
+		{
+			const categoria = this.EconomiaCategoria(ent);
+			const sch = this.economiaUnita.get(ent);
+			if (!sch || sch.nobile || id.HasClass("Trader"))
+				continue;
+			if (categoria === "civile" && !sch.carriera)
+			{
+				lavoratori.push(ent);
+				const stato = Engine.QueryInterface(ent, IID_UnitAI).GetCurrentState();
+				if (!sch.officina && stato.indexOf("IDLE") !== -1 && Engine.QueryInterface(ent, IID_ResourceGatherer))
+					liberi.push(ent);
+			}
+			else if (categoria === "fante" || categoria === "cavaliere")
+				guerrieri.push(ent);
+			continue;
+		}
+		const cantiere = !!Engine.QueryInterface(ent, IID_Foundation);
+		const nomeModello = Engine.QueryInterface(SYSTEM_ENTITY, IID_TemplateManager).GetCurrentTemplateName(ent);
+		if (id.HasClass("Market") || nomeModello.indexOf("market") !== -1 && cantiere)
+			++edifici.mercato;
+		else if (id.HasClass("Forge") || nomeModello.indexOf("blacksmith") !== -1 && cantiere)
+			++edifici.fucina;
+		else if (cantiere && nomeModello.indexOf("house") !== -1)
+			++edifici.casaInCorso;
+		if (!cantiere)
+		{
+			const apribile = this.EconomiaApribile(ent);
+			if (apribile && Engine.QueryInterface(ent, IID_Ownership)?.GetOwner() === giocatore)
+				edifici.apribili.push(ent);
+			else if (this.EconomiaTipoOfficina(ent))
+				++edifici.aperte;
+		}
+	}
+	// 1. Addestra nel centro civico (uno alla volta, fino ai limiti).
+	const cmpTrainer = Engine.QueryInterface(centro, IID_Trainer);
+	const cmpProduzione = Engine.QueryInterface(centro, IID_ProductionQueue);
+	if (cmpTrainer && cmpProduzione && !cmpProduzione.HasQueuedProduction())
+	{
+		const mancaL = p.lav - lavoratori.length, mancaG = p.guer - guerrieri.length;
+		const primaLavoratori = mancaL > 0 && (mancaG <= 0 || lavoratori.length / Math.max(1, p.lav) <= guerrieri.length / Math.max(1, p.guer));
+		const scelte = primaLavoratori ? ["support_civilian", "support_female_citizen"] :
+			mancaG > 0 ? ["infantry_spearman_b", "infantry_javelineer_b", "infantry_slinger_b", "infantry_archer_b"] : [];
+		const quanti = Math.min(5, primaLavoratori ? mancaL : mancaG);
+		for (const nome of scelte)
+		{
+			const modello = "units/" + Engine.QueryInterface(centro, IID_Identity).GetCiv() + "/" + nome;
+			if (cmpTrainer.CanTrain(modello))
+			{
+				cmpProduzione.AddItem(modello, "unit", quanti);
+				break;
+			}
+		}
+	}
+	// 2. Botteghe: apre case e mercati finche' ce n'e' bisogno (una ogni 15 lavoratori, almeno una).
+	const botteghe = edifici.aperte;
+	if (edifici.apribili.length && botteghe < 1 + Math.floor(lavoratori.length / 15))
+		this.EconomiaCambiaProdotto(giocatore, edifici.apribili[0]);
+	// 3. Costruzioni (un tentativo ogni 30 secondi): mercato, fucina, casa se la popolazione e' al limite.
+	// Se nessuno e' libero si prende chi sta raccogliendo (prima i liberi, poi gli altri che non sono artigiani).
+	const disponibili = liberi.concat(lavoratori.filter(ent => liberi.indexOf(ent) === -1 && !this.economiaUnita.get(ent).officina));
+	const costruttori = disponibili.filter(ent => Engine.QueryInterface(ent, IID_Builder));
+	if (costruttori.length && this.economiaSecondo >= (p.attesa || 0))
+	{
+		const alLimite = cmpPlayer.GetPopulationCount() >= cmpPlayer.GetPopulationLimit() - 4;
+		const cmpTech = QueryPlayerIDInterface(giocatore, IID_TechnologyManager);
+		const civ = Engine.QueryInterface(centro, IID_Identity).GetCiv();
+		const possibili = [];
+		if (alLimite && !edifici.casaInCorso)
+			possibili.push("house");
+		if (!edifici.mercato)
+			possibili.push("market");
+		if (!edifici.fucina)
+			possibili.push("blacksmith");
+		// Il primo edificio che le tecnologie permettono (il mercato, per esempio, arriva con la fase di citta').
+		const voglio = possibili.find(nome => {
+			const modello = this.EconomiaPilotaModello(civ, nome);
+			return !!modello && !!cmpTech && cmpTech.CanProduce(modello);
+		});
+		if (voglio)
+		{
+			p.attesa = this.economiaSecondo + d.attesaCostruzione;
+			if (this.EconomiaPilotaCostruisci(giocatore, cmpPlayer, voglio, costruttori[0], centro))
+			{
+				liberi.splice(liberi.indexOf(costruttori[0]), 1);
+				disponibili.splice(disponibili.indexOf(costruttori[0]), 1);
+			}
+		}
+	}
+	// 4. Artigiani: fino a 3 per bottega aperta, ma mai piu' di un terzo dei lavoratori.
+	const artigiani = lavoratori.filter(ent => this.economiaUnita.get(ent).officina).length;
+	let nuovi = 0;
+	if (botteghe && artigiani < Math.min(botteghe * 3, Math.floor(lavoratori.length / 3)))
+		for (const ent of disponibili.slice())
+		{
+			if (nuovi >= 2 || !this.EconomiaPuoArtigiano(ent) || this.EconomiaOfficinaVicina(giocatore, ent) === null)
+				continue;
+			this.EconomiaOrdineArtigiano(giocatore, [ent], "lavora");
+			if (liberi.indexOf(ent) !== -1)
+				liberi.splice(liberi.indexOf(ent), 1);
+			++nuovi;
+		}
+	// 5. Chi e' libero va a raccogliere: legna, metallo, pietra e cibo a rotazione (le miniere contano).
+	if (!liberi.length)
+		return;
+	const tipi = ["wood", "metal", "stone", "food"];
+	const risorse = [];
+	for (const ent of cmpRange.GetEntitiesByPlayer(0))
+	{
+		const cmpSupply = Engine.QueryInterface(ent, IID_ResourceSupply);
+		const cmpPos = Engine.QueryInterface(ent, IID_Position);
+		if (!cmpSupply || !cmpPos || !cmpPos.IsInWorld())
+			continue;
+		const tipo = cmpSupply.GetType().generic;
+		const distanza = cmpPos.GetPosition2D().distanceTo(centroPos);
+		if (tipi.indexOf(tipo) !== -1 && distanza <= d.raggioRisorse)
+			risorse.push({ "ent": ent, "tipo": tipo, "distanza": distanza });
+	}
+	for (const ent of liberi.slice(0, d.massimoPerGiro))
+	{
+		const primo = ent % tipi.length;
+		const ordine = tipi.slice(primo).concat(tipi.slice(0, primo));
+		const bersaglio = this.EconomiaPilotaRisorsa(centroPos, ordine, ent, risorse);
+		if (bersaglio !== null)
+			Engine.QueryInterface(ent, IID_UnitAI).Gather(bersaglio, false);
+	}
+};

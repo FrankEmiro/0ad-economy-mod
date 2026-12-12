@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generato da strumenti/crea_stile.py: modificare quello. -->
+<styles>
+	<style name="EcoBottone"
+		sprite="EcoBottone"
+		sprite_over="EcoBottoneSopra"
+		sprite_pressed="EcoBottonePremuto"
+		sprite_disabled="EcoBottoneSpento"
+		font="sans-bold-13"
+		textcolor="238 227 200"
+		textcolor_over="255 255 255"
+		textcolor_pressed="255 220 80"
+		textcolor_disabled="125 117 98"
+		text_align="center"
+		text_valign="center"
+		sound_pressed="audio/interface/ui/ui_button_click.ogg"
+	/>
+	<style name="EcoLista"
+		buffer_zone="5"
+		font="sans-14"
+		scrollbar="true"
+		scrollbar_style="ModernScrollBar"
+		sprite="EcoLista"
+		sprite_selectarea="EcoRigaScelta"
+		sprite_heading="EcoTesta"
+		sprite_asc="ModernArrowUp"
+		sprite_desc="ModernArrowDown"
+		sprite_not_sorted="ModernNotSorted"
+		textcolor="238 227 200"
+		textcolor_selected="255 255 255"
+		text_align="left"
+		sound_selected="audio/interface/ui/ui_button_click.ogg"
+	/>
+</styles>

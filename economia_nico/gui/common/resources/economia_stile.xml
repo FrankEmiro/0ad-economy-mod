@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generato da strumenti/crea_stile.py: modificare quello. -->
+<sprites>
+	<sprite name="EcoFinestra">
+		<image texture="economia/stile/finestra.png" real_texture_placement="0 0 8 8" size="0 0 8 8"/>
+		<image texture="economia/stile/finestra.png" real_texture_placement="8 0 56 8" size="8 0 100%-8 8"/>
+		<image texture="economia/stile/finestra.png" real_texture_placement="56 0 64 8" size="100%-8 0 100% 8"/>
+		<image texture="economia/stile/finestra.png" real_texture_placement="0 8 8 56" size="0 8 8 100%-8"/>
+		<image texture="economia/stile/finestra.png" real_texture_placement="8 8 56 56" size="8 8 100%-8 100%-8"/>
+		<image texture="economia/stile/finestra.png" real_texture_placement="56 8 64 56" size="100%-8 8 100% 100%-8"/>
+		<image texture="economia/stile/finestra.png" real_texture_placement="0 56 8 64" size="0 100%-8 8 100%"/>
+		<image texture="economia/stile/finestra.png" real_texture_placement="8 56 56 64" size="8 100%-8 100%-8 100%"/>
+		<image texture="economia/stile/finestra.png" real_texture_placement="56 56 64 64" size="100%-8 100%-8 100% 100%"/>
+	</sprite>
+	<sprite name="EcoTitolo">
+		<image texture="economia/stile/titolo.png" real_texture_placement="0 0 8 8" size="0 0 8 8"/>
+		<image texture="economia/stile/titolo.png" real_texture_placement="8 0 56 8" size="8 0 100%-8 8"/>
+		<image texture="economia/stile/titolo.png" real_texture_placement="56 0 64 8" size="100%-8 0 100% 8"/>
+		<image texture="economia/stile/titolo.png" real_texture_placement="0 8 8 56" size="0 8 8 100%-8"/>
+		<image texture="economia/stile/titolo.png" real_texture_placement="8 8 56 56" size="8 8 100%-8 100%-8"/>
+		<image texture="economia/stile/titolo.png" real_texture_placement="56 8 64 56" size="100%-8 8 100% 100%-8"/>
+		<image texture="economia/stile/titolo.png" real_texture_placement="0 56 8 64" size="0 100%-8 8 100%"/>
+		<image texture="economia/stile/titolo.png" real_texture_placement="8 56 56 64" size="8 100%-8 100%-8 100%"/>
+		<image texture="economia/stile/titolo.png" real_texture_placement="56 56 64 64" size="100%-8 100%-8 100% 100%"/>
+	</sprite>
+	<sprite name="EcoBottone">
+		<image texture="economia/stile/bottone.png" real_texture_placement="0 0 8 8" size="0 0 8 8"/>
+		<image texture="economia/stile/bottone.png" real_texture_placement="8 0 56 8" size="8 0 100%-8 8"/>
+		<image texture="economia/stile/bottone.png" real_texture_placement="56 0 64 8" size="100%-8 0 100% 8"/>
+		<image texture="economia/stile/bottone.png" real_texture_placement="0 8 8 56" size="0 8 8 100%-8"/>
+		<image texture="economia/stile/bottone.png" real_texture_placement="8 8 56 56" size="8 8 100%-8 100%-8"/>
+		<image texture="economia/stile/bottone.png" real_texture_placement="56 8 64 56" size="100%-8 8 100% 100%-8"/>
+		<image texture="economia/stile/bottone.png" real_texture_placement="0 56 8 64" size="0 100%-8 8 100%"/>
+		<image texture="economia/stile/bottone.png" real_texture_placement="8 56 56 64" size="8 100%-8 100%-8 100%"/>
+		<image texture="economia/stile/bottone.png" real_texture_placement="56 56 64 64" size="100%-8 100%-8 100% 100%"/>
+	</sprite>
+	<sprite name="EcoBottoneSopra">
+		<image texture="economia/stile/bottone_sopra.png" real_texture_placement="0 0 8 8" size="0 0 8 8"/>
+		<image texture="economia/stile/bottone_sopra.png" real_texture_placement="8 0 56 8" size="8 0 100%-8 8"/>
+		<image texture="economia/stile/bottone_sopra.png" real_texture_placement="56 0 64 8" size="100%-8 0 100% 8"/>
+		<image texture="economia/stile/bottone_sopra.png" real_texture_placement="0 8 8 56" size="0 8 8 100%-8"/>
+		<image texture="economia/stile/bottone_sopra.png" real_texture_placement="8 8 56 56" size="8 8 100%-8 100%-8"/>
+		<image texture="economia/stile/bottone_sopra.png" real_texture_placement="56 8 64 56" size="100%-8 8 100% 100%-8"/>
+		<image texture="economia/stile/bottone_sopra.png" real_texture_placement="0 56 8 64" size="0 100%-8 8 100%"/>
+		<image texture="economia/stile/bottone_sopra.png" real_texture_placement="8 56 56 64" size="8 100%-8 100%-8 100%"/>
+		<image texture="economia/stile/bottone_sopra.png" real_texture_placement="56 56 64 64" size="100%-8 100%-8 100% 100%"/>
+	</sprite>
+	<sprite name="EcoBottonePremuto">
+		<image texture="economia/stile/bottone_premuto.png" real_texture_placement="0 0 8 8" size="0 0 8 8"/>
+		<image texture="economia/stile/bottone_premuto.png" real_texture_placement="8 0 56 8" size="8 0 100%-8 8"/>
+		<image texture="economia/stile/bottone_premuto.png" real_texture_placement="56 0 64 8" size="100%-8 0 100% 8"/>
+		<image texture="economia/stile/bottone_premuto.png" real_texture_placement="0 8 8 56" size="0 8 8 100%-8"/>
+		<image texture="economia/stile/bottone_premuto.png" real_texture_placement="8 8 56 56" size="8 8 100%-8 100%-8"/>
+		<image texture="economia/stile/bottone_premuto.png" real_texture_placement="56 8 64 56" size="100%-8 8 100% 100%-8"/>
+		<image texture="economia/stile/bottone_premuto.png" real_texture_placement="0 56 8 64" size="0 100%-8 8 100%"/>
+		<image texture="economia/stile/bottone_premuto.png" real_texture_placement="8 56 56 64" size="8 100%-8 100%-8 100%"/>
+		<image texture="economia/stile/bottone_premuto.png" real_texture_placement="56 56 64 64" size="100%-8 100%-8 100% 100%"/>
+	</sprite>
+	<sprite name="EcoBottoneSpento">
+		<image texture="economia/stile/bottone_spento.png" real_texture_placement="0 0 8 8" size="0 0 8 8"/>
+		<image texture="economia/stile/bottone_spento.png" real_texture_placement="8 0 56 8" size="8 0 100%-8 8"/>
+		<image texture="economia/stile/bottone_spento.png" real_texture_placement="56 0 64 8" size="100%-8 0 100% 8"/>
+		<image texture="economia/stile/bottone_spento.png" real_texture_placement="0 8 8 56" size="0 8 8 100%-8"/>
+		<image texture="economia/stile/bottone_spento.png" real_texture_placement="8 8 56 56" size="8 8 100%-8 100%-8"/>
+		<image texture="economia/stile/bottone_spento.png" real_texture_placement="56 8 64 56" size="100%-8 8 100% 100%-8"/>
+		<image texture="economia/stile/bottone_spento.png" real_texture_placement="0 56 8 64" size="0 100%-8 8 100%"/>
+		<image texture="economia/stile/bottone_spento.png" real_texture_placement="8 56 56 64" size="8 100%-8 100%-8 100%"/>
+		<image texture="economia/stile/bottone_spento.png" real_texture_placement="56 56 64 64" size="100%-8 100%-8 100% 100%"/>
+	</sprite>
+	<sprite name="EcoAttivo">
+		<image texture="economia/stile/attivo.png" real_texture_placement="0 0 8 8" size="0 0 8 8"/>
+		<image texture="economia/stile/attivo.png" real_texture_placement="8 0 56 8" size="8 0 100%-8 8"/>
+		<image texture="economia/stile/attivo.png" real_texture_placement="56 0 64 8" size="100%-8 0 100% 8"/>
+		<image texture="economia/stile/attivo.png" real_texture_placement="0 8 8 56" size="0 8 8 100%-8"/>
+		<image texture="economia/stile/attivo.png" real_texture_placement="8 8 56 56" size="8 8 100%-8 100%-8"/>
+		<image texture="economia/stile/attivo.png" real_texture_placement="56 8 64 56" size="100%-8 8 100% 100%-8"/>
+		<image texture="economia/stile/attivo.png" real_texture_placement="0 56 8 64" size="0 100%-8 8 100%"/>
+		<image texture="economia/stile/attivo.png" real_texture_placement="8 56 56 64" size="8 100%-8 100%-8 100%"/>
+		<image texture="economia/stile/attivo.png" real_texture_placement="56 56 64 64" size="100%-8 100%-8 100% 100%"/>
+	</sprite>
+	<sprite name="EcoScheda">
+		<image texture="economia/stile/scheda.png" real_texture_placement="0 0 8 8" size="0 0 8 8"/>
+		<image texture="economia/stile/scheda.png" real_texture_placement="8 0 56 8" size="8 0 100%-8 8"/>
+		<image texture="economia/stile/scheda.png" real_texture_placement="56 0 64 8" size="100%-8 0 100% 8"/>
+		<image texture="economia/stile/scheda.png" real_texture_placement="0 8 8 56" size="0 8 8 100%-8"/>
+		<image texture="economia/stile/scheda.png" real_texture_placement="8 8 56 56" size="8 8 100%-8 100%-8"/>
+		<image texture="economia/stile/scheda.png" real_texture_placement="56 8 64 56" size="100%-8 8 100% 100%-8"/>
+		<image texture="economia/stile/scheda.png" real_texture_placement="0 56 8 64" size="0 100%-8 8 100%"/>
+		<image texture="economia/stile/scheda.png" real_texture_placement="8 56 56 64" size="8 100%-8 100%-8 100%"/>
+		<image texture="economia/stile/scheda.png" real_texture_placement="56 56 64 64" size="100%-8 100%-8 100% 100%"/>
+	</sprite>
+	<sprite name="EcoLista">
+		<image texture="economia/stile/lista.png" real_texture_placement="0 0 8 8" size="0 0 8 8"/>
+		<image texture="economia/stile/lista.png" real_texture_placement="8 0 56 8" size="8 0 100%-8 8"/>
+		<image texture="economia/stile/lista.png" real_texture_placement="56 0 64 8" size="100%-8 0 100% 8"/>
+		<image texture="economia/stile/lista.png" real_texture_placement="0 8 8 56" size="0 8 8 100%-8"/>
+		<image texture="economia/stile/lista.png" real_texture_placement="8 8 56 56" size="8 8 100%-8 100%-8"/>
+		<image texture="economia/stile/lista.png" real_texture_placement="56 8 64 56" size="100%-8 8 100% 100%-8"/>
+		<image texture="economia/stile/lista.png" real_texture_placement="0 56 8 64" size="0 100%-8 8 100%"/>
+		<image texture="economia/stile/lista.png" real_texture_placement="8 56 56 64" size="8 100%-8 100%-8 100%"/>
+		<image texture="economia/stile/lista.png" real_texture_placement="56 56 64 64" size="100%-8 100%-8 100% 100%"/>
+	</sprite>
+	<sprite name="EcoTesta">
+		<image texture="economia/stile/testa.png" real_texture_placement="0 0 8 8" size="0 0 8 8"/>
+		<image texture="economia/stile/testa.png" real_texture_placement="8 0 56 8" size="8 0 100%-8 8"/>
+		<image texture="economia/stile/testa.png" real_texture_placement="56 0 64 8" size="100%-8 0 100% 8"/>
+		<image texture="economia/stile/testa.png" real_texture_placement="0 8 8 56" size="0 8 8 100%-8"/>
+		<image texture="economia/stile/testa.png" real_texture_placement="8 8 56 56" size="8 8 100%-8 100%-8"/>
+		<image texture="economia/stile/testa.png" real_texture_placement="56 8 64 56" size="100%-8 8 100% 100%-8"/>
+		<image texture="economia/stile/testa.png" real_texture_placement="0 56 8 64" size="0 100%-8 8 100%"/>
+		<image texture="economia/stile/testa.png" real_texture_placement="8 56 56 64" size="8 100%-8 100%-8 100%"/>
+		<image texture="economia/stile/testa.png" real_texture_placement="56 56 64 64" size="100%-8 100%-8 100% 100%"/>
+	</sprite>
+	<sprite name="EcoRigaScelta">
+		<image texture="economia/stile/riga_scelta.png" real_texture_placement="0 0 8 8" size="0 0 8 8"/>
+		<image texture="economia/stile/riga_scelta.png" real_texture_placement="8 0 56 8" size="8 0 100%-8 8"/>
+		<image texture="economia/stile/riga_scelta.png" real_texture_placement="56 0 64 8" size="100%-8 0 100% 8"/>
+		<image texture="economia/stile/riga_scelta.png" real_texture_placement="0 8 8 56" size="0 8 8 100%-8"/>
+		<image texture="economia/stile/riga_scelta.png" real_texture_placement="8 8 56 56" size="8 8 100%-8 100%-8"/>
+		<image texture="economia/stile/riga_scelta.png" real_texture_placement="56 8 64 56" size="100%-8 8 100% 100%-8"/>
+		<image texture="economia/stile/riga_scelta.png" real_texture_placement="0 56 8 64" size="0 100%-8 8 100%"/>
+		<image texture="economia/stile/riga_scelta.png" real_texture_placement="8 56 56 64" size="8 100%-8 100%-8 100%"/>
+		<image texture="economia/stile/riga_scelta.png" real_texture_placement="56 56 64 64" size="100%-8 100%-8 100% 100%"/>
+	</sprite>
+	<sprite name="EcoConferma">
+		<image texture="economia/stile/conferma.png" real_texture_placement="0 0 8 8" size="0 0 8 8"/>
+		<image texture="economia/stile/conferma.png" real_texture_placement="8 0 56 8" size="8 0 100%-8 8"/>
+		<image texture="economia/stile/conferma.png" real_texture_placement="56 0 64 8" size="100%-8 0 100% 8"/>
+		<image texture="economia/stile/conferma.png" real_texture_placement="0 8 8 56" size="0 8 8 100%-8"/>
+		<image texture="economia/stile/conferma.png" real_texture_placement="8 8 56 56" size="8 8 100%-8 100%-8"/>
+		<image texture="economia/stile/conferma.png" real_texture_placement="56 8 64 56" size="100%-8 8 100% 100%-8"/>
+		<image texture="economia/stile/conferma.png" real_texture_placement="0 56 8 64" size="0 100%-8 8 100%"/>
+		<image texture="economia/stile/conferma.png" real_texture_placement="8 56 56 64" size="8 100%-8 100%-8 100%"/>
+		<image texture="economia/stile/conferma.png" real_texture_placement="56 56 64 64" size="100%-8 100%-8 100% 100%"/>
+	</sprite>
+</sprites>

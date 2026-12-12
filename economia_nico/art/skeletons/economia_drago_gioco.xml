@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<skeletons>
+	<standard_skeleton title="EconomiaDragoGioco" id="EconomiaDragoGioco">
+		<bone name="dgioco_base">
+			<bone name="spine">
+				<bone name="neck1">
+					<bone name="neck2">
+						<bone name="head">
+							<bone name="jaw"/>
+						</bone>
+					</bone>
+				</bone>
+				<bone name="arm_L">
+					<bone name="hand_L"/>
+				</bone>
+				<bone name="wing1_L">
+					<bone name="wing2_L">
+						<bone name="wing3_L"/>
+					</bone>
+					<bone name="wing4_L"/>
+				</bone>
+				<bone name="arm_R">
+					<bone name="hand_R"/>
+				</bone>
+				<bone name="wing1_R">
+					<bone name="wing2_R">
+						<bone name="wing3_R"/>
+					</bone>
+					<bone name="wing4_R"/>
+				</bone>
+			</bone>
+			<bone name="tail1">
+				<bone name="tail2">
+					<bone name="tail3">
+						<bone name="tail4"/>
+					</bone>
+				</bone>
+			</bone>
+			<bone name="thigh_L">
+				<bone name="shin_L">
+					<bone name="foot_L"/>
+				</bone>
+			</bone>
+			<bone name="thigh_R">
+				<bone name="shin_R">
+					<bone name="foot_R"/>
+				</bone>
+			</bone>
+		</bone>
+	</standard_skeleton>
+	<skeleton title="EconomiaDragoGioco" target="EconomiaDragoGioco">
+		<identifier><root>dgioco_base</root></identifier>
+		<bone name="dgioco_base"><target>dgioco_base</target>
+			<bone name="spine"><target>spine</target>
+				<bone name="neck1"><target>neck1</target>
+					<bone name="neck2"><target>neck2</target>
+						<bone name="head"><target>head</target>
+							<bone name="jaw"><target>jaw</target></bone>
+						</bone>
+					</bone>
+				</bone>
+				<bone name="arm_L"><target>arm_L</target>
+					<bone name="hand_L"><target>hand_L</target></bone>
+				</bone>
+				<bone name="wing1_L"><target>wing1_L</target>
+					<bone name="wing2_L"><target>wing2_L</target>
+						<bone name="wing3_L"><target>wing3_L</target></bone>
+					</bone>
+					<bone name="wing4_L"><target>wing4_L</target></bone>
+				</bone>
+				<bone name="arm_R"><target>arm_R</target>
+					<bone name="hand_R"><target>hand_R</target></bone>
+				</bone>
+				<bone name="wing1_R"><target>wing1_R</target>
+					<bone name="wing2_R"><target>wing2_R</target>
+						<bone name="wing3_R"><target>wing3_R</target></bone>
+					</bone>
+					<bone name="wing4_R"><target>wing4_R</target></bone>
+				</bone>
+			</bone>
+			<bone name="tail1"><target>tail1</target>
+				<bone name="tail2"><target>tail2</target>
+					<bone name="tail3"><target>tail3</target>
+						<bone name="tail4"><target>tail4</target></bone>
+					</bone>
+				</bone>
+			</bone>
+			<bone name="thigh_L"><target>thigh_L</target>
+				<bone name="shin_L"><target>shin_L</target>
+					<bone name="foot_L"><target>foot_L</target></bone>
+				</bone>
+			</bone>
+			<bone name="thigh_R"><target>thigh_R</target>
+				<bone name="shin_R"><target>shin_R</target>
+					<bone name="foot_R"><target>foot_R</target></bone>
+				</bone>
+			</bone>
+		</bone>
+	</skeleton>
+</skeletons>

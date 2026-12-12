@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant file="quadraped/base_camel_trader.xml" frequency="100">
+      <mesh>skeletal/camel.dae</mesh>
+      <props>
+        <prop actor="props/units/pers_camel_props.xml" attachpoint="rider"/>
+        <prop actor="props/camel/teeths.xml" attachpoint="mouth_bot"/>
+      </props>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="3" name="Dark Brown">
+      <textures>
+        <texture file="skeletal/animal_camel_a_belt.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="3" name="Beige">
+      <textures>
+        <texture file="skeletal/animal_camel_b_belt.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="3" name="Light Brown">
+      <textures>
+        <texture file="skeletal/animal_camel_c_belt.png" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="100" name="Idle"/>
+    <variant file="quadraped/base_camel_run.xml"/>
+    <variant file="quadraped/base_camel_death.xml"/>
+  </group>
+  <group>
+    <variant>
+      <textures>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="economia_senzacarico"/>
+    <variant frequency="0" name="economia_carico_food">
+      <props>
+        <prop actor="props/special/eyecandy/food_sack.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_wood">
+      <props>
+        <prop actor="props/special/eyecandy/wood_sm_pile_a.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_stone">
+      <props>
+        <prop actor="props/units/shuttle_stone.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_metal">
+      <props>
+        <prop actor="props/units/shuttle_metal.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_pane">
+      <props>
+        <prop actor="props/economia/cesta_pane.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_attrezzi">
+      <props>
+        <prop actor="props/special/eyecandy/storehouse_tools_heap.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_spada">
+      <props>
+        <prop actor="props/special/eyecandy/sword_heap_03.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_lancia">
+      <props>
+        <prop actor="props/special/eyecandy/treasure_weapons.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_scudo">
+      <props>
+        <prop actor="props/special/eyecandy/tables_weapons_iber_shields.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_arco">
+      <props>
+        <prop actor="props/special/eyecandy/treasure_weapons_barrels.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_vino">
+      <props>
+        <prop actor="props/special/eyecandy/barrel_a.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_ceramiche">
+      <props>
+        <prop actor="props/special/eyecandy/vase_hele_a.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_medicine">
+      <props>
+        <prop actor="props/special/eyecandy/basket_hele_a.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_vestiti">
+      <props>
+        <prop actor="props/special/eyecandy/box.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_carico_gioielli">
+      <props>
+        <prop actor="props/special/eyecandy/produce_bin_a.xml" attachpoint="rider"/>
+      </props>
+    </variant>
+  </group>
+  <material>no_trans_norm_spec.xml</material>
+</actor>

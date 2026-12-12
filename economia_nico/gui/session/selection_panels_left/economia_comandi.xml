@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mod economia: bottoni a icona delle unita' scelte, nel pannello di sinistra. Li dispone zcomandi_economia.js -->
+<object name="economiaComandi" size="6 6 100%-4 100%-46">
+	<object name="economiaSchedaBottone" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaSchedaBottone_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/scheda.png"/>
+		<object name="economiaSchedaBottone_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaMostraScheda();</action>
+	</object>
+	<object name="economiaFuocoBottone" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaFuocoBottone_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/fuoco.png"/>
+		<object name="economiaFuocoBottone_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaAppiccaFuoco();</action>
+	</object>
+	<object name="economiaBomba" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaBomba_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/bomba.png"/>
+		<object name="economiaBomba_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaPiazzaBomba();</action>
+	</object>
+	<object name="economiaEsplodi" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaEsplodi_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/esplodi.png"/>
+		<action on="Press">economiaEsplodiBombe();</action>
+	</object>
+	<object name="economiaSpada" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaSpada_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/spada.png"/>
+		<object name="economiaSpada_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaOrdineSpada(1, "spada");</action>
+		<action on="MouseRightPress">economiaOrdineSpada(-1, "spada");</action>
+	</object>
+	<object name="economiaLancia" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaLancia_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/lancia.png"/>
+		<object name="economiaLancia_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaOrdineSpada(1, "lancia");</action>
+		<action on="MouseRightPress">economiaOrdineSpada(-1, "lancia");</action>
+	</object>
+	<object name="economiaScudo" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaScudo_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/scudo.png"/>
+		<object name="economiaScudo_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaOrdineSpada(1, "scudo");</action>
+		<action on="MouseRightPress">economiaOrdineSpada(-1, "scudo");</action>
+	</object>
+	<object name="economiaArco" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaArco_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/arco.png"/>
+		<object name="economiaArco_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaOrdineSpada(1, "arco");</action>
+		<action on="MouseRightPress">economiaOrdineSpada(-1, "arco");</action>
+	</object>
+	<object name="economiaAlberoBottone" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaAlberoBottone_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/albero.png"/>
+		<object name="economiaAlberoBottone_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaPiantaAlbero();</action>
+	</object>
+	<object name="economiaIncantaBottone" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaIncantaBottone_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/incanta.png"/>
+		<object name="economiaIncantaBottone_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaIncanta();</action>
+	</object>
+	<object name="economiaDragoBottone" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaDragoBottone_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/drago.png"/>
+		<action on="Press">economiaDrago(false);</action>
+		<action on="MouseRightPress">economiaDrago(true);</action>
+	</object>
+	<object name="economiaDragoVola" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaDragoVola_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/vola.png"/>
+		<action on="Press">economiaDragoModo(true);</action>
+	</object>
+	<object name="economiaDragoCammina" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaDragoCammina_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/cammina.png"/>
+		<action on="Press">economiaDragoModo(false);</action>
+	</object>
+	<object name="economiaPrelevaBottone" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaPrelevaBottone_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/preleva.png"/>
+		<object name="economiaPrelevaBottone_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaOrdineSelezione("togli");</action>
+	</object>
+	<object name="economiaPrelevaTutto" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaPrelevaTutto_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/tutto.png"/>
+		<object name="economiaPrelevaTutto_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaOrdineSelezione("tutto");</action>
+	</object>
+	<object name="economiaDono" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaDono_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/dono.png"/>
+		<object name="economiaDono_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaDona();</action>
+	</object>
+	<object name="economiaInvesti_campo" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaInvesti_campo_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/campo.png"/>
+		<object name="economiaInvesti_campo_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaInvesti("campo");</action>
+	</object>
+	<object name="economiaInvesti_magazzino" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaInvesti_magazzino_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/magazzino.png"/>
+		<object name="economiaInvesti_magazzino_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaInvesti("magazzino");</action>
+	</object>
+	<object name="economiaInvesti_mercato" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaInvesti_mercato_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/mercato.png"/>
+		<object name="economiaInvesti_mercato_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaInvesti("mercato");</action>
+	</object>
+	<object name="economiaMestiere_mercante" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaMestiere_mercante_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/mercante.png"/>
+		<object name="economiaMestiere_mercante_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaCambiaMestiere("mercante");</action>
+	</object>
+	<object name="economiaMestiere_notabile" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaMestiere_notabile_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/notabile.png"/>
+		<object name="economiaMestiere_notabile_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaCambiaMestiere("notabile");</action>
+	</object>
+	<object name="economiaMestiere_torna" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaMestiere_torna_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/torna.png"/>
+		<object name="economiaMestiere_torna_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaCambiaMestiere("torna");</action>
+	</object>
+	<object name="economiaTitolo" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaTitolo_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/titolo.png"/>
+		<object name="economiaTitolo_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaCompraTitolo();</action>
+	</object>
+	<object name="economiaRotta" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaRotta_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/rotta.png"/>
+		<object name="economiaRotta_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaRottaCambia();</action>
+	</object>
+	<object name="economiaPilota" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaPilota_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/pilota.png"/>
+		<object name="economiaPilota_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaPilotaCambia();</action>
+	</object>
+	<object name="economiaPilotaLav" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaPilotaLav_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/lavoratori.png"/>
+		<object name="economiaPilotaLav_testo" type="text" ghost="true" size="0 18 36 36" font="sans-bold-12" textcolor="white" text_align="center" sprite="color:0 0 0 170"/>
+		<action on="Press">economiaPilotaLimite("lav", 1);</action>
+		<action on="MouseRightPress">economiaPilotaLimite("lav", -1);</action>
+	</object>
+	<object name="economiaPilotaGuer" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaPilotaGuer_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/guerrieri.png"/>
+		<object name="economiaPilotaGuer_testo" type="text" ghost="true" size="0 18 36 36" font="sans-bold-12" textcolor="white" text_align="center" sprite="color:0 0 0 170"/>
+		<action on="Press">economiaPilotaLimite("guer", 1);</action>
+		<action on="MouseRightPress">economiaPilotaLimite("guer", -1);</action>
+	</object>
+	<object name="economiaSchiavo" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaSchiavo_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/schiavo.png"/>
+		<object name="economiaSchiavo_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaSuddito("schiavo");</action>
+	</object>
+	<object name="economiaSuddito" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaSuddito_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/suddito.png"/>
+		<object name="economiaSuddito_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaSudditoBottone();</action>
+	</object>
+	<object name="economiaNobile_centro" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaNobile_centro_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/magazzino.png"/>
+		<object name="economiaNobile_centro_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaAdottaCentro();</action>
+	</object>
+	<object name="economiaNobile_richiama" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaNobile_richiama_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/richiama.png"/>
+		<object name="economiaNobile_richiama_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaRichiama();</action>
+	</object>
+	<object name="economiaReclutaBottone" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaReclutaBottone_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/soldati.png"/>
+		<object name="economiaReclutaBottone_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaApriRecluta();</action>
+	</object>
+	<object name="economiaSchiera" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaSchiera_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/formations/box.png"/>
+		<object name="economiaSchiera_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaCambiaSchiera();</action>
+	</object>
+	<object name="economiaNobile_soldati" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaNobile_soldati_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/soldati.png"/>
+		<object name="economiaNobile_soldati_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaSceglieSudditi("idGuardie", "guardie");</action>
+	</object>
+	<object name="economiaNobile_schiavi" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaNobile_schiavi_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/schiavi.png"/>
+		<object name="economiaNobile_schiavi_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaSceglieSudditi("idSchiavi", "schiavi");</action>
+	</object>
+	<object name="economiaBottega" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaBottega_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/bottega.png"/>
+		<object name="economiaBottega_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaCambiaProdotto();</action>
+	</object>
+	<object name="economiaProd1" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaProd1_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/bottega.png"/>
+		<object name="economiaProd1_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaScegliProdotto(1);</action>
+	</object>
+	<object name="economiaProd2" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaProd2_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/bottega.png"/>
+		<object name="economiaProd2_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaScegliProdotto(2);</action>
+	</object>
+	<object name="economiaProd3" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaProd3_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/bottega.png"/>
+		<object name="economiaProd3_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaScegliProdotto(3);</action>
+	</object>
+	<object name="economiaProd4" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaProd4_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/bottega.png"/>
+		<object name="economiaProd4_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaScegliProdotto(4);</action>
+	</object>
+	<object name="economiaProd5" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaProd5_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/bottega.png"/>
+		<object name="economiaProd5_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaScegliProdotto(5);</action>
+	</object>
+	<object name="economiaProdChiudi" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaProdChiudi_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/torna.png"/>
+		<object name="economiaProdChiudi_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaScegliProdotto(0);</action>
+	</object>
+	<object name="economiaMix1" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaMix1_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/bottega.png"/>
+		<object name="economiaMix1_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<object name="economiaMix1_testo" type="text" ghost="true" size="0 18 36 36" font="sans-bold-12" textcolor="white" text_align="center" sprite="color:0 0 0 170"/>
+		<action on="Press">economiaCambiaPercentuale(1, 1);</action>
+		<action on="MouseRightPress">economiaCambiaPercentuale(1, -1);</action>
+	</object>
+	<object name="economiaMix2" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaMix2_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/bottega.png"/>
+		<object name="economiaMix2_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<object name="economiaMix2_testo" type="text" ghost="true" size="0 18 36 36" font="sans-bold-12" textcolor="white" text_align="center" sprite="color:0 0 0 170"/>
+		<action on="Press">economiaCambiaPercentuale(2, 1);</action>
+		<action on="MouseRightPress">economiaCambiaPercentuale(2, -1);</action>
+	</object>
+	<object name="economiaMix3" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaMix3_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/bottega.png"/>
+		<object name="economiaMix3_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<object name="economiaMix3_testo" type="text" ghost="true" size="0 18 36 36" font="sans-bold-12" textcolor="white" text_align="center" sprite="color:0 0 0 170"/>
+		<action on="Press">economiaCambiaPercentuale(3, 1);</action>
+		<action on="MouseRightPress">economiaCambiaPercentuale(3, -1);</action>
+	</object>
+	<object name="economiaMix4" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaMix4_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/bottega.png"/>
+		<object name="economiaMix4_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<object name="economiaMix4_testo" type="text" ghost="true" size="0 18 36 36" font="sans-bold-12" textcolor="white" text_align="center" sprite="color:0 0 0 170"/>
+		<action on="Press">economiaCambiaPercentuale(4, 1);</action>
+		<action on="MouseRightPress">economiaCambiaPercentuale(4, -1);</action>
+	</object>
+	<object name="economiaArtigiano" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaArtigiano_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/artigiano.png"/>
+		<object name="economiaArtigiano_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaArtigianoBottone();</action>
+	</object>
+	<object name="economiaCorrompi" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaCorrompi_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/corrompi.png"/>
+		<object name="economiaCorrompi_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaCorrompi();</action>
+	</object>
+	<object name="economiaNomina" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaNomina_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/nomina.png"/>
+		<object name="economiaNomina_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaNomina();</action>
+	</object>
+	<object name="economiaRe_convoca" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaRe_convoca_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/convoca.png"/>
+		<object name="economiaRe_convoca_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaRe("convoca");</action>
+	</object>
+	<object name="economiaRe_tributo" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaRe_tributo_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/tributo.png"/>
+		<object name="economiaRe_tributo_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaRe("tributo");</action>
+	</object>
+</object>

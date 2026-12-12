@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<object>
+	<!-- Mod economia: prezzi delle citta' -->
+	<object hotkey="economia.citta">
+		<action on="Press">economiaMostraCitta();</action>
+	</object>
+	<!-- Mod economia: faccine della contentezza -->
+	<object hotkey="economia.faccinemodo">
+		<action on="Press">economiaCambiaModoFaccine();</action>
+	</object>
+	<object hotkey="economia.faccinegruppo">
+		<action on="Press">economiaCambiaGruppoFaccine();</action>
+	</object>
+	<!-- Mod economia: visuale ravvicinata sull'unita' selezionata -->
+	<object hotkey="economia.visuale">
+		<action on="Press">economiaCambiaVisuale();</action>
+	</object>
+	<!-- Mod economia: le unita' selezionate comprano una quota di campo -->
+	<object hotkey="economia.investi">
+		<action on="Press">economiaInvesti("campo");</action>
+	</object>
+	<object hotkey="economia.magazzino">
+		<action on="Press">economiaInvesti("magazzino");</action>
+	</object>
+	<object hotkey="economia.mercato">
+		<action on="Press">economiaInvesti("mercato");</action>
+	</object>
+	<!-- Mod economia: dono alle persone selezionate -->
+	<object hotkey="economia.dono">
+		<action on="Press">economiaDona();</action>
+	</object>
+	<!-- Mod economia: le unita' selezionate prendono un nobile come signore -->
+	<object hotkey="economia.suddito">
+		<action on="Press">economiaSuddito("giura");</action>
+	</object>
+	<!-- Mod economia: scheda del singolo uomo -->
+	<object hotkey="economia.scheda">
+		<action on="Press">economiaMostraScheda();</action>
+	</object>
+	<!-- Mod economia: elenco degli uomini -->
+	<object hotkey="economia.uomini">
+		<action on="Press">economiaMostraUomini();</action>
+	</object>
+	<!-- Mod economia: magazzino delle merci -->
+	<object hotkey="economia.officine">
+		<action on="Press">economiaMostraMerci();</action>
+	</object>
+	<!-- Mod economia: registro della cassa -->
+	<object hotkey="economia.registro">
+		<action on="Press">economiaMostraRegistro();</action>
+	</object>
+	<!-- Mod economia: appicca un fuoco sotto il cursore -->
+	<object hotkey="economia.fuoco">
+		<action on="Press">economiaAppiccaFuoco();</action>
+	</object>
+</object>

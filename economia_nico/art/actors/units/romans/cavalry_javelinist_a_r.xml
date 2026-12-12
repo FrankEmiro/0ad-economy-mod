@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="Base">
+      <mesh>skeletal/new/m_armor_tunic_short.dae</mesh>
+      <props>
+        <prop actor="props/units/heads/new/head_hele_a.xml" attachpoint="head"/>
+        <prop actor="props/units/weapons/jav_ammo.xml" attachpoint="ammo"/>
+        <prop actor="props/units/shields/samn_scutum_adv.xml" attachpoint="shield"/>
+      </props>
+      <textures>
+        <texture file="skeletal/hele/linothorax_01_spec.png" name="specTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="Samnite-Attic-01">
+      <props>
+        <prop actor="props/units/helmets/hele_attic_a1.xml" attachpoint="helmet"/>
+      </props>
+    </variant>
+    <variant frequency="1" name="Samnite-Attic-02">
+      <props>
+        <prop actor="props/units/helmets/hele_attic_a2.xml" attachpoint="helmet"/>
+      </props>
+    </variant>
+    <variant frequency="1" name="Samnite-Attic-03">
+      <props>
+        <prop actor="props/units/helmets/hele_attic_a3.xml" attachpoint="helmet"/>
+      </props>
+    </variant>
+    <variant frequency="1" name="Samnite-Attic-04">
+      <props>
+        <prop actor="props/units/helmets/hele_attic_a4.xml" attachpoint="helmet"/>
+      </props>
+    </variant>
+    <variant frequency="1" name="Samnite-Phrygian-01">
+      <props>
+        <prop actor="props/units/helmets/hele_phrygian_a11.xml" attachpoint="helmet"/>
+      </props>
+    </variant>
+    <variant frequency="1" name="Rome-Montefortino-01">
+      <props>
+        <prop actor="props/units/helmets/rome_helmet_montefortino_c.xml" attachpoint="helmet"/>
+      </props>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="ital-linothorax-1a">
+      <textures>
+        <texture file="skeletal/ital/linothorax_01_01.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="ital-linothorax-1b">
+      <textures>
+        <texture file="skeletal/ital/linothorax_01_02.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="ital-linothorax-1c">
+      <textures>
+        <texture file="skeletal/ital/linothorax_01_03.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="ital-linothorax-1d">
+      <textures>
+        <texture file="skeletal/ital/linothorax_01_04.png" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant file="biped/rider/cavalry/base_javelin_relax.xml" frequency="1" name="Javelinist-Relax"/>
+    <variant file="biped/rider/carry_meat.xml"/>
+  </group>
+  <group>
+    <variant frequency="1" name="Idle"/>
+    <variant file="biped/rider/cavalry/attack_ranged_javelin.xml"/>
+    <variant file="biped/rider/promotion_shield.xml"/>
+    <variant file="biped/rider/attack_slaughter_shield_rome.xml"/>
+    <variant file="biped/gather_meat.xml"/>
+    <variant file="biped/rider/death_ranged.xml"/>
+  </group>
+  <!-- Mod economia: aspetto di ricchi e nobili -->
+  <group>
+    <variant frequency="1" name="economia_comune"/>
+    <variant frequency="0" name="economia_ricco">
+      <props>
+        <prop actor="props/units/capes/rider/cape_med_player.xml" attachpoint="root"/>
+        <prop actor="props/economia/borsa.xml" attachpoint="sheath_02_R"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_moltoricco">
+      <props>
+        <prop actor="props/units/capes/rider/cape_long_player.xml" attachpoint="root"/>
+        <prop actor="props/economia/borsa.xml" attachpoint="sheath_02_R"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_nobile">
+      <props>
+        <prop actor="props/units/capes/rider/cape_long_player.xml" attachpoint="root"/>
+        <prop actor="props/units/helmets/props/laurel_head.xml" attachpoint="helmet"/>
+        <prop actor="props/economia/borsa.xml" attachpoint="sheath_02_R"/>
+      </props>
+    </variant>
+  </group>
+  <!-- Mod economia: insegne della casata -->
+  <group>
+    <variant frequency="1" name="economia_senzafascia"/>
+    <variant frequency="0" name="economia_fascia_0">
+      <props>
+        <prop actor="props/economia/fascia_m_0.xml" attachpoint="fauld"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_fascia_1">
+      <props>
+        <prop actor="props/economia/fascia_m_1.xml" attachpoint="fauld"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_fascia_2">
+      <props>
+        <prop actor="props/economia/fascia_m_2.xml" attachpoint="fauld"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_fascia_3">
+      <props>
+        <prop actor="props/economia/fascia_m_3.xml" attachpoint="fauld"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_fascia_4">
+      <props>
+        <prop actor="props/economia/fascia_m_4.xml" attachpoint="fauld"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_fascia_5">
+      <props>
+        <prop actor="props/economia/fascia_m_5.xml" attachpoint="fauld"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_fascia_6">
+      <props>
+        <prop actor="props/economia/fascia_m_6.xml" attachpoint="fauld"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_fascia_7">
+      <props>
+        <prop actor="props/economia/fascia_m_7.xml" attachpoint="fauld"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_fascia_8">
+      <props>
+        <prop actor="props/economia/fascia_m_8.xml" attachpoint="fauld"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_fascia_9">
+      <props>
+        <prop actor="props/economia/fascia_m_9.xml" attachpoint="fauld"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_fascia_10">
+      <props>
+        <prop actor="props/economia/fascia_m_10.xml" attachpoint="fauld"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_fascia_11">
+      <props>
+        <prop actor="props/economia/fascia_m_11.xml" attachpoint="fauld"/>
+      </props>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="economia_senzaanello"/>
+    <variant frequency="0" name="economia_anello_0">
+      <props>
+        <prop actor="props/economia/anello_0.xml" attachpoint="root"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_anello_1">
+      <props>
+        <prop actor="props/economia/anello_1.xml" attachpoint="root"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_anello_2">
+      <props>
+        <prop actor="props/economia/anello_2.xml" attachpoint="root"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_anello_3">
+      <props>
+        <prop actor="props/economia/anello_3.xml" attachpoint="root"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_anello_4">
+      <props>
+        <prop actor="props/economia/anello_4.xml" attachpoint="root"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_anello_5">
+      <props>
+        <prop actor="props/economia/anello_5.xml" attachpoint="root"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_anello_6">
+      <props>
+        <prop actor="props/economia/anello_6.xml" attachpoint="root"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_anello_7">
+      <props>
+        <prop actor="props/economia/anello_7.xml" attachpoint="root"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_anello_8">
+      <props>
+        <prop actor="props/economia/anello_8.xml" attachpoint="root"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_anello_9">
+      <props>
+        <prop actor="props/economia/anello_9.xml" attachpoint="root"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_anello_10">
+      <props>
+        <prop actor="props/economia/anello_10.xml" attachpoint="root"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_anello_11">
+      <props>
+        <prop actor="props/economia/anello_11.xml" attachpoint="root"/>
+      </props>
+    </variant>
+  </group>
+  <!-- Mod economia: spade -->
+  <group>
+    <variant frequency="1" name="economia_senzaspada"/>
+    <variant frequency="0" name="economia_spada_1_0">
+      <props>
+        <prop actor="props/units/weapons/xiphos.xml" attachpoint="weapon_R"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_spada_1_1">
+      <props>
+        <prop actor="props/units/weapons/gladius.xml" attachpoint="weapon_R"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_spada_1_2">
+      <props>
+        <prop actor="props/units/weapons/sword/han_jian_a.xml" attachpoint="weapon_R"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_spada_2_0">
+      <props>
+        <prop actor="props/units/weapons/spartan_sword.xml" attachpoint="weapon_R"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_spada_2_1">
+      <props>
+        <prop actor="props/units/weapons/sword/han_sword_01.xml" attachpoint="weapon_R"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_spada_2_2">
+      <props>
+        <prop actor="props/units/weapons/sword/han_jian_c.xml" attachpoint="weapon_R"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_spada_3_0">
+      <props>
+        <prop actor="props/units/weapons/broadsword.xml" attachpoint="weapon_R"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_spada_3_1">
+      <props>
+        <prop actor="props/units/weapons/csword.xml" attachpoint="weapon_R"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_spada_3_2">
+      <props>
+        <prop actor="props/units/weapons/sword/han_sword_03.xml" attachpoint="weapon_R"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_spada_4_0">
+      <props>
+        <prop actor="props/units/weapons/xiphos_alexander.xml" attachpoint="weapon_R"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_spada_4_1">
+      <props>
+        <prop actor="props/units/weapons/longsword_mauryan.xml" attachpoint="weapon_R"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_spada_4_2">
+      <props>
+        <prop actor="props/units/weapons/sword/han_sword_liu_bang.xml" attachpoint="weapon_R"/>
+      </props>
+    </variant>
+  </group>
+  <!-- Mod economia: lance -->
+  <group>
+    <variant frequency="1" name="economia_senzalancia"/>
+    <variant frequency="0" name="economia_lancia_1">
+      <props>
+        <prop actor="props/units/weapons/spear.xml" attachpoint="weapon_R"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_lancia_2">
+      <props>
+        <prop actor="props/units/weapons/spear_hoplite.xml" attachpoint="weapon_R"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_lancia_3">
+      <props>
+        <prop actor="props/units/weapons/spear_long_iron.xml" attachpoint="weapon_R"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_lancia_4">
+      <props>
+        <prop actor="props/units/weapons/spear_gold.xml" attachpoint="weapon_R"/>
+      </props>
+    </variant>
+  </group>
+  <!-- Mod economia: scudi -->
+  <group>
+    <variant frequency="1" name="economia_senzascudo"/>
+    <variant frequency="0" name="economia_scudo_1">
+      <props>
+        <prop actor="props/units/shields/arab_round_01.xml" attachpoint="shield"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_scudo_2">
+      <props>
+        <prop actor="props/units/shields/aspis_athen_b.xml" attachpoint="shield"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_scudo_3">
+      <props>
+        <prop actor="props/units/shields/clipeus_rome_03.xml" attachpoint="shield"/>
+      </props>
+    </variant>
+    <variant frequency="0" name="economia_scudo_4">
+      <props>
+        <prop actor="props/units/shields/aspis_mace_argyraspides.xml" attachpoint="shield"/>
+      </props>
+    </variant>
+  </group>
+  <!-- Mod economia: vestiti delle cariche -->
+  <group>
+    <variant frequency="1" name="economia_senzacarica"/>
+    <variant frequency="0" name="economia_carica_tesoriere">
+      <mesh>skeletal/new/m_dress_sleeves.dae</mesh>
+      <props>
+        <prop actor="props/units/helmets/hele_kausia_cap_white.xml" attachpoint="helmet"/>
+        <prop actor="props/economia/borsa.xml" attachpoint="sheath_02_R"/>
+        <prop actor="" attachpoint="weapon_R"/>
+        <prop actor="" attachpoint="shield_arm"/>
+      </props>
+      <textures>
+        <texture file="skeletal/pers/robes_healer_01.png" name="baseTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+      </textures>
+    </variant>
+    <variant frequency="0" name="economia_carica_generale">
+      <mesh>skeletal/new/m_armor_tunic_short.dae</mesh>
+      <props>
+        <prop actor="props/units/helmets/hele_thracian_b7_crested_hero.xml" attachpoint="helmet"/>
+        <prop actor="props/units/weapons/xiphos_alexander.xml" attachpoint="weapon_R"/>
+        <prop actor="props/units/weapons/sheath_xiphos.xml" attachpoint="sheath_01_R"/>
+      </props>
+      <textures>
+        <texture file="skeletal/mace/cuirass_vergina_01_05.png" name="baseTex"/>
+        <texture file="skeletal/mace/cuirass_vergina_01_spec.png" name="specTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+      </textures>
+    </variant>
+    <variant frequency="0" name="economia_carica_giudice">
+      <mesh>skeletal/new/m_dress.dae</mesh>
+      <props>
+        <prop actor="props/units/heads/new/head_hele_healer.xml" attachpoint="head"/>
+        <prop actor="props/units/helmets/props/laurel_head.xml" attachpoint="helmet"/>
+        <prop actor="props/units/staff.xml" attachpoint="weapon_R"/>
+        <prop actor="" attachpoint="shield_arm"/>
+      </props>
+      <textures>
+        <texture file="skeletal/rome/robes_healer_01.png" name="baseTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+      </textures>
+    </variant>
+  </group>
+  <material>player_trans_norm_spec.xml</material>
+</actor>

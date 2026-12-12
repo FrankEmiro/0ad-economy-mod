@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mod economia: il drago distruttore. Aspetto: il drago nero (OpenGameArt). -->
+<Entity parent="gaia/economia_drago">
+  <Attack>
+    <Melee>
+      <Damage>
+        <Hack>12</Hack>
+        <Crush>30</Crush>
+      </Damage>
+      <Bonuses>
+        <BonusMura>
+          <Classes>Structure</Classes>
+          <Multiplier>6</Multiplier>
+        </BonusMura>
+      </Bonuses>
+      <RepeatTime>1800</RepeatTime>
+    </Melee>
+  </Attack>
+  <Identity>
+    <GenericName>Destroyer dragon</GenericName>
+    <Tooltip>Created by a priest: 800 health, slow, strong against walls and buildings (6 times), weak against units.</Tooltip>
+    <Icon>economia/drago_distruttore.png</Icon>
+    <Classes datatype="tokens">DragonGioco</Classes>
+  </Identity>
+  <UnitMotion>
+    <WalkSpeed op="mul">0.8</WalkSpeed>
+  </UnitMotion>
+  <Position>
+    <Altitude>10.0</Altitude>
+  </Position>
+  <StatusBars>
+    <HeightOffset>11.0</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>fauna/economia_drago.xml</Actor>
+  </VisualActor>
+</Entity>

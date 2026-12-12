@@ -1,0 +1,9 @@
+I file in art/actors/ sono copie modificate dei modelli di 0 A.D. (Wildfire Games),
+licenza Creative Commons Attribuzione - Condividi allo stesso modo 3.0 (CC BY-SA 3.0).
+Modifica: aggiunte le varianti per mantello, alloro, borsa e bastone (mod economia, generate con
+strumenti/crea_aspetto.py).
+Il sacco di monete, la borsa e il bastone (art/meshes/props/economia, art/textures/skins/props/
+economia_sacco.png ed economia_bastone.png, art/actors/props/economia) sono lavori originali del mod,
+disegnati in Blockbench.
+Il grembiule e la cesta di pane sono lavori originali del mod, calcolati da strumenti/crea_botteghe.py
+(il grembiule segue la forma dei corpi del gioco, di Wildfire Games, CC BY-SA 3.0).

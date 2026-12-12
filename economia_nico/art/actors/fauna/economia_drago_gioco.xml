@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mod economia: drago col modello GIA' PRESENTE nel gioco (skeletal/dragon.dae), al quale il mod ha aggiunto scheletro, pesi e animazioni (blender/drago_gioco_rig.py). -->
+<actor version="1">
+  <castshadow/>
+  <float/>
+  <group>
+    <variant frequency="1" name="Base">
+      <mesh>skeletal/economia_drago_gioco.dae</mesh>
+      <textures>
+        <texture file="skeletal/animal_dragon.dds" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="economia_dragovola">
+      <animations>
+        <animation file="economia_dgioco_volo.dae" name="Idle" speed="25"/>
+        <animation file="economia_dgioco_volo.dae" name="Walk" speed="30"/>
+        <animation file="economia_dgioco_volo.dae" name="Run" speed="40"/>
+        <animation file="economia_dgioco_attack.dae" name="Melee" speed="30"/>
+        <animation file="economia_dgioco_die.dae" name="Death" speed="30"/>
+      </animations>
+    </variant>
+    <variant frequency="0" name="economia_dragoterra">
+      <animations>
+        <animation file="economia_dgioco_idle.dae" name="Idle" speed="30"/>
+        <animation file="economia_dgioco_walk.dae" name="Walk" speed="30"/>
+        <animation file="economia_dgioco_walk.dae" name="Run" speed="40"/>
+        <animation file="economia_dgioco_attack.dae" name="Melee" speed="30"/>
+        <animation file="economia_dgioco_die.dae" name="Death" speed="30"/>
+      </animations>
+    </variant>
+  </group>
+  <material>no_trans_norm_spec.xml</material>
+</actor>

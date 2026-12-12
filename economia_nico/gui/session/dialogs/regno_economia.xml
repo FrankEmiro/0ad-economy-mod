@@ -1,0 +1,921 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Mod economia: finestra unica "Regno". Generata da strumenti/crea_finestra_regno.py: modificare quello, non questo file. -->
+<object name="economiaRegno" size="50%-490 50%-355 50%+490 50%+355" type="image" sprite="EcoFinestra" hidden="true" z="204">
+	<action on="Tick">economiaAggiornaRegno();</action>
+	<object size="8 8 100%-8 40" type="image" sprite="EcoTitolo" ghost="true"/>
+	<object size="22 12 180 36" type="text" style="ModernLeftLabelText" font="sans-bold-18" ghost="true"><translatableAttribute id="caption">Kingdom</translatableAttribute></object>
+	<object name="economiaRegnoCassa" size="200 13 100%-200 35" type="text" style="ModernLabelText" font="sans-bold-14" ghost="true"/>
+	<object type="button" size="100%-108 12 100%-14 36" style="EcoBottone" font="sans-bold-12" z="20">
+		<translatableAttribute id="caption">Close</translatableAttribute>
+		<action on="Press">economiaChiudiRegno();</action>
+	</object>
+	<object name="economiaLinguetta0" type="button" size="20 46 172 74" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+		<action on="Press">economiaScegliScheda(0);</action>
+	</object>
+	<object name="economiaLinguetta1" type="button" size="176 46 328 74" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+		<action on="Press">economiaScegliScheda(1);</action>
+	</object>
+	<object name="economiaLinguetta2" type="button" size="332 46 484 74" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+		<action on="Press">economiaScegliScheda(2);</action>
+	</object>
+	<object name="economiaLinguetta3" type="button" size="488 46 640 74" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+		<action on="Press">economiaScegliScheda(3);</action>
+	</object>
+	<object name="economiaLinguetta4" type="button" size="644 46 796 74" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+		<action on="Press">economiaScegliScheda(4);</action>
+	</object>
+	<object name="economiaLinguetta5" type="button" size="800 46 952 74" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+		<action on="Press">economiaScegliScheda(5);</action>
+	</object>
+	<object name="economiaRegistro" size="0 84 100% 100%" hidden="true">
+		<action on="Tick">economiaAggiornaRegistro();</action>
+		<object size="24 2 440 24" type="text" style="ModernLeftLabelText" font="sans-bold-14" ghost="true"><translatableAttribute id="caption">Income and expenses</translatableAttribute></object>
+		<object name="economiaVoci" size="24 30 290 556" type="text" style="ModernLeftLabelText" font="sans-13" ghost="true" text_valign="top"/>
+		<object name="economiaOggi" size="290 30 370 556" type="text" style="ModernLabelText" font="sans-13" ghost="true" text_valign="top"/>
+		<object name="economiaIeri" size="374 30 454 556" type="text" style="ModernLabelText" font="sans-13" ghost="true" text_valign="top"/>
+		<object name="economiaNota" size="24 560 454 584" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true"/>
+		<object size="478 6 479 560" type="image" sprite="color:140 116 64 160" ghost="true"/>
+		<object size="500 2 956 24" type="text" style="ModernLeftLabelText" font="sans-bold-14" ghost="true"><translatableAttribute id="caption">Taxes</translatableAttribute></object>
+		<object size="500 34 600 60" type="text" style="ModernLeftLabelText" font="sans-13" ghost="true"><translatableAttribute id="caption">Workers</translatableAttribute></object>
+		<object name="economiaTassa0_0" type="button" size="604 34 686 60" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaScegliTassa(0, 0);</action>
+		</object>
+		<object name="economiaTassa0_1" type="button" size="692 34 774 60" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaScegliTassa(0, 1);</action>
+		</object>
+		<object name="economiaTassa0_2" type="button" size="780 34 862 60" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaScegliTassa(0, 2);</action>
+		</object>
+		<object name="economiaTassa0_3" type="button" size="868 34 950 60" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaScegliTassa(0, 3);</action>
+		</object>
+		<object size="500 68 600 94" type="text" style="ModernLeftLabelText" font="sans-13" ghost="true"><translatableAttribute id="caption">Merchants</translatableAttribute></object>
+		<object name="economiaTassa1_0" type="button" size="604 68 686 94" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaScegliTassa(1, 0);</action>
+		</object>
+		<object name="economiaTassa1_1" type="button" size="692 68 774 94" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaScegliTassa(1, 1);</action>
+		</object>
+		<object name="economiaTassa1_2" type="button" size="780 68 862 94" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaScegliTassa(1, 2);</action>
+		</object>
+		<object name="economiaTassa1_3" type="button" size="868 68 950 94" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaScegliTassa(1, 3);</action>
+		</object>
+		<object size="500 102 600 128" type="text" style="ModernLeftLabelText" font="sans-13" ghost="true"><translatableAttribute id="caption">Warriors</translatableAttribute></object>
+		<object name="economiaTassa2_0" type="button" size="604 102 686 128" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaScegliTassa(2, 0);</action>
+		</object>
+		<object name="economiaTassa2_1" type="button" size="692 102 774 128" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaScegliTassa(2, 1);</action>
+		</object>
+		<object name="economiaTassa2_2" type="button" size="780 102 862 128" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaScegliTassa(2, 2);</action>
+		</object>
+		<object name="economiaTassa2_3" type="button" size="868 102 950 128" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaScegliTassa(2, 3);</action>
+		</object>
+		<object size="500 160 956 182" type="text" style="ModernLeftLabelText" font="sans-bold-14" ghost="true"><translatableAttribute id="caption">Automatic selling</translatableAttribute></object>
+		<object name="economiaVendita" type="button" size="500 190 780 218" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaCambiaVendita();</action>
+		</object>
+		<object size="500 226 956 290" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true"><translatableAttribute id="caption">If on, when the treasury drops below 300 denarii the market sells surplus stock by itself.</translatableAttribute></object>
+	</object>
+	<object name="economiaPiazze" size="0 84 100% 100%" hidden="true">
+		<action on="Tick">economiaAggiornaCitta();</action>
+		<object name="economiaPiazzeSotto" size="20 0 100%-20 28" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+		<object size="170 30 222 62" type="image" tooltip="Food x50" tooltip_style="sessionToolTip">
+			<object size="0 6 100% 26" type="text" style="ModernLabelText" font="sans-bold-12" ghost="true"><translatableAttribute id="caption">Food</translatableAttribute></object>
+		</object>
+		<object size="222 30 274 62" type="image" tooltip="Wood x50" tooltip_style="sessionToolTip">
+			<object size="0 6 100% 26" type="text" style="ModernLabelText" font="sans-bold-12" ghost="true"><translatableAttribute id="caption">Wood</translatableAttribute></object>
+		</object>
+		<object size="274 30 326 62" type="image" tooltip="Stone x50" tooltip_style="sessionToolTip">
+			<object size="0 6 100% 26" type="text" style="ModernLabelText" font="sans-bold-12" ghost="true"><translatableAttribute id="caption">Stone</translatableAttribute></object>
+		</object>
+		<object size="326 30 378 62" type="image" tooltip="Metal x50" tooltip_style="sessionToolTip">
+			<object size="0 6 100% 26" type="text" style="ModernLabelText" font="sans-bold-12" ghost="true"><translatableAttribute id="caption">Metal</translatableAttribute></object>
+		</object>
+		<object size="378 30 430 62" type="image" tooltip="Bread" tooltip_style="sessionToolTip">
+			<object size="10 0 42 32" type="image" sprite="stretched:session/icons/merci/pane.png" ghost="true"/>
+		</object>
+		<object size="430 30 482 62" type="image" tooltip="Tools" tooltip_style="sessionToolTip">
+			<object size="10 0 42 32" type="image" sprite="stretched:session/icons/merci/attrezzi.png" ghost="true"/>
+		</object>
+		<object size="482 30 534 62" type="image" tooltip="Swords" tooltip_style="sessionToolTip">
+			<object size="10 0 42 32" type="image" sprite="stretched:session/icons/merci/spade.png" ghost="true"/>
+		</object>
+		<object size="534 30 586 62" type="image" tooltip="Spears" tooltip_style="sessionToolTip">
+			<object size="10 0 42 32" type="image" sprite="stretched:session/icons/merci/lance.png" ghost="true"/>
+		</object>
+		<object size="586 30 638 62" type="image" tooltip="Shields" tooltip_style="sessionToolTip">
+			<object size="10 0 42 32" type="image" sprite="stretched:session/icons/merci/scudi.png" ghost="true"/>
+		</object>
+		<object size="638 30 690 62" type="image" tooltip="Bows" tooltip_style="sessionToolTip">
+			<object size="10 0 42 32" type="image" sprite="stretched:session/icons/merci/archi.png" ghost="true"/>
+		</object>
+		<object size="690 30 742 62" type="image" tooltip="Wine" tooltip_style="sessionToolTip">
+			<object size="10 0 42 32" type="image" sprite="stretched:session/icons/merci/vino.png" ghost="true"/>
+		</object>
+		<object size="742 30 794 62" type="image" tooltip="Pottery" tooltip_style="sessionToolTip">
+			<object size="10 0 42 32" type="image" sprite="stretched:session/icons/merci/ceramiche.png" ghost="true"/>
+		</object>
+		<object size="794 30 846 62" type="image" tooltip="Medicine" tooltip_style="sessionToolTip">
+			<object size="10 0 42 32" type="image" sprite="stretched:session/icons/merci/medicine.png" ghost="true"/>
+		</object>
+		<object size="846 30 898 62" type="image" tooltip="Clothes" tooltip_style="sessionToolTip">
+			<object size="10 0 42 32" type="image" sprite="stretched:session/icons/merci/vestiti.png" ghost="true"/>
+		</object>
+		<object size="898 30 950 62" type="image" tooltip="Jewellery" tooltip_style="sessionToolTip">
+			<object size="10 0 42 32" type="image" sprite="stretched:session/icons/merci/gioielli.png" ghost="true"/>
+		</object>
+		<object size="20 66 100%-20 300">
+			<repeat count="6">
+				<object name="economiaPiazza[n]" size="0 0 100% 38" hidden="true">
+					<object name="economiaPiazza[n]_nome" type="button" size="0 2 164 36" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip"/>
+					<object name="economiaPiazza[n]_food" size="150 0 202 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+					<object name="economiaPiazza[n]_b_food" size="150 0 202 38" type="button" sprite="color:0 0 0 0" sprite_over="color:255 255 255 60" sprite_pressed="color:255 255 255 110" sprite_disabled="color:0 0 0 0" tooltip_style="sessionToolTip"/>
+					<object name="economiaPiazza[n]_wood" size="202 0 254 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+					<object name="economiaPiazza[n]_b_wood" size="202 0 254 38" type="button" sprite="color:0 0 0 0" sprite_over="color:255 255 255 60" sprite_pressed="color:255 255 255 110" sprite_disabled="color:0 0 0 0" tooltip_style="sessionToolTip"/>
+					<object name="economiaPiazza[n]_stone" size="254 0 306 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+					<object name="economiaPiazza[n]_b_stone" size="254 0 306 38" type="button" sprite="color:0 0 0 0" sprite_over="color:255 255 255 60" sprite_pressed="color:255 255 255 110" sprite_disabled="color:0 0 0 0" tooltip_style="sessionToolTip"/>
+					<object name="economiaPiazza[n]_metal" size="306 0 358 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+					<object name="economiaPiazza[n]_b_metal" size="306 0 358 38" type="button" sprite="color:0 0 0 0" sprite_over="color:255 255 255 60" sprite_pressed="color:255 255 255 110" sprite_disabled="color:0 0 0 0" tooltip_style="sessionToolTip"/>
+					<object name="economiaPiazza[n]_pane" size="358 0 410 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+					<object name="economiaPiazza[n]_b_pane" size="358 0 410 38" type="button" sprite="color:0 0 0 0" sprite_over="color:255 255 255 60" sprite_pressed="color:255 255 255 110" sprite_disabled="color:0 0 0 0" tooltip_style="sessionToolTip"/>
+					<object name="economiaPiazza[n]_attrezzi" size="410 0 462 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+					<object name="economiaPiazza[n]_b_attrezzi" size="410 0 462 38" type="button" sprite="color:0 0 0 0" sprite_over="color:255 255 255 60" sprite_pressed="color:255 255 255 110" sprite_disabled="color:0 0 0 0" tooltip_style="sessionToolTip"/>
+					<object name="economiaPiazza[n]_spada" size="462 0 514 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+					<object name="economiaPiazza[n]_b_spada" size="462 0 514 38" type="button" sprite="color:0 0 0 0" sprite_over="color:255 255 255 60" sprite_pressed="color:255 255 255 110" sprite_disabled="color:0 0 0 0" tooltip_style="sessionToolTip"/>
+					<object name="economiaPiazza[n]_lancia" size="514 0 566 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+					<object name="economiaPiazza[n]_b_lancia" size="514 0 566 38" type="button" sprite="color:0 0 0 0" sprite_over="color:255 255 255 60" sprite_pressed="color:255 255 255 110" sprite_disabled="color:0 0 0 0" tooltip_style="sessionToolTip"/>
+					<object name="economiaPiazza[n]_scudo" size="566 0 618 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+					<object name="economiaPiazza[n]_b_scudo" size="566 0 618 38" type="button" sprite="color:0 0 0 0" sprite_over="color:255 255 255 60" sprite_pressed="color:255 255 255 110" sprite_disabled="color:0 0 0 0" tooltip_style="sessionToolTip"/>
+					<object name="economiaPiazza[n]_arco" size="618 0 670 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+					<object name="economiaPiazza[n]_b_arco" size="618 0 670 38" type="button" sprite="color:0 0 0 0" sprite_over="color:255 255 255 60" sprite_pressed="color:255 255 255 110" sprite_disabled="color:0 0 0 0" tooltip_style="sessionToolTip"/>
+					<object name="economiaPiazza[n]_vino" size="670 0 722 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+					<object name="economiaPiazza[n]_b_vino" size="670 0 722 38" type="button" sprite="color:0 0 0 0" sprite_over="color:255 255 255 60" sprite_pressed="color:255 255 255 110" sprite_disabled="color:0 0 0 0" tooltip_style="sessionToolTip"/>
+					<object name="economiaPiazza[n]_ceramiche" size="722 0 774 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+					<object name="economiaPiazza[n]_b_ceramiche" size="722 0 774 38" type="button" sprite="color:0 0 0 0" sprite_over="color:255 255 255 60" sprite_pressed="color:255 255 255 110" sprite_disabled="color:0 0 0 0" tooltip_style="sessionToolTip"/>
+					<object name="economiaPiazza[n]_medicine" size="774 0 826 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+					<object name="economiaPiazza[n]_b_medicine" size="774 0 826 38" type="button" sprite="color:0 0 0 0" sprite_over="color:255 255 255 60" sprite_pressed="color:255 255 255 110" sprite_disabled="color:0 0 0 0" tooltip_style="sessionToolTip"/>
+					<object name="economiaPiazza[n]_vestiti" size="826 0 878 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+					<object name="economiaPiazza[n]_b_vestiti" size="826 0 878 38" type="button" sprite="color:0 0 0 0" sprite_over="color:255 255 255 60" sprite_pressed="color:255 255 255 110" sprite_disabled="color:0 0 0 0" tooltip_style="sessionToolTip"/>
+					<object name="economiaPiazza[n]_gioielli" size="878 0 930 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+					<object name="economiaPiazza[n]_b_gioielli" size="878 0 930 38" type="button" sprite="color:0 0 0 0" sprite_over="color:255 255 255 60" sprite_pressed="color:255 255 255 110" sprite_disabled="color:0 0 0 0" tooltip_style="sessionToolTip"/>
+				</object>
+			</repeat>
+		</object>
+		<object size="20 302 100%-20 340" type="image" sprite="EcoScheda" ghost="true">
+			<object size="4 2 164 36" type="text" style="ModernLeftLabelText" font="sans-bold-12" ghost="true"><translatableAttribute id="caption">Travelling with merchants</translatableAttribute></object>
+			<object name="economiaViaggioTot_food" size="150 0 202 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+			<object name="economiaViaggioTot_wood" size="202 0 254 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+			<object name="economiaViaggioTot_stone" size="254 0 306 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+			<object name="economiaViaggioTot_metal" size="306 0 358 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+			<object name="economiaViaggioTot_pane" size="358 0 410 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+			<object name="economiaViaggioTot_attrezzi" size="410 0 462 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+			<object name="economiaViaggioTot_spada" size="462 0 514 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+			<object name="economiaViaggioTot_lancia" size="514 0 566 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+			<object name="economiaViaggioTot_scudo" size="566 0 618 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+			<object name="economiaViaggioTot_arco" size="618 0 670 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+			<object name="economiaViaggioTot_vino" size="670 0 722 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+			<object name="economiaViaggioTot_ceramiche" size="722 0 774 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+			<object name="economiaViaggioTot_medicine" size="774 0 826 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+			<object name="economiaViaggioTot_vestiti" size="826 0 878 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+			<object name="economiaViaggioTot_gioielli" size="878 0 930 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+		</object>
+		<object size="20 346 100%-20 370">
+			<object size="4 0 100 24" type="text" style="ModernLeftLabelText" font="sans-bold-12" ghost="true"><translatableAttribute id="caption">Buying and selling</translatableAttribute></object>
+			<object name="economiaScambioQ0" type="button" style="EcoBottone" size="104 0 146 24" font="sans-bold-12" tooltip_style="sessionToolTip"/>
+			<object name="economiaScambioQ1" type="button" style="EcoBottone" size="150 0 192 24" font="sans-bold-12" tooltip_style="sessionToolTip"/>
+			<object name="economiaScambioQ2" type="button" style="EcoBottone" size="196 0 238 24" font="sans-bold-12" tooltip_style="sessionToolTip"/>
+			<object name="economiaScambioQ3" type="button" style="EcoBottone" size="242 0 284 24" font="sans-bold-12" tooltip_style="sessionToolTip"/>
+			<object name="economiaScambioQ4" type="button" style="EcoBottone" size="288 0 330 24" font="sans-bold-12" tooltip_style="sessionToolTip"/>
+			<object name="economiaScambioQ5" type="button" style="EcoBottone" size="334 0 376 24" font="sans-bold-12" tooltip_style="sessionToolTip"/>
+			<object name="economiaScambioL0" type="button" style="EcoBottone" size="392 0 464 24" font="sans-bold-12" tooltip_style="sessionToolTip" hidden="true"/>
+			<object name="economiaScambioL1" type="button" style="EcoBottone" size="468 0 540 24" font="sans-bold-12" tooltip_style="sessionToolTip" hidden="true"/>
+			<object name="economiaScambioL2" type="button" style="EcoBottone" size="544 0 616 24" font="sans-bold-12" tooltip_style="sessionToolTip" hidden="true"/>
+			<object name="economiaScambioL3" type="button" style="EcoBottone" size="620 0 692 24" font="sans-bold-12" tooltip_style="sessionToolTip" hidden="true"/>
+			<object name="economiaScambioCompra" type="button" style="EcoBottone" size="702 0 810 24" font="sans-bold-12" tooltip_style="sessionToolTip"><translatableAttribute id="caption">Buy</translatableAttribute></object>
+			<object name="economiaScambioVendi" type="button" style="EcoBottone" size="816 0 924 24" font="sans-bold-12" tooltip_style="sessionToolTip"><translatableAttribute id="caption">Vendi</translatableAttribute></object>
+		</object>
+		<object name="economiaScambioInfo" size="24 374 100%-24 406" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true"/>
+		<object size="24 412 956 413" type="image" sprite="color:140 116 64 160" ghost="true"/>
+		<object size="24 420 470 442" type="text" style="ModernLeftLabelText" font="sans-bold-14" ghost="true"><translatableAttribute id="caption">Merchants on the road</translatableAttribute></object>
+		<object name="economiaViaggi" size="24 446 482 586" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true" text_valign="top"/>
+		<object size="500 420 956 442" type="text" style="ModernLeftLabelText" font="sans-bold-14" ghost="true"><translatableAttribute id="caption">Latest deals</translatableAttribute></object>
+		<object name="economiaAffariElenco" size="500 446 956 586" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true" text_valign="top"/>
+	</object>
+	<object name="economiaMagazzino" size="0 84 100% 100%" hidden="true">
+		<action on="Tick">economiaAggiornaMerci();</action>
+		<object name="economiaMerciSotto" size="24 4 560 30" type="text" style="ModernLeftLabelText" font="sans-bold-14" ghost="true"/>
+		<object name="economiaLavoroAuto" type="button" size="590 4 956 30" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaLavoroAutoCambia();</action>
+		</object>
+		<object size="24 42 484 96" type="image" sprite="EcoScheda">
+			<object size="6 7 46 47" type="image" sprite="stretched:session/icons/merci/pane.png" ghost="true"/>
+			<object name="economiaMerce_pane" size="56 3 290 51" type="text" style="ModernLeftLabelText" font="sans-13" tooltip_style="sessionToolTip"/>
+			<object name="economiaAiMiei_pane" type="button" size="296 14 452 40" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaOrdineMerci("uomini", "pane", 0);</action>
+			</object>
+		</object>
+		<object size="496 42 956 96" type="image" sprite="EcoScheda">
+			<object size="6 7 46 47" type="image" sprite="stretched:session/icons/merci/attrezzi.png" ghost="true"/>
+			<object name="economiaMerce_attrezzi" size="56 3 290 51" type="text" style="ModernLeftLabelText" font="sans-13" tooltip_style="sessionToolTip"/>
+			<object name="economiaAiMiei_attrezzi" type="button" size="296 14 452 40" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaOrdineMerci("uomini", "attrezzi", 0);</action>
+			</object>
+		</object>
+		<object size="24 102 484 156" type="image" sprite="EcoScheda">
+			<object size="6 7 46 47" type="image" sprite="stretched:session/icons/merci/spade.png" ghost="true"/>
+			<object name="economiaMerce_spade" size="56 3 290 51" type="text" style="ModernLeftLabelText" font="sans-13" tooltip_style="sessionToolTip"/>
+			<object name="economiaAiMiei_spade" type="button" size="296 14 452 40" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaOrdineMerci("uomini", "spada", 0);</action>
+			</object>
+		</object>
+		<object size="496 102 956 156" type="image" sprite="EcoScheda">
+			<object size="6 7 46 47" type="image" sprite="stretched:session/icons/merci/lance.png" ghost="true"/>
+			<object name="economiaMerce_lance" size="56 3 290 51" type="text" style="ModernLeftLabelText" font="sans-13" tooltip_style="sessionToolTip"/>
+			<object name="economiaAiMiei_lance" type="button" size="296 14 452 40" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaOrdineMerci("uomini", "lancia", 0);</action>
+			</object>
+		</object>
+		<object size="24 162 484 216" type="image" sprite="EcoScheda">
+			<object size="6 7 46 47" type="image" sprite="stretched:session/icons/merci/scudi.png" ghost="true"/>
+			<object name="economiaMerce_scudi" size="56 3 290 51" type="text" style="ModernLeftLabelText" font="sans-13" tooltip_style="sessionToolTip"/>
+			<object name="economiaAiMiei_scudi" type="button" size="296 14 452 40" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaOrdineMerci("uomini", "scudo", 0);</action>
+			</object>
+		</object>
+		<object size="496 162 956 216" type="image" sprite="EcoScheda">
+			<object size="6 7 46 47" type="image" sprite="stretched:session/icons/merci/archi.png" ghost="true"/>
+			<object name="economiaMerce_archi" size="56 3 290 51" type="text" style="ModernLeftLabelText" font="sans-13" tooltip_style="sessionToolTip"/>
+			<object name="economiaAiMiei_archi" type="button" size="296 14 452 40" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaOrdineMerci("uomini", "arco", 0);</action>
+			</object>
+		</object>
+		<object size="24 222 484 276" type="image" sprite="EcoScheda">
+			<object size="6 7 46 47" type="image" sprite="stretched:session/icons/merci/vino.png" ghost="true"/>
+			<object name="economiaMerce_vino" size="56 3 290 51" type="text" style="ModernLeftLabelText" font="sans-13" tooltip_style="sessionToolTip"/>
+			<object name="economiaAiMiei_vino" type="button" size="296 14 452 40" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaOrdineMerci("uomini", "vino", 0);</action>
+			</object>
+		</object>
+		<object size="496 222 956 276" type="image" sprite="EcoScheda">
+			<object size="6 7 46 47" type="image" sprite="stretched:session/icons/merci/ceramiche.png" ghost="true"/>
+			<object name="economiaMerce_ceramiche" size="56 3 290 51" type="text" style="ModernLeftLabelText" font="sans-13" tooltip_style="sessionToolTip"/>
+			<object name="economiaAiMiei_ceramiche" type="button" size="296 14 452 40" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaOrdineMerci("uomini", "ceramiche", 0);</action>
+			</object>
+		</object>
+		<object size="24 282 484 336" type="image" sprite="EcoScheda">
+			<object size="6 7 46 47" type="image" sprite="stretched:session/icons/merci/medicine.png" ghost="true"/>
+			<object name="economiaMerce_medicine" size="56 3 290 51" type="text" style="ModernLeftLabelText" font="sans-13" tooltip_style="sessionToolTip"/>
+			<object name="economiaAiMiei_medicine" type="button" size="296 14 452 40" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaOrdineMerci("uomini", "medicine", 0);</action>
+			</object>
+		</object>
+		<object size="496 282 956 336" type="image" sprite="EcoScheda">
+			<object size="6 7 46 47" type="image" sprite="stretched:session/icons/merci/vestiti.png" ghost="true"/>
+			<object name="economiaMerce_vestiti" size="56 3 290 51" type="text" style="ModernLeftLabelText" font="sans-13" tooltip_style="sessionToolTip"/>
+			<object name="economiaAiMiei_vestiti" type="button" size="296 14 452 40" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaOrdineMerci("uomini", "vestiti", 0);</action>
+			</object>
+		</object>
+		<object size="24 342 484 396" type="image" sprite="EcoScheda">
+			<object size="6 7 46 47" type="image" sprite="stretched:session/icons/merci/gioielli.png" ghost="true"/>
+			<object name="economiaMerce_gioielli" size="56 3 290 51" type="text" style="ModernLeftLabelText" font="sans-13" tooltip_style="sessionToolTip"/>
+			<object name="economiaAiMiei_gioielli" type="button" size="296 14 452 40" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaOrdineMerci("uomini", "gioielli", 0);</action>
+			</object>
+		</object>
+		<object name="economiaMerciNota" size="24 420 956 586" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+	</object>
+	<object name="economiaUomini" size="0 84 100% 100%" hidden="true">
+		<action on="Tick">economiaAggiornaUomini(); economiaAggiornaPopolo();</action>
+		<object name="economiaGruppoTasto0" type="button" size="20 0 204 24" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaScegliGruppo(0);</action>
+		</object>
+		<object name="economiaGruppoTasto1" type="button" size="208 0 392 24" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaScegliGruppo(1);</action>
+		</object>
+		<object name="economiaGruppoTasto2" type="button" size="396 0 580 24" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaScegliGruppo(2);</action>
+		</object>
+		<object name="economiaGruppoTasto3" type="button" size="584 0 768 24" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaScegliGruppo(3);</action>
+		</object>
+		<object name="economiaGruppoTasto4" type="button" size="772 0 956 24" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaScegliGruppo(4);</action>
+		</object>
+		<object name="economiaPopoloTutti" size="0 30 100% 100%">
+		<object name="economiaLista" size="20 4 462 540" type="olist" style="EcoLista" sortable="false" font="sans-stroke-13">
+			<action on="SelectionChange">economiaSceltoDallElenco();</action>
+			<action on="MouseLeftDoubleClickItem">economiaVaiDalUomo();</action>
+			<column id="uomo" textcolor="220 220 220" width="34%"><translatableAttribute id="heading">Name</translatableAttribute></column>
+			<column id="mestiere" textcolor="220 220 220" width="32%"><translatableAttribute id="heading">Trade</translatableAttribute></column>
+			<column id="umore" textcolor="220 220 220" width="22%"><translatableAttribute id="heading">Happiness</translatableAttribute></column>
+			<column id="borsa" textcolor="230 200 110" width="12%"><translatableAttribute id="heading">Purse</translatableAttribute></column>
+		</object>
+		<object name="economiaUominiNota" size="20 544 462 590" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+		<object name="economiaScheda" size="478 0 100%-10 100%" hidden="true">
+			<action on="Tick">economiaAggiornaScheda();</action>
+			<object name="economiaSchedaStemma" type="image" size="4 0 44 40" hidden="true" ghost="true"/>
+			<object name="economiaSchedaNome" size="50 0 486 22" type="text" style="ModernLabelText" font="sans-bold-16" ghost="true"/>
+			<object name="economiaSchedaSotto" size="50 22 486 56" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+			<object name="economiaSchedaDati" size="6 58 486 232" type="text" style="ModernLeftLabelText" font="sans-13" ghost="true"/>
+			<object name="economiaSchedaUmore" size="6 234 486 288" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+			<object name="economiaStoriaTitolo" size="6 290 486 308" type="text" style="ModernLabelText" font="sans-bold-13" ghost="true"><translatableAttribute id="caption">Recent days of their purse</translatableAttribute></object>
+			<object name="economiaStoriaGiorno" size="10 310 104 432" type="text" style="ModernLabelText" font="sans-13" ghost="true" text_valign="top"/>
+			<object name="economiaStoriaPaga" size="104 310 198 432" type="text" style="ModernLabelText" font="sans-13" ghost="true" text_valign="top"/>
+			<object name="economiaStoriaSpese" size="198 310 292 432" type="text" style="ModernLabelText" font="sans-13" ghost="true" text_valign="top"/>
+			<object name="economiaStoriaAltro" size="292 310 386 432" type="text" style="ModernLabelText" font="sans-13" ghost="true" text_valign="top"/>
+			<object name="economiaStoriaBorsa" size="386 310 480 432" type="text" style="ModernLabelText" font="sans-13" ghost="true" text_valign="top"/>
+			<object size="6 440 80 466" type="text" style="ModernLeftLabelText" font="sans-13" ghost="true"><translatableAttribute id="caption">Pay</translatableAttribute></object>
+			<object name="economiaPaga_ridotta" type="button" size="82 440 180 466" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaOrdinePersonale("paga", "ridotta");</action>
+			</object>
+			<object name="economiaPaga_normale" type="button" size="183 440 281 466" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaOrdinePersonale("paga", "normale");</action>
+			</object>
+			<object name="economiaPaga_generosa" type="button" size="284 440 382 466" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaOrdinePersonale("paga", "generosa");</action>
+			</object>
+			<object name="economiaPaga_doppia" type="button" size="385 440 483 466" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaOrdinePersonale("paga", "doppia");</action>
+			</object>
+			<object size="6 470 80 496" type="text" style="ModernLeftLabelText" font="sans-13" ghost="true"><translatableAttribute id="caption">Ration</translatableAttribute></object>
+			<object name="economiaRazione_scarsa" type="button" size="82 470 180 496" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaOrdinePersonale("razione", "scarsa");</action>
+			</object>
+			<object name="economiaRazione_normale" type="button" size="183 470 281 496" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaOrdinePersonale("razione", "normale");</action>
+			</object>
+			<object name="economiaRazione_abbondante" type="button" size="284 470 382 496" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaOrdinePersonale("razione", "abbondante");</action>
+			</object>
+			<object size="6 500 80 526" type="text" style="ModernLeftLabelText" font="sans-13" ghost="true"><translatableAttribute id="caption">Denarii</translatableAttribute></object>
+			<object name="economiaSchedaDai" type="button" size="82 500 180 526" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaOrdinePersonale("dai");</action>
+			</object>
+			<object name="economiaSchedaTogli" type="button" size="183 500 281 526" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaOrdinePersonale("togli");</action>
+			</object>
+			<object name="economiaSchedaTutto" type="button" size="284 500 382 526" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaOrdinePersonale("tutto");</action>
+			</object>
+			<object name="economiaSchedaDono" type="button" size="385 500 483 526" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaDona();</action>
+			</object>
+			<object name="economiaSchedaNota" size="6 532 486 558" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+			<object name="economiaSchedaVai" type="button" size="82 562 280 588" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<translatableAttribute id="caption">Go to them</translatableAttribute>
+				<action on="Press">economiaSchedaVai();</action>
+			</object>
+			<object name="economiaSchedaGuarda" type="button" size="286 562 484 588" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<translatableAttribute id="caption">Look up close</translatableAttribute>
+				<action on="Press">economiaSchedaGuarda();</action>
+			</object>
+		</object>
+		</object>
+		<object name="economiaGruppo" size="0 30 100% 100%" hidden="true">
+			<object size="24 -2 207 23" type="image" sprite="EcoScheda" ghost="true">
+				<object name="economiaCartaT0" size="8 0 130 25" type="text" style="ModernLeftLabelText" font="sans-12" textcolor="189 178 148" ghost="true"/>
+				<object name="economiaCartaV0" size="100 0 175 25" type="text" style="ModernLeftLabelText" font="sans-bold-16" text_align="right" textcolor="255 244 214" ghost="true"/>
+			</object>
+			<object size="211 -2 394 23" type="image" sprite="EcoScheda" ghost="true">
+				<object name="economiaCartaT1" size="8 0 130 25" type="text" style="ModernLeftLabelText" font="sans-12" textcolor="189 178 148" ghost="true"/>
+				<object name="economiaCartaV1" size="100 0 175 25" type="text" style="ModernLeftLabelText" font="sans-bold-16" text_align="right" textcolor="255 244 214" ghost="true"/>
+			</object>
+			<object size="398 -2 581 23" type="image" sprite="EcoScheda" ghost="true">
+				<object name="economiaCartaT2" size="8 0 130 25" type="text" style="ModernLeftLabelText" font="sans-12" textcolor="189 178 148" ghost="true"/>
+				<object name="economiaCartaV2" size="100 0 175 25" type="text" style="ModernLeftLabelText" font="sans-bold-16" text_align="right" textcolor="255 244 214" ghost="true"/>
+			</object>
+			<object size="585 -2 768 23" type="image" sprite="EcoScheda" ghost="true">
+				<object name="economiaCartaT3" size="8 0 130 25" type="text" style="ModernLeftLabelText" font="sans-12" textcolor="189 178 148" ghost="true"/>
+				<object name="economiaCartaV3" size="100 0 175 25" type="text" style="ModernLeftLabelText" font="sans-bold-16" text_align="right" textcolor="255 244 214" ghost="true"/>
+			</object>
+			<object size="772 -2 955 23" type="image" sprite="EcoScheda" ghost="true">
+				<object name="economiaCartaT4" size="8 0 130 25" type="text" style="ModernLeftLabelText" font="sans-12" textcolor="189 178 148" ghost="true"/>
+				<object name="economiaCartaV4" size="100 0 175 25" type="text" style="ModernLeftLabelText" font="sans-bold-16" text_align="right" textcolor="255 244 214" ghost="true"/>
+			</object>
+			<object name="economiaFiltro0" type="button" size="24 26 207 50" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaScegliFiltro(0);</action>
+			</object>
+			<object name="economiaFiltro1" type="button" size="211 26 394 50" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaScegliFiltro(1);</action>
+			</object>
+			<object name="economiaFiltro2" type="button" size="398 26 581 50" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaScegliFiltro(2);</action>
+			</object>
+			<object name="economiaFiltro3" type="button" size="585 26 768 50" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaScegliFiltro(3);</action>
+			</object>
+			<object name="economiaFiltro4" type="button" size="772 26 955 50" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaScegliFiltro(4);</action>
+			</object>
+			<object size="20 56 960 78" type="image" sprite="EcoTesta" ghost="true"/>
+			<object name="economiaTesta0" size="24 56 170 78" type="text" style="ModernLeftLabelText" font="sans-bold-12" textcolor="241 201 75" ghost="true"/>
+			<object name="economiaTesta1" size="170 56 282 78" type="text" style="ModernLabelText" font="sans-bold-12" textcolor="241 201 75" ghost="true"/>
+			<object name="economiaTesta2" size="282 56 394 78" type="text" style="ModernLabelText" font="sans-bold-12" textcolor="241 201 75" ghost="true"/>
+			<object name="economiaTesta3" size="394 56 506 78" type="text" style="ModernLabelText" font="sans-bold-12" textcolor="241 201 75" ghost="true"/>
+			<object name="economiaTesta4" size="506 56 618 78" type="text" style="ModernLabelText" font="sans-bold-12" textcolor="241 201 75" ghost="true"/>
+			<object name="economiaTesta5" size="618 56 730 78" type="text" style="ModernLabelText" font="sans-bold-12" textcolor="241 201 75" ghost="true"/>
+			<object name="economiaTesta6" size="730 56 842 78" type="text" style="ModernLabelText" font="sans-bold-12" textcolor="241 201 75" ghost="true"/>
+			<object name="economiaTesta7" size="842 56 954 78" type="text" style="ModernLabelText" font="sans-bold-12" textcolor="241 201 75" ghost="true"/>
+			<object name="economiaRiga0" size="20 80 960 102">
+				<object name="economiaRiga0_sfondo" size="0 0 100% 100%-1" type="image" ghost="true"/>
+				<object name="economiaRiga0_0" size="4 0 150 22" type="text" style="ModernLeftLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga0_1" size="150 0 262 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga0_2" size="262 0 374 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga0_3" size="374 0 486 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga0_4" size="486 0 598 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga0_5" size="598 0 710 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga0_6" size="710 0 822 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga0_7" size="822 0 934 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga0_tasto" type="button" size="0 0 100% 100%" sprite="color:0 0 0 0" sprite_over="color:255 255 255 35" sprite_pressed="color:255 255 255 70" z="5">
+					<action on="Press">economiaClicRiga(0);</action>
+					<action on="MouseWheelUp">economiaScorriGruppo(-3);</action>
+					<action on="MouseWheelDown">economiaScorriGruppo(3);</action>
+				</object>
+			</object>
+			<object name="economiaRiga1" size="20 102 960 124">
+				<object name="economiaRiga1_sfondo" size="0 0 100% 100%-1" type="image" ghost="true"/>
+				<object name="economiaRiga1_0" size="4 0 150 22" type="text" style="ModernLeftLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga1_1" size="150 0 262 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga1_2" size="262 0 374 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga1_3" size="374 0 486 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga1_4" size="486 0 598 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga1_5" size="598 0 710 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga1_6" size="710 0 822 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga1_7" size="822 0 934 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga1_tasto" type="button" size="0 0 100% 100%" sprite="color:0 0 0 0" sprite_over="color:255 255 255 35" sprite_pressed="color:255 255 255 70" z="5">
+					<action on="Press">economiaClicRiga(1);</action>
+					<action on="MouseWheelUp">economiaScorriGruppo(-3);</action>
+					<action on="MouseWheelDown">economiaScorriGruppo(3);</action>
+				</object>
+			</object>
+			<object name="economiaRiga2" size="20 124 960 146">
+				<object name="economiaRiga2_sfondo" size="0 0 100% 100%-1" type="image" ghost="true"/>
+				<object name="economiaRiga2_0" size="4 0 150 22" type="text" style="ModernLeftLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga2_1" size="150 0 262 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga2_2" size="262 0 374 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga2_3" size="374 0 486 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga2_4" size="486 0 598 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga2_5" size="598 0 710 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga2_6" size="710 0 822 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga2_7" size="822 0 934 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga2_tasto" type="button" size="0 0 100% 100%" sprite="color:0 0 0 0" sprite_over="color:255 255 255 35" sprite_pressed="color:255 255 255 70" z="5">
+					<action on="Press">economiaClicRiga(2);</action>
+					<action on="MouseWheelUp">economiaScorriGruppo(-3);</action>
+					<action on="MouseWheelDown">economiaScorriGruppo(3);</action>
+				</object>
+			</object>
+			<object name="economiaRiga3" size="20 146 960 168">
+				<object name="economiaRiga3_sfondo" size="0 0 100% 100%-1" type="image" ghost="true"/>
+				<object name="economiaRiga3_0" size="4 0 150 22" type="text" style="ModernLeftLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga3_1" size="150 0 262 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga3_2" size="262 0 374 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga3_3" size="374 0 486 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga3_4" size="486 0 598 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga3_5" size="598 0 710 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga3_6" size="710 0 822 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga3_7" size="822 0 934 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga3_tasto" type="button" size="0 0 100% 100%" sprite="color:0 0 0 0" sprite_over="color:255 255 255 35" sprite_pressed="color:255 255 255 70" z="5">
+					<action on="Press">economiaClicRiga(3);</action>
+					<action on="MouseWheelUp">economiaScorriGruppo(-3);</action>
+					<action on="MouseWheelDown">economiaScorriGruppo(3);</action>
+				</object>
+			</object>
+			<object name="economiaRiga4" size="20 168 960 190">
+				<object name="economiaRiga4_sfondo" size="0 0 100% 100%-1" type="image" ghost="true"/>
+				<object name="economiaRiga4_0" size="4 0 150 22" type="text" style="ModernLeftLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga4_1" size="150 0 262 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga4_2" size="262 0 374 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga4_3" size="374 0 486 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga4_4" size="486 0 598 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga4_5" size="598 0 710 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga4_6" size="710 0 822 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga4_7" size="822 0 934 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga4_tasto" type="button" size="0 0 100% 100%" sprite="color:0 0 0 0" sprite_over="color:255 255 255 35" sprite_pressed="color:255 255 255 70" z="5">
+					<action on="Press">economiaClicRiga(4);</action>
+					<action on="MouseWheelUp">economiaScorriGruppo(-3);</action>
+					<action on="MouseWheelDown">economiaScorriGruppo(3);</action>
+				</object>
+			</object>
+			<object name="economiaRiga5" size="20 190 960 212">
+				<object name="economiaRiga5_sfondo" size="0 0 100% 100%-1" type="image" ghost="true"/>
+				<object name="economiaRiga5_0" size="4 0 150 22" type="text" style="ModernLeftLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga5_1" size="150 0 262 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga5_2" size="262 0 374 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga5_3" size="374 0 486 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga5_4" size="486 0 598 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga5_5" size="598 0 710 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga5_6" size="710 0 822 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga5_7" size="822 0 934 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga5_tasto" type="button" size="0 0 100% 100%" sprite="color:0 0 0 0" sprite_over="color:255 255 255 35" sprite_pressed="color:255 255 255 70" z="5">
+					<action on="Press">economiaClicRiga(5);</action>
+					<action on="MouseWheelUp">economiaScorriGruppo(-3);</action>
+					<action on="MouseWheelDown">economiaScorriGruppo(3);</action>
+				</object>
+			</object>
+			<object name="economiaRiga6" size="20 212 960 234">
+				<object name="economiaRiga6_sfondo" size="0 0 100% 100%-1" type="image" ghost="true"/>
+				<object name="economiaRiga6_0" size="4 0 150 22" type="text" style="ModernLeftLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga6_1" size="150 0 262 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga6_2" size="262 0 374 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga6_3" size="374 0 486 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga6_4" size="486 0 598 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga6_5" size="598 0 710 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga6_6" size="710 0 822 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga6_7" size="822 0 934 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga6_tasto" type="button" size="0 0 100% 100%" sprite="color:0 0 0 0" sprite_over="color:255 255 255 35" sprite_pressed="color:255 255 255 70" z="5">
+					<action on="Press">economiaClicRiga(6);</action>
+					<action on="MouseWheelUp">economiaScorriGruppo(-3);</action>
+					<action on="MouseWheelDown">economiaScorriGruppo(3);</action>
+				</object>
+			</object>
+			<object name="economiaRiga7" size="20 234 960 256">
+				<object name="economiaRiga7_sfondo" size="0 0 100% 100%-1" type="image" ghost="true"/>
+				<object name="economiaRiga7_0" size="4 0 150 22" type="text" style="ModernLeftLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga7_1" size="150 0 262 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga7_2" size="262 0 374 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga7_3" size="374 0 486 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga7_4" size="486 0 598 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga7_5" size="598 0 710 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga7_6" size="710 0 822 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga7_7" size="822 0 934 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga7_tasto" type="button" size="0 0 100% 100%" sprite="color:0 0 0 0" sprite_over="color:255 255 255 35" sprite_pressed="color:255 255 255 70" z="5">
+					<action on="Press">economiaClicRiga(7);</action>
+					<action on="MouseWheelUp">economiaScorriGruppo(-3);</action>
+					<action on="MouseWheelDown">economiaScorriGruppo(3);</action>
+				</object>
+			</object>
+			<object name="economiaRiga8" size="20 256 960 278">
+				<object name="economiaRiga8_sfondo" size="0 0 100% 100%-1" type="image" ghost="true"/>
+				<object name="economiaRiga8_0" size="4 0 150 22" type="text" style="ModernLeftLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga8_1" size="150 0 262 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga8_2" size="262 0 374 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga8_3" size="374 0 486 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga8_4" size="486 0 598 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga8_5" size="598 0 710 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga8_6" size="710 0 822 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga8_7" size="822 0 934 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga8_tasto" type="button" size="0 0 100% 100%" sprite="color:0 0 0 0" sprite_over="color:255 255 255 35" sprite_pressed="color:255 255 255 70" z="5">
+					<action on="Press">economiaClicRiga(8);</action>
+					<action on="MouseWheelUp">economiaScorriGruppo(-3);</action>
+					<action on="MouseWheelDown">economiaScorriGruppo(3);</action>
+				</object>
+			</object>
+			<object name="economiaRiga9" size="20 278 960 300">
+				<object name="economiaRiga9_sfondo" size="0 0 100% 100%-1" type="image" ghost="true"/>
+				<object name="economiaRiga9_0" size="4 0 150 22" type="text" style="ModernLeftLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga9_1" size="150 0 262 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga9_2" size="262 0 374 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga9_3" size="374 0 486 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga9_4" size="486 0 598 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga9_5" size="598 0 710 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga9_6" size="710 0 822 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga9_7" size="822 0 934 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga9_tasto" type="button" size="0 0 100% 100%" sprite="color:0 0 0 0" sprite_over="color:255 255 255 35" sprite_pressed="color:255 255 255 70" z="5">
+					<action on="Press">economiaClicRiga(9);</action>
+					<action on="MouseWheelUp">economiaScorriGruppo(-3);</action>
+					<action on="MouseWheelDown">economiaScorriGruppo(3);</action>
+				</object>
+			</object>
+			<object name="economiaRiga10" size="20 300 960 322">
+				<object name="economiaRiga10_sfondo" size="0 0 100% 100%-1" type="image" ghost="true"/>
+				<object name="economiaRiga10_0" size="4 0 150 22" type="text" style="ModernLeftLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga10_1" size="150 0 262 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga10_2" size="262 0 374 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga10_3" size="374 0 486 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga10_4" size="486 0 598 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga10_5" size="598 0 710 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga10_6" size="710 0 822 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga10_7" size="822 0 934 22" type="text" style="ModernLabelText" font="sans-13" ghost="true"/>
+				<object name="economiaRiga10_tasto" type="button" size="0 0 100% 100%" sprite="color:0 0 0 0" sprite_over="color:255 255 255 35" sprite_pressed="color:255 255 255 70" z="5">
+					<action on="Press">economiaClicRiga(10);</action>
+					<action on="MouseWheelUp">economiaScorriGruppo(-3);</action>
+					<action on="MouseWheelDown">economiaScorriGruppo(3);</action>
+				</object>
+			</object>
+			<object name="economiaSu" type="button" size="24 324 124 346" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<translatableAttribute id="caption">Su</translatableAttribute>
+				<action on="Press">economiaScorriGruppo(-11);</action>
+			</object>
+			<object name="economiaGiu" type="button" size="130 324 230 346" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<translatableAttribute id="caption">Down</translatableAttribute>
+				<action on="Press">economiaScorriGruppo(11);</action>
+			</object>
+			<object name="economiaDove" size="240 324 440 346" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true"/>
+			<object name="economiaChi" size="24 352 480 376" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true"/>
+			<object name="economiaMappa" type="button" size="490 352 680 376" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<translatableAttribute id="caption">Show them on the map</translatableAttribute>
+				<action on="Press">economiaMostraSullaMappa();</action>
+			</object>
+			<object name="economiaApriScheda" type="button" size="686 352 836 376" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<translatableAttribute id="caption">Open the card</translatableAttribute>
+				<action on="Press">economiaApriSchedaScelta();</action>
+			</object>
+			<object name="economiaTogliScelta" type="button" size="842 352 956 376" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<translatableAttribute id="caption">Clear selection</translatableAttribute>
+				<action on="Press">economiaTogliScelta();</action>
+			</object>
+			<object name="economiaFila0" size="24 382 106 410" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true"/>
+			<object name="economiaAz0_0" type="button" size="108 382 227 410" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz0_0_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaAz0_1" type="button" size="230 382 349 410" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz0_1_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaAz0_2" type="button" size="352 382 471 410" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz0_2_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaAz0_3" type="button" size="474 382 593 410" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz0_3_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaAz0_4" type="button" size="596 382 715 410" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz0_4_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaAz0_5" type="button" size="718 382 837 410" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz0_5_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaAz0_6" type="button" size="840 382 959 410" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz0_6_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaFila1" size="24 413 106 441" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true"/>
+			<object name="economiaAz1_0" type="button" size="108 413 227 441" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz1_0_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaAz1_1" type="button" size="230 413 349 441" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz1_1_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaAz1_2" type="button" size="352 413 471 441" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz1_2_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaAz1_3" type="button" size="474 413 593 441" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz1_3_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaAz1_4" type="button" size="596 413 715 441" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz1_4_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaAz1_5" type="button" size="718 413 837 441" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz1_5_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaAz1_6" type="button" size="840 413 959 441" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz1_6_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaFila2" size="24 444 106 472" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true"/>
+			<object name="economiaAz2_0" type="button" size="108 444 227 472" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz2_0_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaAz2_1" type="button" size="230 444 349 472" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz2_1_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaAz2_2" type="button" size="352 444 471 472" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz2_2_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaAz2_3" type="button" size="474 444 593 472" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz2_3_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaAz2_4" type="button" size="596 444 715 472" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz2_4_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaAz2_5" type="button" size="718 444 837 472" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz2_5_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaAz2_6" type="button" size="840 444 959 472" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz2_6_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaFila3" size="24 475 106 503" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true"/>
+			<object name="economiaAz3_0" type="button" size="108 475 227 503" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz3_0_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaAz3_1" type="button" size="230 475 349 503" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz3_1_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaAz3_2" type="button" size="352 475 471 503" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz3_2_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaAz3_3" type="button" size="474 475 593 503" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz3_3_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaAz3_4" type="button" size="596 475 715 503" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz3_4_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaAz3_5" type="button" size="718 475 837 503" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz3_5_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaAz3_6" type="button" size="840 475 959 503" style="EcoBottone" font="sans-12" tooltip_style="sessionToolTip" text_align="right" z="1" hidden="true">
+				<object name="economiaAz3_6_icona" type="image" size="4 3 26 25" ghost="true"/>
+			</object>
+			<object name="economiaConferma" size="20 510 960 560" type="image" sprite="EcoConferma" hidden="true" z="10">
+				<object name="economiaConfermaTesto" size="10 2 650 48" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true"/>
+				<object name="economiaConfermaSi" type="button" size="662 11 792 39" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+					<translatableAttribute id="caption">Confirm</translatableAttribute>
+					<action on="Press">economiaConfermaAzione(true);</action>
+				</object>
+				<object name="economiaConfermaNo" type="button" size="800 11 930 39" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+					<translatableAttribute id="caption">Cancel</translatableAttribute>
+					<action on="Press">economiaConfermaAzione(false);</action>
+				</object>
+			</object>
+			<object name="economiaGruppoNota" size="24 566 956 592" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true"><translatableAttribute id="caption">Click a row to select it (more than one is fine). With nothing selected, actions apply to the whole list.</translatableAttribute></object>
+		</object>
+	</object>
+	<object name="economiaPolitica" size="0 84 100% 100%" hidden="true">
+		<action on="Tick">economiaAggiornaPolitica();</action>
+		<object size="20 2 462 24" type="text" style="ModernLeftLabelText" font="sans-bold-14" ghost="true"><translatableAttribute id="caption">Your nobles</translatableAttribute></object>
+		<object name="economiaNobili" size="20 28 462 500" type="olist" style="EcoLista" sortable="false" font="sans-stroke-13">
+			<action on="SelectionChange">economiaSceltoNobile();</action>
+			<action on="MouseLeftDoubleClickItem">economiaVaiDalNobile();</action>
+			<column id="nobile" textcolor="220 220 220" width="30%"><translatableAttribute id="heading">Name</translatableAttribute></column>
+			<column id="umore" textcolor="220 220 220" width="30%"><translatableAttribute id="heading">Happiness</translatableAttribute></column>
+			<column id="carica" textcolor="230 200 110" width="24%"><translatableAttribute id="heading">Office</translatableAttribute></column>
+			<column id="sudditi" textcolor="220 220 220" width="16%"><translatableAttribute id="heading">Subjects</translatableAttribute></column>
+		</object>
+		<object name="economiaPoliticaNota" size="20 508 462 586" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true" text_valign="top"/>
+		<object size="478 6 479 580" type="image" sprite="color:140 116 64 160" ghost="true"/>
+		<object name="economiaVediCariche" type="button" size="494 0 720 26" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<translatableAttribute id="caption">Offices of the realm</translatableAttribute>
+			<action on="Press">economiaVediLeggi(false);</action>
+		</object>
+		<object name="economiaVediLeggi" type="button" size="730 0 956 26" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<translatableAttribute id="caption">Laws</translatableAttribute>
+			<action on="Press">economiaVediLeggi(true);</action>
+		</object>
+		<object name="economiaCariche" size="0 0 100% 100%">
+		<object size="494 32 956 196" type="image" sprite="EcoScheda">
+			<object size="12 6 450 28" type="text" style="ModernLeftLabelText" font="sans-bold-16" ghost="true"><translatableAttribute id="caption">Treasurer</translatableAttribute></object>
+			<object size="12 30 450 50" type="text" style="ModernLeftLabelText" font="sans-13" textcolor="159 217 122" ghost="true"><translatableAttribute id="caption">Taxes yield 20% more.</translatableAttribute></object>
+			<object size="12 50 450 70" type="text" style="ModernLeftLabelText" font="sans-13" textcolor="238 141 107" ghost="true"><translatableAttribute id="caption">If unhappy, steals from the treasury every day.</translatableAttribute></object>
+			<object name="economiaCaricaChi0" size="12 76 450 122" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true"/>
+			<object name="economiaCaricaDai0" type="button" size="12 128 300 154" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaDaiCarica(0);</action>
+			</object>
+			<object name="economiaCaricaTogli0" type="button" size="308 128 450 154" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<translatableAttribute id="caption">Remove</translatableAttribute>
+				<action on="Press">economiaTogliCarica(0);</action>
+			</object>
+		</object>
+		<object size="494 206 956 370" type="image" sprite="EcoScheda">
+			<object size="12 6 450 28" type="text" style="ModernLeftLabelText" font="sans-bold-16" ghost="true"><translatableAttribute id="caption">General</translatableAttribute></object>
+			<object size="12 30 450 50" type="text" style="ModernLeftLabelText" font="sans-13" textcolor="159 217 122" ghost="true"><translatableAttribute id="caption">Your soldiers deal 15% more damage.</translatableAttribute></object>
+			<object size="12 50 450 70" type="text" style="ModernLeftLabelText" font="sans-13" textcolor="238 141 107" ghost="true"><translatableAttribute id="caption">If they rebel, a third of the lordless soldiers follow them.</translatableAttribute></object>
+			<object name="economiaCaricaChi1" size="12 76 450 122" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true"/>
+			<object name="economiaCaricaDai1" type="button" size="12 128 300 154" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaDaiCarica(1);</action>
+			</object>
+			<object name="economiaCaricaTogli1" type="button" size="308 128 450 154" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<translatableAttribute id="caption">Remove</translatableAttribute>
+				<action on="Press">economiaTogliCarica(1);</action>
+			</object>
+		</object>
+		<object size="494 380 956 544" type="image" sprite="EcoScheda">
+			<object size="12 6 450 28" type="text" style="ModernLeftLabelText" font="sans-bold-16" ghost="true"><translatableAttribute id="caption">Judge</translatableAttribute></object>
+			<object size="12 30 450 50" type="text" style="ModernLeftLabelText" font="sans-13" textcolor="159 217 122" ghost="true"><translatableAttribute id="caption">The people are happier (+8).</translatableAttribute></object>
+			<object size="12 50 450 70" type="text" style="ModernLeftLabelText" font="sans-13" textcolor="238 141 107" ghost="true"><translatableAttribute id="caption">If you remove the office they take great offence.</translatableAttribute></object>
+			<object name="economiaCaricaChi2" size="12 76 450 122" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true"/>
+			<object name="economiaCaricaDai2" type="button" size="12 128 300 154" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaDaiCarica(2);</action>
+			</object>
+			<object name="economiaCaricaTogli2" type="button" size="308 128 450 154" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<translatableAttribute id="caption">Remove</translatableAttribute>
+				<action on="Press">economiaTogliCarica(2);</action>
+			</object>
+		</object>
+		</object>
+		<object name="economiaLeggi" size="0 0 100% 100%" hidden="true">
+		<object size="494 32 956 196" type="image" sprite="EcoScheda">
+			<object size="12 6 450 28" type="text" style="ModernLeftLabelText" font="sans-bold-16" ghost="true"><translatableAttribute id="caption">Free bread</translatableAttribute></object>
+			<object size="12 30 450 50" type="text" style="ModernLeftLabelText" font="sans-13" textcolor="159 217 122" ghost="true"><translatableAttribute id="caption">The people eat without paying and are happier (+12).</translatableAttribute></object>
+			<object size="12 50 450 70" type="text" style="ModernLeftLabelText" font="sans-13" textcolor="238 141 107" ghost="true"><translatableAttribute id="caption">The treasury no longer collects for food and stocks fall.</translatableAttribute></object>
+			<object name="economiaLeggeStato0" size="12 76 450 122" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true"/>
+			<object name="economiaLeggeCambia0" type="button" size="12 128 300 154" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaCambiaLegge(0);</action>
+			</object>
+		</object>
+		<object size="494 206 956 370" type="image" sprite="EcoScheda">
+			<object size="12 6 450 28" type="text" style="ModernLeftLabelText" font="sans-bold-16" ghost="true"><translatableAttribute id="caption">Compulsory conscription</translatableAttribute></object>
+			<object size="12 30 450 50" type="text" style="ModernLeftLabelText" font="sans-13" textcolor="159 217 122" ghost="true"><translatableAttribute id="caption">New soldiers cost a quarter less.</translatableAttribute></object>
+			<object size="12 50 450 70" type="text" style="ModernLeftLabelText" font="sans-13" textcolor="238 141 107" ghost="true"><translatableAttribute id="caption">Workers are unhappy (-12).</translatableAttribute></object>
+			<object name="economiaLeggeStato1" size="12 76 450 122" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true"/>
+			<object name="economiaLeggeCambia1" type="button" size="12 128 300 154" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaCambiaLegge(1);</action>
+			</object>
+		</object>
+		<object size="494 380 956 544" type="image" sprite="EcoScheda">
+			<object size="12 6 450 28" type="text" style="ModernLeftLabelText" font="sans-bold-16" ghost="true"><translatableAttribute id="caption">Freedom for slaves</translatableAttribute></object>
+			<object size="12 30 450 50" type="text" style="ModernLeftLabelText" font="sans-13" textcolor="159 217 122" ghost="true"><translatableAttribute id="caption">Slaves become civilians. The people approve (+8).</translatableAttribute></object>
+			<object size="12 50 450 70" type="text" style="ModernLeftLabelText" font="sans-13" textcolor="238 141 107" ghost="true"><translatableAttribute id="caption">The nobles are furious (-25) and cannot buy any more.</translatableAttribute></object>
+			<object name="economiaLeggeStato2" size="12 76 450 122" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true"/>
+			<object name="economiaLeggeCambia2" type="button" size="12 128 300 154" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+				<action on="Press">economiaCambiaLegge(2);</action>
+			</object>
+		</object>
+		</object>
+	</object>
+	<object name="economiaMorale" size="0 84 100% 100%" hidden="true">
+		<action on="Tick">economiaAggiornaMorale();</action>
+		<object size="20 4 956 114" type="image" sprite="EcoScheda">
+			<object name="economiaMoraleNome0" size="12 6 310 30" type="text" style="ModernLeftLabelText" font="sans-bold-16" ghost="true"/>
+			<object name="economiaMoraleSub0" size="12 30 310 52" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true"/>
+			<object size="12 58 312 82" type="image" sprite="color:20 16 10 220" ghost="true">
+				<object name="economiaMoraleBarra0" size="0 0 10 100%" type="image" sprite="color:110 220 110 255" ghost="true"/>
+				<object name="economiaMoraleVal0" size="0 0 100% 100%" type="text" style="ModernLabelText" font="sans-bold-13" ghost="true"/>
+			</object>
+			<object size="12 86 32 106" type="image" sprite="stretched:session/icons/contentezza_contento.png" ghost="true"/>
+			<object name="economiaMoraleN0_0" size="36 86 86 106" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true"/>
+			<object size="88 86 108 106" type="image" sprite="stretched:session/icons/contentezza_tranquillo.png" ghost="true"/>
+			<object name="economiaMoraleN0_1" size="112 86 162 106" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true"/>
+			<object size="164 86 184 106" type="image" sprite="stretched:session/icons/contentezza_scontento.png" ghost="true"/>
+			<object name="economiaMoraleN0_2" size="188 86 238 106" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true"/>
+			<object size="240 86 260 106" type="image" sprite="stretched:session/icons/contentezza_rivolta.png" ghost="true"/>
+			<object name="economiaMoraleN0_3" size="264 86 314 106" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true"/>
+			<object name="economiaMoraleEff0" size="330 6 928 52" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true" text_valign="top"/>
+			<object name="economiaMoralePesa0" size="330 56 928 106" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true" text_valign="top"/>
+		</object>
+		<object size="20 122 956 232" type="image" sprite="EcoScheda">
+			<object name="economiaMoraleNome1" size="12 6 310 30" type="text" style="ModernLeftLabelText" font="sans-bold-16" ghost="true"/>
+			<object name="economiaMoraleSub1" size="12 30 310 52" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true"/>
+			<object size="12 58 312 82" type="image" sprite="color:20 16 10 220" ghost="true">
+				<object name="economiaMoraleBarra1" size="0 0 10 100%" type="image" sprite="color:110 220 110 255" ghost="true"/>
+				<object name="economiaMoraleVal1" size="0 0 100% 100%" type="text" style="ModernLabelText" font="sans-bold-13" ghost="true"/>
+			</object>
+			<object size="12 86 32 106" type="image" sprite="stretched:session/icons/contentezza_contento.png" ghost="true"/>
+			<object name="economiaMoraleN1_0" size="36 86 86 106" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true"/>
+			<object size="88 86 108 106" type="image" sprite="stretched:session/icons/contentezza_tranquillo.png" ghost="true"/>
+			<object name="economiaMoraleN1_1" size="112 86 162 106" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true"/>
+			<object size="164 86 184 106" type="image" sprite="stretched:session/icons/contentezza_scontento.png" ghost="true"/>
+			<object name="economiaMoraleN1_2" size="188 86 238 106" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true"/>
+			<object size="240 86 260 106" type="image" sprite="stretched:session/icons/contentezza_rivolta.png" ghost="true"/>
+			<object name="economiaMoraleN1_3" size="264 86 314 106" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true"/>
+			<object name="economiaMoraleEff1" size="330 6 928 52" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true" text_valign="top"/>
+			<object name="economiaMoralePesa1" size="330 56 928 106" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true" text_valign="top"/>
+		</object>
+		<object size="20 240 956 350" type="image" sprite="EcoScheda">
+			<object name="economiaMoraleNome2" size="12 6 310 30" type="text" style="ModernLeftLabelText" font="sans-bold-16" ghost="true"/>
+			<object name="economiaMoraleSub2" size="12 30 310 52" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true"/>
+			<object size="12 58 312 82" type="image" sprite="color:20 16 10 220" ghost="true">
+				<object name="economiaMoraleBarra2" size="0 0 10 100%" type="image" sprite="color:110 220 110 255" ghost="true"/>
+				<object name="economiaMoraleVal2" size="0 0 100% 100%" type="text" style="ModernLabelText" font="sans-bold-13" ghost="true"/>
+			</object>
+			<object size="12 86 32 106" type="image" sprite="stretched:session/icons/contentezza_contento.png" ghost="true"/>
+			<object name="economiaMoraleN2_0" size="36 86 86 106" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true"/>
+			<object size="88 86 108 106" type="image" sprite="stretched:session/icons/contentezza_tranquillo.png" ghost="true"/>
+			<object name="economiaMoraleN2_1" size="112 86 162 106" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true"/>
+			<object size="164 86 184 106" type="image" sprite="stretched:session/icons/contentezza_scontento.png" ghost="true"/>
+			<object name="economiaMoraleN2_2" size="188 86 238 106" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true"/>
+			<object size="240 86 260 106" type="image" sprite="stretched:session/icons/contentezza_rivolta.png" ghost="true"/>
+			<object name="economiaMoraleN2_3" size="264 86 314 106" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true"/>
+			<object name="economiaMoraleEff2" size="330 6 928 52" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true" text_valign="top"/>
+			<object name="economiaMoralePesa2" size="330 56 928 106" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true" text_valign="top"/>
+		</object>
+		<object size="20 358 956 468" type="image" sprite="EcoScheda">
+			<object name="economiaMoraleNome3" size="12 6 310 30" type="text" style="ModernLeftLabelText" font="sans-bold-16" ghost="true"/>
+			<object name="economiaMoraleSub3" size="12 30 310 52" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true"/>
+			<object size="12 58 312 82" type="image" sprite="color:20 16 10 220" ghost="true">
+				<object name="economiaMoraleBarra3" size="0 0 10 100%" type="image" sprite="color:110 220 110 255" ghost="true"/>
+				<object name="economiaMoraleVal3" size="0 0 100% 100%" type="text" style="ModernLabelText" font="sans-bold-13" ghost="true"/>
+			</object>
+			<object size="12 86 32 106" type="image" sprite="stretched:session/icons/contentezza_contento.png" ghost="true"/>
+			<object name="economiaMoraleN3_0" size="36 86 86 106" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true"/>
+			<object size="88 86 108 106" type="image" sprite="stretched:session/icons/contentezza_tranquillo.png" ghost="true"/>
+			<object name="economiaMoraleN3_1" size="112 86 162 106" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true"/>
+			<object size="164 86 184 106" type="image" sprite="stretched:session/icons/contentezza_scontento.png" ghost="true"/>
+			<object name="economiaMoraleN3_2" size="188 86 238 106" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true"/>
+			<object size="240 86 260 106" type="image" sprite="stretched:session/icons/contentezza_rivolta.png" ghost="true"/>
+			<object name="economiaMoraleN3_3" size="264 86 314 106" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true"/>
+			<object name="economiaMoraleEff3" size="330 6 928 52" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true" text_valign="top"/>
+			<object name="economiaMoralePesa3" size="330 56 928 106" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true" text_valign="top"/>
+		</object>
+		<object size="20 482 956 483" type="image" sprite="color:140 116 64 160" ghost="true"/>
+		<object size="20 490 500 512" type="text" style="ModernLeftLabelText" font="sans-bold-14" ghost="true"><translatableAttribute id="caption">Faces above the men</translatableAttribute></object>
+		<object size="520 490 956 512" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true"><translatableAttribute id="caption">Alt+I changes mode, Alt+A changes category. It only changes what you see.</translatableAttribute></object>
+		<object name="economiaFaccineModo0" type="button" size="20 518 190 546" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaImpostaFaccine(0, null, false);</action>
+		</object>
+		<object name="economiaFaccineModo1" type="button" size="196 518 366 546" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaImpostaFaccine(1, null, false);</action>
+		</object>
+		<object name="economiaFaccineModo2" type="button" size="372 518 542 546" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaImpostaFaccine(2, null, false);</action>
+		</object>
+		<object name="economiaFaccineGruppo0" type="button" size="20 554 150 582" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaImpostaFaccine(null, 0, false);</action>
+		</object>
+		<object name="economiaFaccineGruppo1" type="button" size="160 554 290 582" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaImpostaFaccine(null, 1, false);</action>
+		</object>
+		<object name="economiaFaccineGruppo2" type="button" size="300 554 430 582" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaImpostaFaccine(null, 2, false);</action>
+		</object>
+		<object name="economiaFaccineGruppo3" type="button" size="440 554 570 582" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaImpostaFaccine(null, 3, false);</action>
+		</object>
+		<object name="economiaFaccineGruppo4" type="button" size="580 554 710 582" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
+			<action on="Press">economiaImpostaFaccine(null, 4, false);</action>
+		</object>
+	</object>
+</object>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mod economia: nuvola di fumo di una bomba esplosa (Barter_bomba.js la toglie dopo qualche secondo). -->
+<Entity parent="special/actor">
+  <VisualActor>
+    <Actor>particle/destruction_smoke_large.xml</Actor>
+  </VisualActor>
+</Entity>

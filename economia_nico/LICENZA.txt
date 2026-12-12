@@ -1,0 +1,9 @@
+Mod "economia" per 0 A.D. 0.28.0.
+0 A.D. e' di Wildfire Games (https://play0ad.com). Questo mod non e' un prodotto ufficiale.
+
+Codice (simulation/ e gui/): GNU General Public License versione 2 o successiva,
+come il codice di 0 A.D. Testo: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+Contiene file di 0 A.D. modificati dal mod economia (dicembre 2026).
+
+Grafica (art/): Creative Commons Attribuzione - Condividi allo stesso modo 3.0 (CC BY-SA 3.0),
+https://creativecommons.org/licenses/by-sa/3.0/ . Dettagli in art/LICENZA.txt.

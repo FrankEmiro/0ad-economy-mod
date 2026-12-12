@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Mod economia: la finestra "Recluta" del municipio. -->
+<object name="economiaFinestraRecluta" size="50%-320 50%-235 50%+320 50%+235" type="image" sprite="EcoFinestra" hidden="true" z="205">
+	<action on="Tick">economiaAggiornaRecluta();</action>
+	<object size="8 8 100%-8 40" type="image" sprite="EcoTitolo" ghost="true"/>
+	<object size="22 12 220 36" type="text" style="ModernLeftLabelText" font="sans-bold-18" ghost="true">
+		<translatableAttribute id="caption">Recruit men</translatableAttribute>
+	</object>
+	<object name="economiaReclutaCassa" size="190 13 100%-120 35" type="text" style="ModernLabelText" font="sans-bold-14" ghost="true"/>
+	<object type="button" size="100%-108 12 100%-14 36" style="EcoBottone" font="sans-bold-12" z="20">
+		<translatableAttribute id="caption">Close</translatableAttribute>
+		<action on="Press">economiaChiudiRecluta();</action>
+	</object>
+	<object size="20 48 100%-20 70" type="text" style="ModernLeftLabelText" font="sans-13" ghost="true">
+		<translatableAttribute id="caption">They arrive at once, for denarii only. Then they receive normal pay.</translatableAttribute>
+	</object>
+	<object size="20 78 100%-20 378">
+		<repeat count="6">
+			<object name="economiaReclutaRiga[n]" size="0 0 100% 46" type="image" sprite="EcoScheda" hidden="true">
+				<object name="economiaReclutaNome[n]" size="12 3 330 24" type="text" style="ModernLeftLabelText" font="sans-bold-14" ghost="true"/>
+				<object name="economiaReclutaCosa[n]" size="12 23 330 43" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true"/>
+				<object name="economiaReclutaPrezzo[n]" size="330 0 430 100%" type="text" style="ModernLabelText" font="sans-bold-14" ghost="true"/>
+				<object name="economiaReclutaUno[n]" size="438 8 512 38" type="button" style="EcoBottone" font="sans-bold-13" tooltip_style="sessionToolTip" z="2"/>
+				<object name="economiaReclutaCinque[n]" size="518 8 592 38" type="button" style="EcoBottone" font="sans-bold-13" tooltip_style="sessionToolTip" z="2"/>
+			</object>
+		</repeat>
+	</object>
+	<object size="20 392 220 420" type="text" style="ModernLeftLabelText" font="sans-bold-13" ghost="true">
+		<translatableAttribute id="caption">The soldiers escort:</translatableAttribute>
+	</object>
+	<object name="economiaReclutaScorta" size="224 392 100%-20 420" type="button" style="EcoBottone" font="sans-bold-13" tooltip_style="sessionToolTip" z="2">
+		<action on="Press">economiaReclutaCambiaScorta();</action>
+	</object>
+	<object name="economiaReclutaNota" size="20 428 100%-20 456" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+</object>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mod economia: schiavo comprato da un nobile. Parte dallo schiavo del gioco, ma non si consuma
+     col tempo (vive finche' mangia) e puo' difendersi con un coltello. -->
+<Entity parent="template_unit_support_slave">
+  <Attack>
+    <Melee>
+      <AttackName>Dagger</AttackName>
+      <Damage>
+        <Hack>2</Hack>
+      </Damage>
+      <MaxRange>3</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1000</RepeatTime>
+    </Melee>
+  </Attack>
+  <Cost>
+    <Resources>
+      <metal>0</metal>
+      <denari>40</denari>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>25</Max>
+    <RegenRate>0</RegenRate>
+    <Unhealable>false</Unhealable>
+  </Health>
+  <Identity>
+    <Classes datatype="tokens">EconomiaSchiavo</Classes>
+    <GenericName>Slave</GenericName>
+    <Tooltip>Gathers; the owner keeps them and gets half the value of what they deliver.</Tooltip>
+    <Icon>units/global/slave.png</Icon>
+  </Identity>
+  <Loot>
+    <metal>0</metal>
+  </Loot>
+  <UnitAI>
+    <CanPatrol>false</CanPatrol>
+    <Formations disable=""/>
+  </UnitAI>
+  <VisualActor>
+    <Actor>units/global/slave.xml</Actor>
+  </VisualActor>
+</Entity>
