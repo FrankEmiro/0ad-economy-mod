@@ -41,4 +41,6 @@ See `LICENSE.txt` and `CREDITS.md`. Note the open question about the dragon mode
 Forum thread: https://wildfiregames.com/forum/topic/170441-wip-economy-mod-money-markets-nobles-trade-caravans-and-dragons-0-ad-028/
 
 ## Support the project
+If you like this repository, please give it a **star** (the ⭐ Star button at the top right of this page): it helps other players find the mod.
+
 If you enjoy the mod, you can support its development with the **Sponsor** button of this repository (GitHub Sponsors). Thank you!
