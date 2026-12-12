@@ -139,6 +139,35 @@
 		<action on="Press">economiaPilotaLimite("guer", 1);</action>
 		<action on="MouseRightPress">economiaPilotaLimite("guer", -1);</action>
 	</object>
+	<object name="economiaPilotaMil" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaPilotaMil_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/spada.png"/>
+		<object name="economiaPilotaMil_testo" type="text" ghost="true" size="0 18 36 36" font="sans-bold-12" textcolor="white" text_align="center" sprite="color:0 0 0 170"/>
+		<action on="Press">economiaPilotaPeso("mil", 1);</action>
+		<action on="MouseRightPress">economiaPilotaPeso("mil", -1);</action>
+	</object>
+	<object name="economiaPilotaCom" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaPilotaCom_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/mercato.png"/>
+		<object name="economiaPilotaCom_testo" type="text" ghost="true" size="0 18 36 36" font="sans-bold-12" textcolor="white" text_align="center" sprite="color:0 0 0 170"/>
+		<action on="Press">economiaPilotaPeso("com", 1);</action>
+		<action on="MouseRightPress">economiaPilotaPeso("com", -1);</action>
+	</object>
+	<object name="economiaPilotaMat" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaPilotaMat_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/magazzino.png"/>
+		<object name="economiaPilotaMat_testo" type="text" ghost="true" size="0 18 36 36" font="sans-bold-12" textcolor="white" text_align="center" sprite="color:0 0 0 170"/>
+		<action on="Press">economiaPilotaPeso("mat", 1);</action>
+		<action on="MouseRightPress">economiaPilotaPeso("mat", -1);</action>
+	</object>
+	<object name="economiaPilotaCib" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaPilotaCib_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/campo.png"/>
+		<object name="economiaPilotaCib_testo" type="text" ghost="true" size="0 18 36 36" font="sans-bold-12" textcolor="white" text_align="center" sprite="color:0 0 0 170"/>
+		<action on="Press">economiaPilotaPeso("cib", 1);</action>
+		<action on="MouseRightPress">economiaPilotaPeso("cib", -1);</action>
+	</object>
+	<object name="economiaPilotaPreset" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaPilotaPreset_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/pilota.png"/>
+		<object name="economiaPilotaPreset_testo" type="text" ghost="true" size="0 18 36 36" font="sans-bold-12" textcolor="white" text_align="center" sprite="color:0 0 0 170"/>
+		<action on="Press">economiaPilotaPreset();</action>
+	</object>
 	<object name="economiaSchiavo" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
 		<object name="economiaSchiavo_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/schiavo.png"/>
 		<object name="economiaSchiavo_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>

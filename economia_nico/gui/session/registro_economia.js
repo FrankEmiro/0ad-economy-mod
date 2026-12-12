@@ -448,3 +448,19 @@ function economiaPilotaLimite(chi, segno)
 	if (Engine.GetPlayerID() > 0 && unita.length)
 		Engine.PostNetworkCommand({ "type": "economia-pilota", "azione": chi, "delta": 10 * segno, "entities": unita });
 }
+
+/** Strategia del pilota: cambia il preset (Equilibrata, Guerra, Mercato, Risorse, Auto). */
+function economiaPilotaPreset()
+{
+	const unita = g_Selection.toList();
+	if (Engine.GetPlayerID() > 0 && unita.length)
+		Engine.PostNetworkCommand({ "type": "economia-pilota", "azione": "preset", "entities": unita });
+}
+
+/** Strategia del pilota: una priorita' ("mil", "com", "mat" o "cib") sale o scende di 1 (0-5). */
+function economiaPilotaPeso(chi, segno)
+{
+	const unita = g_Selection.toList();
+	if (Engine.GetPlayerID() > 0 && unita.length)
+		Engine.PostNetworkCommand({ "type": "economia-pilota", "azione": "peso_" + chi, "delta": segno, "entities": unita });
+}

@@ -11,14 +11,64 @@ Barter.prototype.economiaPilotaDati = {
 	"ogniSecondi": 5,
 	"attesaCostruzione": 30,   // secondi fra due tentativi di costruire
 	"raggioRisorse": 250,      // metri dal centro in cui cerca miniere, alberi e cibo
-	"massimoPerGiro": 5        // uomini a cui da' un ordine per volta
+	"massimoPerGiro": 5,       // uomini a cui da' un ordine per volta
+	// Strategia: quattro priorita' da 0 a 5 (militare, commercio, materie prime, cibo). Il quinto preset e' "Auto": segue le scorte.
+	"preset": [
+		{ "nome": "Balanced", "corto": "Bal", "mil": 2, "com": 2, "mat": 2, "cib": 2 },
+		{ "nome": "War", "corto": "Mil.", "mil": 5, "com": 1, "mat": 3, "cib": 2 },
+		{ "nome": "Market", "corto": "Trade", "mil": 1, "com": 5, "mat": 2, "cib": 2 },
+		{ "nome": "Resources", "corto": "Res", "mil": 1, "com": 1, "mat": 5, "cib": 4 },
+		{ "nome": "Auto", "corto": "Auto", "mil": 2, "com": 2, "mat": 2, "cib": 2 }
+	],
+	"scortaMinima": 150        // risorsa sotto cui il pilota considera la scorta "finita"
+};
+
+/** Le priorita' del pilota di una citta' (anche per partite salvate prima della strategia). */
+Barter.prototype.EconomiaPilotaStrategia = function(p)
+{
+	if (!p.strat)
+	{
+		p.preset = 0;
+		p.strat = { "mil": 2, "com": 2, "mat": 2, "cib": 2 };
+	}
+	return p.strat;
+};
+
+/**
+ * Le priorita' che il pilota usa davvero. Con "Auto" partono da 2 e salgono dove la citta' e' scoperta:
+ * cibo o materie quasi finiti, pochi guerrieri rispetto al limite, cassa piena per il commercio.
+ */
+Barter.prototype.EconomiaPilotaPesi = function(p, cmpPlayer, nLavoratori, nGuerrieri)
+{
+	const s = this.EconomiaPilotaStrategia(p);
+	if (p.preset !== this.economiaPilotaDati.preset.length - 1)
+		return s;
+	const r = cmpPlayer.GetResourceCounts();
+	const minimo = this.economiaPilotaDati.scortaMinima;
+	const pesi = { "mil": 2, "com": 2, "mat": 2, "cib": 2 };
+	if (r.food < 2 * minimo)
+		pesi.cib = 5;
+	else if (r.food < 5 * minimo)
+		pesi.cib = 3;
+	const materie = Math.min(r.wood, r.stone + 300, r.metal + 300);
+	if (materie < minimo)
+		pesi.mat = 5;
+	else if (materie < 3 * minimo)
+		pesi.mat = 3;
+	if (nGuerrieri < p.guer / 2)
+		pesi.mil = 4;
+	else if (nGuerrieri >= p.guer)
+		pesi.mil = 1;
+	if (r.denari > 500 && nLavoratori >= 10)
+		pesi.com = 4;
+	return pesi;
 };
 
 /** Ordine del giocatore sui centri civici scelti: "on", "off", "lav" o "guer" (con delta positivo o negativo). */
 Barter.prototype.EconomiaOrdinePilota = function(giocatore, scelti, azione, delta)
 {
 	const cmpPlayer = QueryPlayerIDInterface(giocatore);
-	if (!cmpPlayer || cmpPlayer.IsAI())
+	if (!cmpPlayer || cmpPlayer.IsAI() || typeof azione !== "string")
 		return;
 	const d = this.economiaPilotaDati;
 	const miei = this.EconomiaCentri(giocatore);
@@ -31,7 +81,8 @@ Barter.prototype.EconomiaOrdinePilota = function(giocatore, scelti, azione, delt
 		const p = this.economiaPiloti.get(centro);
 		if (azione === "on" && !p)
 		{
-			this.economiaPiloti.set(centro, { "lav": d.lavoratoriInizio, "guer": d.guerrieriInizio, "attesa": 0 });
+			this.economiaPiloti.set(centro, { "lav": d.lavoratoriInizio, "guer": d.guerrieriInizio, "attesa": 0, "preset": 0,
+					"strat": { "mil": d.preset[0].mil, "com": d.preset[0].com, "mat": d.preset[0].mat, "cib": d.preset[0].cib } });
 			this.EconomiaAvviso(giocatore, "Autopilot on: workers at most " + d.lavoratoriInizio + ", warriors at most " + d.guerrieriInizio + "." +
 				(this.EconomiaPilotaNobile(giocatore, centro) === null ? " It starts when there is a noble in this city." : ""));
 		}
@@ -39,6 +90,23 @@ Barter.prototype.EconomiaOrdinePilota = function(giocatore, scelti, azione, delt
 		{
 			this.economiaPiloti.delete(centro);
 			this.EconomiaAvviso(giocatore, "Autopilot off: the city goes back to your orders.");
+		}
+		else if (p && azione === "preset")
+		{
+			this.EconomiaPilotaStrategia(p);
+			p.preset = (p.preset + 1) % d.preset.length;
+			const nuovo = d.preset[p.preset];
+			p.strat = { "mil": nuovo.mil, "com": nuovo.com, "mat": nuovo.mat, "cib": nuovo.cib };
+			this.EconomiaAvviso(giocatore, "Autopilot: strategy " + nuovo.nome + (nuovo.nome === "Auto" ? " (follows the stocks)." : "."));
+		}
+		else if (p && azione.indexOf("peso_") === 0)
+		{
+			const chi = azione.substring(5), s = this.EconomiaPilotaStrategia(p);
+			const n = Math.round(+delta);
+			if (!Object.prototype.hasOwnProperty.call(s, chi) || !Number.isFinite(n))
+				continue;
+			s[chi] = Math.max(0, Math.min(5, s[chi] + Math.max(-1, Math.min(1, n))));
+			p.preset = -1;
 		}
 		else if ((azione === "lav" || azione === "guer") && p)
 		{
@@ -64,7 +132,13 @@ Barter.prototype.EconomiaStatoPilota = function(giocatore, ent)
 		"lav": p ? p.lav : 0,
 		"guer": p ? p.guer : 0,
 		"passo": this.economiaPilotaDati.passo,
-		"nobile": nobile === null ? "" : this.economiaUnita.get(nobile).nome
+		"nobile": nobile === null ? "" : this.economiaUnita.get(nobile).nome,
+		"mil": p ? (p.strat || this.economiaPilotaDati.preset[0]).mil : 0,
+		"com": p ? (p.strat || this.economiaPilotaDati.preset[0]).com : 0,
+		"mat": p ? (p.strat || this.economiaPilotaDati.preset[0]).mat : 0,
+		"cib": p ? (p.strat || this.economiaPilotaDati.preset[0]).cib : 0,
+		"preset": p ? (p.preset >= 0 || p.preset === undefined ? this.economiaPilotaDati.preset[p.preset || 0].nome : "Custom") : "",
+		"presetCorto": p ? (p.preset >= 0 || p.preset === undefined ? this.economiaPilotaDati.preset[p.preset || 0].corto : "Own") : ""
 	};
 };
 
@@ -204,7 +278,7 @@ Barter.prototype.EconomiaPilotaCitta = function(giocatore, cmpPlayer, p, centro,
 	const centroPos = Engine.QueryInterface(centro, IID_Position).GetPosition2D();
 	const mie = cmpRange.GetEntitiesByPlayer(giocatore);
 	const lavoratori = [], guerrieri = [], liberi = [];
-	const edifici = { "mercato": 0, "fucina": 0, "casaInCorso": 0, "apribili": [], "aperte": 0 };
+	const edifici = { "mercato": 0, "fucina": 0, "casaInCorso": 0, "apribili": [], "aperte": 0, "campi": 0, "campiEnt": [] };
 	for (const ent of mie)
 	{
 		const cmpPos = Engine.QueryInterface(ent, IID_Position);
@@ -232,7 +306,13 @@ Barter.prototype.EconomiaPilotaCitta = function(giocatore, cmpPlayer, p, centro,
 		}
 		const cantiere = !!Engine.QueryInterface(ent, IID_Foundation);
 		const nomeModello = Engine.QueryInterface(SYSTEM_ENTITY, IID_TemplateManager).GetCurrentTemplateName(ent);
-		if (id.HasClass("Market") || nomeModello.indexOf("market") !== -1 && cantiere)
+		if (id.HasClass("Field"))
+		{
+			++edifici.campi;
+			if (!cantiere)
+				edifici.campiEnt.push(ent);
+		}
+		else if (id.HasClass("Market") || nomeModello.indexOf("market") !== -1 && cantiere)
 			++edifici.mercato;
 		else if (id.HasClass("Forge") || nomeModello.indexOf("blacksmith") !== -1 && cantiere)
 			++edifici.fucina;
@@ -247,13 +327,16 @@ Barter.prototype.EconomiaPilotaCitta = function(giocatore, cmpPlayer, p, centro,
 				++edifici.aperte;
 		}
 	}
+	const pesi = this.EconomiaPilotaPesi(p, cmpPlayer, lavoratori.length, guerrieri.length);
 	// 1. Addestra nel centro civico (uno alla volta, fino ai limiti).
 	const cmpTrainer = Engine.QueryInterface(centro, IID_Trainer);
 	const cmpProduzione = Engine.QueryInterface(centro, IID_ProductionQueue);
 	if (cmpTrainer && cmpProduzione && !cmpProduzione.HasQueuedProduction())
 	{
 		const mancaL = p.lav - lavoratori.length, mancaG = p.guer - guerrieri.length;
-		const primaLavoratori = mancaL > 0 && (mancaG <= 0 || lavoratori.length / Math.max(1, p.lav) <= guerrieri.length / Math.max(1, p.guer));
+		// Chi ha piu' priorita' viene riempito per primo: i guerrieri contano col militare, i lavoratori con le altre tre.
+		const pesoL = 1 + (pesi.mat + pesi.cib + pesi.com) / 3, pesoG = 1 + pesi.mil;
+		const primaLavoratori = mancaL > 0 && (mancaG <= 0 || lavoratori.length / Math.max(1, p.lav) / pesoL <= guerrieri.length / Math.max(1, p.guer) / pesoG);
 		const scelte = primaLavoratori ? ["support_civilian", "support_female_citizen"] :
 			mancaG > 0 ? ["infantry_spearman_b", "infantry_javelineer_b", "infantry_slinger_b", "infantry_archer_b"] : [];
 		const quanti = Math.min(5, primaLavoratori ? mancaL : mancaG);
@@ -267,10 +350,37 @@ Barter.prototype.EconomiaPilotaCitta = function(giocatore, cmpPlayer, p, centro,
 			}
 		}
 	}
-	// 2. Botteghe: apre case e mercati finche' ce n'e' bisogno (una ogni 15 lavoratori, almeno una).
+	// 2. Botteghe: apre case e mercati finche' ce n'e' bisogno (una ogni 15 lavoratori, una ogni 5 col commercio al massimo; almeno una).
 	const botteghe = edifici.aperte;
-	if (edifici.apribili.length && botteghe < 1 + Math.floor(lavoratori.length / 15))
+	if (edifici.apribili.length && botteghe < 1 + Math.floor(lavoratori.length / Math.max(5, 15 - 2 * pesi.com)))
 		this.EconomiaCambiaProdotto(giocatore, edifici.apribili[0]);
+	const tipi = ["wood", "metal", "stone", "food"];
+	let risorse = null;
+	const trovaRisorse = () =>
+	{
+		if (risorse)
+			return risorse;
+		risorse = [];
+		for (const ent of cmpRange.GetEntitiesByPlayer(0))
+		{
+			const cmpSupply = Engine.QueryInterface(ent, IID_ResourceSupply);
+			const cmpPos = Engine.QueryInterface(ent, IID_Position);
+			if (!cmpSupply || !cmpPos || !cmpPos.IsInWorld())
+				continue;
+			const tipo = cmpSupply.GetType().generic;
+			const distanza = cmpPos.GetPosition2D().distanceTo(centroPos);
+			if (tipi.indexOf(tipo) !== -1 && distanza <= d.raggioRisorse)
+				risorse.push({ "ent": ent, "tipo": tipo, "distanza": distanza });
+		}
+		// I campi del giocatore sono cibo vicino a casa.
+		for (const ent of edifici.campiEnt)
+		{
+			const cmpPos = Engine.QueryInterface(ent, IID_Position);
+			if (Engine.QueryInterface(ent, IID_ResourceSupply) && cmpPos && cmpPos.IsInWorld())
+				risorse.push({ "ent": ent, "tipo": "food", "distanza": cmpPos.GetPosition2D().distanceTo(centroPos) });
+		}
+		return risorse;
+	};
 	// 3. Costruzioni (un tentativo ogni 30 secondi): mercato, fucina, casa se la popolazione e' al limite.
 	// Se nessuno e' libero si prende chi sta raccogliendo (prima i liberi, poi gli altri che non sono artigiani).
 	const disponibili = liberi.concat(lavoratori.filter(ent => liberi.indexOf(ent) === -1 && !this.economiaUnita.get(ent).officina));
@@ -287,6 +397,11 @@ Barter.prototype.EconomiaPilotaCitta = function(giocatore, cmpPlayer, p, centro,
 			possibili.push("market");
 		if (!edifici.fucina)
 			possibili.push("blacksmith");
+		// Campi: piu' priorita' al cibo, piu' campi (al massimo 8); senza cibo selvatico vicino almeno uno.
+		const selvatico = pesi.cib > 0 && trovaRisorse().some(r => r.tipo === "food" && edifici.campiEnt.indexOf(r.ent) === -1);
+		const campiVoluti = pesi.cib > 0 ? Math.min(8, Math.floor(lavoratori.length * pesi.cib / 40) + (selvatico ? 0 : 1)) : 0;
+		if (edifici.campi < campiVoluti)
+			possibili.push("field");
 		// Il primo edificio che le tecnologie permettono (il mercato, per esempio, arriva con la fase di citta').
 		const voglio = possibili.find(nome => {
 			const modello = this.EconomiaPilotaModello(civ, nome);
@@ -302,10 +417,10 @@ Barter.prototype.EconomiaPilotaCitta = function(giocatore, cmpPlayer, p, centro,
 			}
 		}
 	}
-	// 4. Artigiani: fino a 3 per bottega aperta, ma mai piu' di un terzo dei lavoratori.
+	// 4. Artigiani: fino a 3 per bottega aperta, ma mai piu' di un quarto dei lavoratori (fino a meta' col commercio al massimo).
 	const artigiani = lavoratori.filter(ent => this.economiaUnita.get(ent).officina).length;
 	let nuovi = 0;
-	if (botteghe && artigiani < Math.min(botteghe * 3, Math.floor(lavoratori.length / 3)))
+	if (botteghe && artigiani < Math.min(botteghe * 3, Math.floor(lavoratori.length * (0.25 + 0.05 * pesi.com))))
 		for (const ent of disponibili.slice())
 		{
 			if (nuovi >= 2 || !this.EconomiaPuoArtigiano(ent) || this.EconomiaOfficinaVicina(giocatore, ent) === null)
@@ -318,25 +433,26 @@ Barter.prototype.EconomiaPilotaCitta = function(giocatore, cmpPlayer, p, centro,
 	// 5. Chi e' libero va a raccogliere: legna, metallo, pietra e cibo a rotazione (le miniere contano).
 	if (!liberi.length)
 		return;
-	const tipi = ["wood", "metal", "stone", "food"];
-	const risorse = [];
-	for (const ent of cmpRange.GetEntitiesByPlayer(0))
-	{
-		const cmpSupply = Engine.QueryInterface(ent, IID_ResourceSupply);
-		const cmpPos = Engine.QueryInterface(ent, IID_Position);
-		if (!cmpSupply || !cmpPos || !cmpPos.IsInWorld())
-			continue;
-		const tipo = cmpSupply.GetType().generic;
-		const distanza = cmpPos.GetPosition2D().distanceTo(centroPos);
-		if (tipi.indexOf(tipo) !== -1 && distanza <= d.raggioRisorse)
-			risorse.push({ "ent": ent, "tipo": tipo, "distanza": distanza });
-	}
+	// Ogni libero va dove serve di piu': priorita' della strategia divisa per la scorta (che sale di 80 a ogni uomo mandato).
+	const scorte = cmpPlayer.GetResourceCounts();
+	const stima = { "food": scorte.food, "wood": scorte.wood, "stone": scorte.stone, "metal": scorte.metal };
+	const peso = {
+		"food": 1 + pesi.cib,
+		"wood": 1 + 0.6 * pesi.mat + 0.4 * pesi.mil + 0.2 * pesi.com,
+		"stone": 0.5 + 0.5 * pesi.mat + 0.2 * pesi.mil,
+		"metal": 0.5 + 0.5 * pesi.mat + 0.6 * pesi.mil + 0.3 * pesi.com
+	};
+	const risorseVicine = trovaRisorse();
 	for (const ent of liberi.slice(0, d.massimoPerGiro))
 	{
-		const primo = ent % tipi.length;
-		const ordine = tipi.slice(primo).concat(tipi.slice(0, primo));
-		const bersaglio = this.EconomiaPilotaRisorsa(centroPos, ordine, ent, risorse);
+		const ordine = tipi.slice().sort((a, b) => peso[b] / (1 + stima[b] / 200) - peso[a] / (1 + stima[a] / 200) || tipi.indexOf(a) - tipi.indexOf(b));
+		const bersaglio = this.EconomiaPilotaRisorsa(centroPos, ordine, ent, risorseVicine);
 		if (bersaglio !== null)
+		{
 			Engine.QueryInterface(ent, IID_UnitAI).Gather(bersaglio, false);
+			const tipo = Engine.QueryInterface(bersaglio, IID_ResourceSupply).GetType().generic;
+			if (tipo in stima)
+				stima[tipo] += 80;
+		}
 	}
 };
