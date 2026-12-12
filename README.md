@@ -23,7 +23,7 @@ An overhaul mod for **0 A.D. Alpha 28** (0.28.0) that adds a real economy to the
 All players of a network game must have the same version.
 
 ## Languages
-The English version is generated from the Italian source with `tools/crea_versione_inglese.sh` and the dictionary in `translations/it-en.json`.
+The mod is available in English (the `economia_nico_en` package on the Releases page) and in Italian (the original). The English version is generated from the Italian source with `tools/crea_versione_inglese.sh` and the dictionary in `translations/it-en.json`.
 
 ## Licence
 See `LICENSE.txt` and `CREDITS.md`. Note the open question about the dragon model.
