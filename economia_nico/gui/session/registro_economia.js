@@ -319,9 +319,51 @@ function economiaIncanta()
 		Engine.SetCursor("action-heal");
 }
 
+// Armate: il bottone sul centro civico, poi un clic sinistro sul terreno manda i soldati della citta' in quel punto; destro o Esc annulla.
+var g_EconomiaArmatePronto = false;
+
+function economiaArmate()
+{
+	if (Engine.GetPlayerID() < 1)
+		return;
+	g_EconomiaArmatePronto = !g_EconomiaArmatePronto;
+	g_EconomiaFuocoPronto = false;
+	g_EconomiaBombaPronta = false;
+	g_EconomiaAlberoPronto = false;
+	g_EconomiaIncantaPronto = false;
+	economiaFuocoAvviso();
+	const b = Engine.GetGUIObjectByName("economiaArmate_scelto");
+	if (b)
+		b.hidden = !g_EconomiaArmatePronto;
+	if (g_EconomiaArmatePronto)
+		Engine.SetCursor("action-attack");
+}
+
+function economiaArmateRichiama()
+{
+	const centri = g_Selection.toList().filter(e => GetEntityState(e)?.economiaPilota);
+	if (Engine.GetPlayerID() > 0 && centri.length)
+		Engine.PostNetworkCommand({ "type": "economia-armate", "azione": "richiama", "entities": centri });
+}
+
 var economiaVecchioInput = handleInputAfterGui;
 handleInputAfterGui = function(ev)
 {
+	if (g_EconomiaArmatePronto && (ev.type == "mousebuttondown" || ev.type == "hotkeypress" && ev.hotkey == "cancel"))
+	{
+		g_EconomiaArmatePronto = false;
+		const b = Engine.GetGUIObjectByName("economiaArmate_scelto");
+		if (b)
+			b.hidden = true;
+		if (ev.type == "mousebuttondown" && ev.button == SDL_BUTTON_LEFT)
+		{
+			const punto = Engine.GetTerrainAtScreenPoint(ev.x, ev.y);
+			const centri = g_Selection.toList().filter(e => GetEntityState(e)?.economiaPilota);
+			if (punto && centri.length)
+				Engine.PostNetworkCommand({ "type": "economia-armate", "azione": "marcia", "entities": centri, "x": punto.x, "z": punto.z });
+		}
+		return true;
+	}
 	// Incantesimo: il clic sinistro su un animale selvatico manda il prete a incantarlo; destro o Esc annulla.
 	if (g_EconomiaIncantaPronto && (ev.type == "mousebuttondown" || ev.type == "hotkeypress" && ev.hotkey == "cancel"))
 	{

@@ -1083,5 +1083,12 @@
  "\nCon i quattro bottoni accanto scegli tu le priorita' da 0 a 5: clic sinistro +1, destro -1.": "\nWith the four buttons next to it you set the priorities from 0 to 5 yourself: left click +1, right click -1.",
  "Priorita' ": "Priority ",
  ").\nClic sinistro +1, clic destro -1.": ").\nLeft click +1, right click -1.",
- " su 5 (": " out of 5 ("
+ " su 5 (": " out of 5 (",
+ "Armate: poi clicca un punto sulla mappa. Tutti i soldati di questa citta' (fanti, cavalieri e campioni) marciano li' e attaccano chi incontrano. ": "Armies: then click a point on the map. All the soldiers of this city (infantry, cavalry and champions) march there and attack whoever they meet. ",
+ "Nobili, lavoratori e mercanti restano a casa. Esc o clic destro annulla.": "Nobles, workers and traders stay at home. Esc or right click cancels.",
+ "Richiama: i soldati della citta' tornano al centro civico.": "Recall: the city's soldiers return to the civic centre.",
+ "da 3: caserma e soldati migliori che si possono pagare, con una riserva; da 3 anche migliorie nella fucina": "from 3: a barracks and the best soldiers you can afford, keeping a reserve; from 3 also forge upgrades",
+ " soldati marciano verso il punto indicato e attaccano chi trovano.": " soldiers march to the chosen point and attack whoever they find.",
+ " soldati tornano al centro civico.": " soldiers return to the civic centre.",
+ "Nessun soldato da muovere (nobili, lavoratori e mercanti restano a casa).": "No soldiers to move (nobles, workers and traders stay at home)."
 }

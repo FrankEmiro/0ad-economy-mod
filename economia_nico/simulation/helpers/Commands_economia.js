@@ -46,6 +46,12 @@ g_Commands["economia-dona"] = function(player, cmd, data)
 };
 
 // Pilota automatico del centro civico: azione "on", "off", "lav" o "guer" (con delta).
+// Armate: i soldati della citta' (centro civico scelto) marciano a un punto ("marcia") o tornano al centro ("richiama").
+g_Commands["economia-armate"] = function(player, cmd, data)
+{
+	Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaOrdineArmate(player, data.entities || cmd.entities || [], cmd.azione, +cmd.x, +cmd.z);
+};
+
 g_Commands["economia-pilota"] = function(player, cmd, data)
 {
 	Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaOrdinePilota(player, data.entities || cmd.entities || [], cmd.azione, cmd.delta);

@@ -163,6 +163,15 @@
 		<action on="Press">economiaPilotaPeso("cib", 1);</action>
 		<action on="MouseRightPress">economiaPilotaPeso("cib", -1);</action>
 	</object>
+	<object name="economiaArmate" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaArmate_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/soldati.png"/>
+		<object name="economiaArmate_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<action on="Press">economiaArmate();</action>
+	</object>
+	<object name="economiaArmateRichiama" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaArmateRichiama_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/richiama.png"/>
+		<action on="Press">economiaArmateRichiama();</action>
+	</object>
 	<object name="economiaPilotaPreset" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
 		<object name="economiaPilotaPreset_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/pilota.png"/>
 		<object name="economiaPilotaPreset_testo" type="text" ghost="true" size="0 18 36 36" font="sans-bold-12" textcolor="white" text_align="center" sprite="color:0 0 0 170"/>

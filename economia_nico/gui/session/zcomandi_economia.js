@@ -1,8 +1,8 @@
 // Mod economia: i bottoni delle unita' sono icone nel pannello di sinistra (sopra le posture).
 // Il testo e la logica di ogni bottone restano in selection_details_economia.js: qui si dispongono e si disegnano.
 // Ordine fisso per tema: sempre, armi, denaro, mestiere, nobile e Re, prete e drago, sui nemici.
-const ECONOMIA_COMANDI = ["economiaReclutaBottone", "economiaSchedaBottone", "economiaSchiera", "economiaFuocoBottone", "economiaBomba", "economiaEsplodi", "economiaAlberoBottone", "economiaSpada", "economiaLancia", "economiaScudo", "economiaArco", "economiaDono", "economiaPrelevaBottone", "economiaPrelevaTutto", "economiaInvesti_campo", "economiaInvesti_magazzino", "economiaInvesti_mercato", "economiaMestiere_mercante", "economiaMestiere_notabile", "economiaTitolo", "economiaMestiere_torna", "economiaArtigiano", "economiaSuddito", "economiaRotta", "economiaBottega", "economiaProd1", "economiaProd2", "economiaProd3", "economiaProd4", "economiaProd5", "economiaProdChiudi", "economiaMix1", "economiaMix2", "economiaMix3", "economiaMix4", "economiaPilota", "economiaPilotaLav", "economiaPilotaGuer", "economiaPilotaPreset", "economiaPilotaMil", "economiaPilotaCom", "economiaPilotaMat", "economiaPilotaCib", "economiaSchiavo", "economiaNobile_centro", "economiaNobile_richiama", "economiaNobile_soldati", "economiaNobile_schiavi", "economiaNomina", "economiaRe_convoca", "economiaRe_tributo", "economiaIncantaBottone", "economiaDragoBottone", "economiaDragoVola", "economiaDragoCammina", "economiaCorrompi"];
-const ECONOMIA_COMANDI_ICONE = {"economiaReclutaBottone":"soldati","economiaSchedaBottone":"scheda","economiaFuocoBottone":"fuoco","economiaBomba":"bomba","economiaEsplodi":"esplodi","economiaSpada":"spada","economiaLancia":"lancia","economiaScudo":"scudo","economiaArco":"arco","economiaAlberoBottone":"albero","economiaIncantaBottone":"incanta","economiaDragoBottone":"drago","economiaDragoVola":"vola","economiaDragoCammina":"cammina","economiaBottega":"bottega","economiaMix1":"bottega","economiaMix2":"bottega","economiaMix3":"bottega","economiaMix4":"bottega","economiaPrelevaBottone":"preleva","economiaPrelevaTutto":"tutto","economiaDono":"dono","economiaInvesti_campo":"campo","economiaInvesti_magazzino":"magazzino","economiaInvesti_mercato":"mercato","economiaMestiere_mercante":"mercante","economiaMestiere_notabile":"notabile","economiaMestiere_torna":"torna","economiaTitolo":"titolo","economiaRotta":"rotta","economiaPilota":"pilota","economiaPilotaLav":"lavoratori","economiaPilotaGuer":"guerrieri","economiaPilotaPreset":"pilota","economiaPilotaMil":"spada","economiaPilotaCom":"mercato","economiaPilotaMat":"magazzino","economiaPilotaCib":"campo","economiaSchiavo":"schiavo","economiaSuddito":"suddito","economiaNobile_centro":"magazzino","economiaNobile_richiama":"richiama","economiaSchiera":"","economiaNobile_soldati":"soldati","economiaNobile_schiavi":"schiavi","economiaArtigiano":"artigiano","economiaCorrompi":"corrompi","economiaNomina":"nomina","economiaRe_convoca":"convoca","economiaRe_tributo":"tributo"};
+const ECONOMIA_COMANDI = ["economiaReclutaBottone", "economiaSchedaBottone", "economiaSchiera", "economiaFuocoBottone", "economiaBomba", "economiaEsplodi", "economiaAlberoBottone", "economiaSpada", "economiaLancia", "economiaScudo", "economiaArco", "economiaDono", "economiaPrelevaBottone", "economiaPrelevaTutto", "economiaInvesti_campo", "economiaInvesti_magazzino", "economiaInvesti_mercato", "economiaMestiere_mercante", "economiaMestiere_notabile", "economiaTitolo", "economiaMestiere_torna", "economiaArtigiano", "economiaSuddito", "economiaRotta", "economiaBottega", "economiaProd1", "economiaProd2", "economiaProd3", "economiaProd4", "economiaProd5", "economiaProdChiudi", "economiaMix1", "economiaMix2", "economiaMix3", "economiaMix4", "economiaArmate", "economiaArmateRichiama", "economiaPilota", "economiaPilotaLav", "economiaPilotaGuer", "economiaPilotaPreset", "economiaPilotaMil", "economiaPilotaCom", "economiaPilotaMat", "economiaPilotaCib", "economiaSchiavo", "economiaNobile_centro", "economiaNobile_richiama", "economiaNobile_soldati", "economiaNobile_schiavi", "economiaNomina", "economiaRe_convoca", "economiaRe_tributo", "economiaIncantaBottone", "economiaDragoBottone", "economiaDragoVola", "economiaDragoCammina", "economiaCorrompi"];
+const ECONOMIA_COMANDI_ICONE = {"economiaReclutaBottone":"soldati","economiaSchedaBottone":"scheda","economiaFuocoBottone":"fuoco","economiaBomba":"bomba","economiaEsplodi":"esplodi","economiaSpada":"spada","economiaLancia":"lancia","economiaScudo":"scudo","economiaArco":"arco","economiaAlberoBottone":"albero","economiaIncantaBottone":"incanta","economiaDragoBottone":"drago","economiaDragoVola":"vola","economiaDragoCammina":"cammina","economiaBottega":"bottega","economiaMix1":"bottega","economiaMix2":"bottega","economiaMix3":"bottega","economiaMix4":"bottega","economiaPrelevaBottone":"preleva","economiaPrelevaTutto":"tutto","economiaDono":"dono","economiaInvesti_campo":"campo","economiaInvesti_magazzino":"magazzino","economiaInvesti_mercato":"mercato","economiaMestiere_mercante":"mercante","economiaMestiere_notabile":"notabile","economiaMestiere_torna":"torna","economiaTitolo":"titolo","economiaRotta":"rotta","economiaArmate":"soldati","economiaArmateRichiama":"richiama","economiaPilota":"pilota","economiaPilotaLav":"lavoratori","economiaPilotaGuer":"guerrieri","economiaPilotaPreset":"pilota","economiaPilotaMil":"spada","economiaPilotaCom":"mercato","economiaPilotaMat":"magazzino","economiaPilotaCib":"campo","economiaSchiavo":"schiavo","economiaSuddito":"suddito","economiaNobile_centro":"magazzino","economiaNobile_richiama":"richiama","economiaSchiera":"","economiaNobile_soldati":"soldati","economiaNobile_schiavi":"schiavi","economiaArtigiano":"artigiano","economiaCorrompi":"corrompi","economiaNomina":"nomina","economiaRe_convoca":"convoca","economiaRe_tributo":"tributo"};
 
 // Icone che cambiano da sole (le botteghe mostrano cio' che producono): nome del bottone -> percorso sotto session/icons.
 var g_EconomiaIconeDinamiche = { "economiaSchiera": "formations/box.png" };
@@ -292,11 +292,32 @@ function economiaBottonePilota(stati)
 		Engine.GetGUIObjectByName("economiaPilota" + chi + "_testo").caption = String(accesi[0][chiave]);
 	}
 	economiaBottoneStrategia(accesi);
+	economiaBottoneArmate(centri.length > 0);
+}
+
+/** "Armate" e "Richiama" sul centro civico: i soldati della citta' marciano in un punto della mappa o tornano a casa. */
+function economiaBottoneArmate(ci_sono)
+{
+	const marcia = Engine.GetGUIObjectByName("economiaArmate");
+	const richiama = Engine.GetGUIObjectByName("economiaArmateRichiama");
+	marcia.hidden = !ci_sono;
+	richiama.hidden = !ci_sono;
+	if (!ci_sono)
+	{
+		g_EconomiaArmatePronto = false;
+		return;
+	}
+	marcia.enabled = true;
+	richiama.enabled = true;
+	marcia.tooltip = "Armies: then click a point on the map. All the soldiers of this city (infantry, cavalry and champions) march there and attack whoever they meet. " +
+		"Nobles, workers and traders stay at home. Esc or right click cancels.";
+	richiama.tooltip = "Recall: the city's soldiers return to the civic centre.";
+	Engine.GetGUIObjectByName("economiaArmate_scelto").hidden = !g_EconomiaArmatePronto;
 }
 
 /** La strategia del pilota: il bottone dei preset e le quattro priorita' (militare, commercio, materie prime, cibo). */
 const ECONOMIA_PILOTA_PESI = [
-	["Mil", "mil", "Military", "barracks and soldiers (for now it only affects what is gathered and whom to train)"],
+	["Mil", "mil", "Military", "from 3: a barracks and the best soldiers you can afford, keeping a reserve; from 3 also forge upgrades"],
 	["Com", "com", "Trade", "shops, artisans and market"],
 	["Mat", "mat", "Raw materials", "wood, stone and metal"],
 	["Cib", "cib", "Food", "gathering and fields"]

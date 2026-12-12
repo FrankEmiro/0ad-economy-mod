@@ -278,7 +278,9 @@ Barter.prototype.EconomiaPilotaCitta = function(giocatore, cmpPlayer, p, centro,
 	const centroPos = Engine.QueryInterface(centro, IID_Position).GetPosition2D();
 	const mie = cmpRange.GetEntitiesByPlayer(giocatore);
 	const lavoratori = [], guerrieri = [], liberi = [];
-	const edifici = { "mercato": 0, "fucina": 0, "casaInCorso": 0, "apribili": [], "aperte": 0, "campi": 0, "campiEnt": [] };
+	const edifici = { "mercato": 0, "fucina": 0, "casaInCorso": 0, "apribili": [], "aperte": 0, "campi": 0, "campiEnt": [],
+		"militari": [], "militariInCorso": 0, "fucine": [] };
+	const genere = { "mischia": 0, "tiro": 0, "cavalleria": 0 };
 	for (const ent of mie)
 	{
 		const cmpPos = Engine.QueryInterface(ent, IID_Position);
@@ -300,8 +302,11 @@ Barter.prototype.EconomiaPilotaCitta = function(giocatore, cmpPlayer, p, centro,
 				if (!sch.officina && stato.indexOf("IDLE") !== -1 && Engine.QueryInterface(ent, IID_ResourceGatherer))
 					liberi.push(ent);
 			}
-			else if (categoria === "fante" || categoria === "cavaliere")
+			else if (categoria === "fante" || categoria === "cavaliere" || categoria === "campione")
+			{
 				guerrieri.push(ent);
+				++genere[id.HasClass("Cavalry") ? "cavalleria" : id.HasClass("Ranged") ? "tiro" : "mischia"];
+			}
 			continue;
 		}
 		const cantiere = !!Engine.QueryInterface(ent, IID_Foundation);
@@ -315,7 +320,18 @@ Barter.prototype.EconomiaPilotaCitta = function(giocatore, cmpPlayer, p, centro,
 		else if (id.HasClass("Market") || nomeModello.indexOf("market") !== -1 && cantiere)
 			++edifici.mercato;
 		else if (id.HasClass("Forge") || nomeModello.indexOf("blacksmith") !== -1 && cantiere)
+		{
 			++edifici.fucina;
+			if (!cantiere)
+				edifici.fucine.push(ent);
+		}
+		else if (this.economiaArmateDati.edificiMilitari.some(c => id.HasClass(c)) || cantiere && /barracks|stable|gymnasium/.test(nomeModello))
+		{
+			if (cantiere)
+				++edifici.militariInCorso;
+			else
+				edifici.militari.push(ent);
+		}
 		else if (cantiere && nomeModello.indexOf("house") !== -1)
 			++edifici.casaInCorso;
 		if (!cantiere)
@@ -331,9 +347,16 @@ Barter.prototype.EconomiaPilotaCitta = function(giocatore, cmpPlayer, p, centro,
 	// 1. Addestra nel centro civico (uno alla volta, fino ai limiti).
 	const cmpTrainer = Engine.QueryInterface(centro, IID_Trainer);
 	const cmpProduzione = Engine.QueryInterface(centro, IID_ProductionQueue);
+	// Caserme e simili: con la priorita' militare addestrano i soldati migliori (il centro civico ci pensa solo se non ce ne sono).
+	let mancaMil = p.guer - guerrieri.length;
+	if (pesi.mil > 0)
+		for (const edificio of edifici.militari)
+			mancaMil -= this.EconomiaPilotaAddestraMilitare(cmpPlayer, edificio, genere, mancaMil);
+	if (pesi.mil >= 3 && p.guer > 0 && this.economiaSecondo % 30 < 5 && edifici.fucine.length)
+		this.EconomiaPilotaMigliora(cmpPlayer, edifici.fucine[0]);
 	if (cmpTrainer && cmpProduzione && !cmpProduzione.HasQueuedProduction())
 	{
-		const mancaL = p.lav - lavoratori.length, mancaG = p.guer - guerrieri.length;
+		const mancaL = p.lav - lavoratori.length, mancaG = edifici.militari.length ? 0 : p.guer - guerrieri.length;
 		// Chi ha piu' priorita' viene riempito per primo: i guerrieri contano col militare, i lavoratori con le altre tre.
 		const pesoL = 1 + (pesi.mat + pesi.cib + pesi.com) / 3, pesoG = 1 + pesi.mil;
 		const primaLavoratori = mancaL > 0 && (mancaG <= 0 || lavoratori.length / Math.max(1, p.lav) / pesoL <= guerrieri.length / Math.max(1, p.guer) / pesoG);
@@ -397,6 +420,10 @@ Barter.prototype.EconomiaPilotaCitta = function(giocatore, cmpPlayer, p, centro,
 			possibili.push("market");
 		if (!edifici.fucina)
 			possibili.push("blacksmith");
+		// Caserma: con la priorita' militare dal 3 in su e dei guerrieri da addestrare; la seconda a priorita' 5 con molti guerrieri voluti.
+		if (pesi.mil >= 3 && p.guer > 0 && edifici.militariInCorso === 0 &&
+			edifici.militari.length < (pesi.mil >= 5 && p.guer >= 40 ? 2 : 1))
+			possibili.push("barracks");
 		// Campi: piu' priorita' al cibo, piu' campi (al massimo 8); senza cibo selvatico vicino almeno uno.
 		const selvatico = pesi.cib > 0 && trovaRisorse().some(r => r.tipo === "food" && edifici.campiEnt.indexOf(r.ent) === -1);
 		const campiVoluti = pesi.cib > 0 ? Math.min(8, Math.floor(lavoratori.length * pesi.cib / 40) + (selvatico ? 0 : 1)) : 0;
