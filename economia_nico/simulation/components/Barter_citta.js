@@ -354,7 +354,7 @@ Barter.prototype.EconomiaMercanteArriva = function(ent, arrivo, partenza)
 	this.EconomiaPreparaArticoli();
 	const cmpPlayer = QueryOwnerInterface(ent, IID_Player);
 	const categoria = this.EconomiaCategoria(ent);
-	if (!cmpPlayer || cmpPlayer.IsAI() || !categoria || !this.ECONOMIA_CATEGORIE[categoria].paga)
+	if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer) || !categoria || !this.ECONOMIA_CATEGORIE[categoria].paga)
 		return;
 	const qui = this.EconomiaCittaDelMercato(this.EconomiaMercatoVero(arrivo));
 	const la = this.EconomiaCittaDelMercato(this.EconomiaMercatoVero(partenza));
@@ -746,7 +746,7 @@ Barter.prototype.EconomiaScambioManuale = function(giocatore, citta, azione, art
 	this.EconomiaPreparaArticoli();
 	const cmpPlayer = QueryPlayerIDInterface(giocatore);
 	quanti = Math.floor(quanti);
-	if (!cmpPlayer || cmpPlayer.IsAI() || !ECONOMIA_ARTICOLI[articolo] || !(quanti >= 1) || quanti > ECONOMIA_SCAMBIO_MAX ||
+	if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer) || !ECONOMIA_ARTICOLI[articolo] || !(quanti >= 1) || quanti > ECONOMIA_SCAMBIO_MAX ||
 		azione !== "compra" && azione !== "vendi" || !this.economiaCitta || !this.economiaCitta.get(citta))
 		return;
 	if (Engine.QueryInterface(citta, IID_Ownership)?.GetOwner() !== giocatore || !this.EconomiaMercatoInCitta(giocatore, citta))

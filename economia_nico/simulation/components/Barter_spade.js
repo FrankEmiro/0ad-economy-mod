@@ -162,7 +162,7 @@ Barter.prototype.EconomiaOrdineSpada = function(giocatore, unita, verso, tipo)
 {
 	tipo = tipo || "spada";
 	const cmpPlayer = QueryPlayerIDInterface(giocatore);
-	if (!cmpPlayer || cmpPlayer.IsAI() || (verso !== 1 && verso !== -1) || ECONOMIA_TIPI_EQUIP.indexOf(tipo) === -1)
+	if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer) || (verso !== 1 && verso !== -1) || ECONOMIA_TIPI_EQUIP.indexOf(tipo) === -1)
 		return;
 	const tabella = this.ECONOMIA_EQUIP[tipo].livelli;
 	let cambiate = 0;

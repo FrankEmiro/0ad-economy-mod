@@ -10,7 +10,7 @@ Builder.prototype.GetEntitiesList = function()
 		return elenco;
 	const giocatore = cmpOwnership.GetOwner();
 	const cmpPlayer = giocatore > 0 && QueryPlayerIDInterface(giocatore);
-	if (!cmpPlayer || cmpPlayer.IsAI())
+	if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer))
 		return elenco;
 	// Il conto dei centri si aggiorna una volta al secondo: qui la domanda arriva molto spesso.
 	const centri = cmpBarter.economiaCentri && cmpBarter.economiaCentri.get(giocatore);

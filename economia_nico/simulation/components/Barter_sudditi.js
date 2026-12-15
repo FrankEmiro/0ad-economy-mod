@@ -111,7 +111,7 @@ Barter.prototype.EconomiaLegame = function(ent)
 Barter.prototype.EconomiaSottometti = function(giocatore, unita)
 {
 	const cmpPlayer = QueryPlayerIDInterface(giocatore);
-	if (!cmpPlayer || cmpPlayer.IsAI())
+	if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer))
 		return;
 	let fatti = 0;
 	let senzaPosto = 0;

@@ -16,7 +16,7 @@ Barter.prototype.EconomiaLavoroAutoAcceso = function(giocatore)
 Barter.prototype.EconomiaLavoroAutoCambia = function(giocatore, acceso)
 {
 	const cmpPlayer = QueryPlayerIDInterface(giocatore);
-	if (!cmpPlayer || cmpPlayer.IsAI())
+	if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer))
 		return;
 	if (!this.economiaLavoroSpento)
 		this.economiaLavoroSpento = new Set();
@@ -38,7 +38,7 @@ Barter.prototype.EconomiaLavoroAutoSecondo = function()
 	for (let giocatore = 1; giocatore < numero; ++giocatore)
 	{
 		const cmpPlayer = QueryPlayerIDInterface(giocatore);
-		if (!cmpPlayer || cmpPlayer.IsAI() || !this.EconomiaLavoroAutoAcceso(giocatore))
+		if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer) || !this.EconomiaLavoroAutoAcceso(giocatore))
 			continue;
 		let mandati = 0;
 		for (const ent of cmpRange.GetEntitiesByPlayer(giocatore))

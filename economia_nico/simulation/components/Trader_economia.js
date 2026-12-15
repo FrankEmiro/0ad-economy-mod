@@ -5,7 +5,7 @@ Trader.prototype.GenerateResources = function(previousMarket, nextMarket)
 	const guadagno = this.goods.amount && this.goods.amount.traderGain;
 	economia_GenerateResources.call(this, previousMarket, nextMarket);
 	const cmpPlayer = QueryOwnerInterface(this.entity, IID_Player);
-	if (guadagno && cmpPlayer && !cmpPlayer.IsAI())
+	if (guadagno && cmpPlayer && Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer))
 		Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaPremioViaggio(cmpPlayer, this.entity, guadagno);
 };
 

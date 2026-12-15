@@ -70,7 +70,7 @@ Barter.prototype.EconomiaEffettiCarriera = function(ent, scheda)
 Barter.prototype.EconomiaCambiaMestiere = function(giocatore, unita, ruolo)
 {
 	const cmpPlayer = QueryPlayerIDInterface(giocatore);
-	if (!cmpPlayer || cmpPlayer.IsAI())
+	if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer))
 		return;
 	for (const ent of unita)
 	{

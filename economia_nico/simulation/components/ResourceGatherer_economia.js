@@ -33,7 +33,7 @@ ResourceGatherer.prototype.CommitResources = function(target)
 		totale += consegnato[tipo];
 	}
 	const cmpPlayer = QueryOwnerInterface(this.entity, IID_Player);
-	if (!totale || !cmpPlayer || cmpPlayer.IsAI())
+	if (!totale || !cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer))
 		return;
 
 	const cmpBarter = Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter);

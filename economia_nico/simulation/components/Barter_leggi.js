@@ -33,7 +33,7 @@ Barter.prototype.EconomiaLeggeAttesa = function(giocatore, legge)
 Barter.prototype.EconomiaCambiaLegge = function(giocatore, legge, attiva)
 {
 	const cmpPlayer = QueryPlayerIDInterface(giocatore);
-	if (!cmpPlayer || cmpPlayer.IsAI() || !ECONOMIA_LEGGI.hasOwnProperty(legge) ||
+	if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer) || !ECONOMIA_LEGGI.hasOwnProperty(legge) ||
 		this.EconomiaLegge(giocatore, legge) === !!attiva || this.EconomiaLeggeAttesa(giocatore, legge))
 		return;
 	if (!this.economiaLeggi)

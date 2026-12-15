@@ -75,7 +75,7 @@ Barter.prototype.EconomiaPersonale = function(ent)
 Barter.prototype.EconomiaOrdinePersonale = function(giocatore, ent, ordine, valore)
 {
 	const cmpPlayer = QueryPlayerIDInterface(giocatore);
-	if (!cmpPlayer || cmpPlayer.IsAI())
+	if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer))
 		return;
 	const scheda = this.EconomiaMiaPersona(giocatore, ent);
 	// A uno schiavo si puo' cambiare solo la razione: non ha borsa ne' paga.

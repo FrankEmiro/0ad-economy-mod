@@ -157,7 +157,7 @@ Barter.prototype.EconomiaPopolo = function(giocatore)
 Barter.prototype.EconomiaMettiAlLavoro = function(giocatore, unita)
 {
 	const cmpPlayer = QueryPlayerIDInterface(giocatore);
-	if (!cmpPlayer || cmpPlayer.IsAI())
+	if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer))
 		return;
 	const cmpRange = Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager);
 	// Alberi, miniere e cespugli sono di Gaia; i campi sono del giocatore.

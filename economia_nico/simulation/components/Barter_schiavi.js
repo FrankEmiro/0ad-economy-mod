@@ -38,7 +38,7 @@ Barter.prototype.EconomiaSchiavitu = function(ent)
 Barter.prototype.EconomiaCompraSchiavo = function(giocatore, ent)
 {
 	const cmpPlayer = QueryPlayerIDInterface(giocatore);
-	if (!cmpPlayer || cmpPlayer.IsAI())
+	if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer))
 		return;
 	const padrone = this.EconomiaMiaPersona(giocatore, ent);
 	if (!padrone || !padrone.nobile)

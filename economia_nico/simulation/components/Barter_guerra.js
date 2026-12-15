@@ -48,7 +48,7 @@ Barter.prototype.EconomiaStatoArruolo = function(giocatore, ent)
 Barter.prototype.EconomiaArruola = function(giocatore, edificio, tipo)
 {
 	const cmpPlayer = QueryPlayerIDInterface(giocatore);
-	if (!cmpPlayer || cmpPlayer.IsAI() || !ECONOMIA_PREZZO_MERCENARIO.hasOwnProperty(tipo) ||
+	if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer) || !ECONOMIA_PREZZO_MERCENARIO.hasOwnProperty(tipo) ||
 		!this.EconomiaStatoArruolo(giocatore, edificio))
 		return;
 	const prezzo = ECONOMIA_PREZZO_MERCENARIO[tipo];
@@ -144,7 +144,7 @@ Barter.prototype.EconomiaPrezzoCorruzione = function(giocatore, ent)
 Barter.prototype.EconomiaCorrompi = function(giocatore, ent)
 {
 	const cmpPlayer = QueryPlayerIDInterface(giocatore);
-	if (!cmpPlayer || cmpPlayer.IsAI())
+	if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer))
 		return;
 	const prezzo = this.EconomiaPrezzoCorruzione(giocatore, ent);
 	if (prezzo === null)

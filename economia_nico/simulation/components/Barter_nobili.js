@@ -72,7 +72,7 @@ Barter.prototype.EconomiaUmoreAggiungi = function(ent, scheda, punti)
 Barter.prototype.EconomiaDona = function(giocatore, unita)
 {
 	const cmpPlayer = QueryPlayerIDInterface(giocatore);
-	if (!cmpPlayer || cmpPlayer.IsAI())
+	if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer))
 		return;
 	const giorno = Math.floor(this.economiaSecondo / 60);
 	for (const ent of unita)
@@ -113,7 +113,7 @@ Barter.prototype.EconomiaTitolo = function(ent)
 Barter.prototype.EconomiaCompraTitolo = function(giocatore, unita)
 {
 	const cmpPlayer = QueryPlayerIDInterface(giocatore);
-	if (!cmpPlayer || cmpPlayer.IsAI())
+	if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer))
 		return;
 	for (const ent of unita)
 	{
@@ -147,7 +147,7 @@ Barter.prototype.EconomiaContaCentri = function(unita)
 Barter.prototype.EconomiaPuoFondare = function(giocatore, unita, centri)
 {
 	const cmpPlayer = giocatore > 0 && QueryPlayerIDInterface(giocatore);
-	if (!cmpPlayer || cmpPlayer.IsAI())
+	if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer))
 		return true;
 	if (unita.some(ent => this.economiaUnita && this.economiaUnita.get(ent)?.nobile))
 		return true;

@@ -1,6 +1,6 @@
 {
   "name": "economia_nico",
-  "version": "0.0.106",
+  "version": "0.0.107",
   "label": "Economy Mod (version 0.1)",
   "description": "Economy overhaul: denarii, per-unit purses and pay, city storages and prices, merchants and caravans, workshops and shops, nobles with fiefs, subjects and slaves, a King, offices and laws, morale with faces, priests with enchanted animals and dragons, hidden bombs, and a single Kingdom window (Alt+R, Alt+E, Alt+U, Alt+P and more).",
   "dependencies": [

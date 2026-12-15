@@ -114,7 +114,7 @@ Barter.prototype.EconomiaRecluta = function(giocatore, edificio, tipo, quanti, n
 {
 	const cmpPlayer = QueryPlayerIDInterface(giocatore);
 	const recluta = ECONOMIA_RECLUTE.find(r => r.id === tipo);
-	if (!cmpPlayer || cmpPlayer.IsAI() || !recluta || !this.EconomiaPuoReclutare(giocatore, edificio) ||
+	if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer) || !recluta || !this.EconomiaPuoReclutare(giocatore, edificio) ||
 		quanti !== 1 && quanti !== 5)
 		return;
 	const civ = Engine.QueryInterface(edificio, IID_Identity).GetCiv();

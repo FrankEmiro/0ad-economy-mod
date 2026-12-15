@@ -68,7 +68,7 @@ Barter.prototype.EconomiaPilotaPesi = function(p, cmpPlayer, nLavoratori, nGuerr
 Barter.prototype.EconomiaOrdinePilota = function(giocatore, scelti, azione, delta)
 {
 	const cmpPlayer = QueryPlayerIDInterface(giocatore);
-	if (!cmpPlayer || cmpPlayer.IsAI() || typeof azione !== "string")
+	if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer) || typeof azione !== "string")
 		return;
 	const d = this.economiaPilotaDati;
 	const miei = this.EconomiaCentri(giocatore);
@@ -262,7 +262,7 @@ Barter.prototype.EconomiaPilotaSecondo = function()
 		const giocatore = Engine.QueryInterface(centro, IID_Ownership)?.GetOwner();
 		const cmpPlayer = giocatore > 0 && QueryPlayerIDInterface(giocatore);
 		// Il centro distrutto o conquistato perde il pilota.
-		if (!cmpPlayer || cmpPlayer.IsAI() || this.EconomiaCentri(giocatore).indexOf(centro) === -1)
+		if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer) || this.EconomiaCentri(giocatore).indexOf(centro) === -1)
 		{
 			this.economiaPiloti.delete(centro);
 			continue;

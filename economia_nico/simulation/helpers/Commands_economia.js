@@ -269,3 +269,9 @@ g_Commands["economia-mettilavoro"] = function(player, cmd, data)
 {
 	Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaMettiAlLavoro(player, data.entities || []);
 };
+
+// Un computer che conosce l'economia si presenta all'inizio della partita (vedi Barter_economia.js).
+g_Commands["economia-bot"] = function(player, cmd, data)
+{
+	Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaBotAnnuncia(player);
+};

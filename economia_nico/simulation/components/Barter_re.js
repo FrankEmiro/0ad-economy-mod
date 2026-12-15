@@ -104,7 +104,7 @@ Barter.prototype.EconomiaReSecondo = function()
 	for (let id = 1; id < numeroGiocatori; ++id)
 	{
 		const cmpPlayer = QueryPlayerIDInterface(id);
-		if (!cmpPlayer || cmpPlayer.IsAI() || cmpPlayer.GetState() !== "active")
+		if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer) || cmpPlayer.GetState() !== "active")
 			continue;
 		let r = this.economiaRe.get(id);
 		if (!r)
@@ -180,7 +180,7 @@ Barter.prototype.EconomiaReDati = function(ent)
 Barter.prototype.EconomiaNomina = function(giocatore, unita)
 {
 	const cmpPlayer = QueryPlayerIDInterface(giocatore);
-	if (!cmpPlayer || cmpPlayer.IsAI() || !this.EconomiaRe(giocatore))
+	if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer) || !this.EconomiaRe(giocatore))
 		return;
 	for (const ent of unita)
 	{

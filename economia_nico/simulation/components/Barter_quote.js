@@ -95,7 +95,7 @@ Barter.prototype.EconomiaEdificioLibero = function(giocatore, unita, tipo)
 Barter.prototype.EconomiaInvesti = function(giocatore, unita, tipo)
 {
 	const cmpPlayer = QueryPlayerIDInterface(giocatore);
-	if (!cmpPlayer || cmpPlayer.IsAI() || !ECONOMIA_TIPI_QUOTA.hasOwnProperty(tipo))
+	if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer) || !ECONOMIA_TIPI_QUOTA.hasOwnProperty(tipo))
 		return;
 	const regole = ECONOMIA_TIPI_QUOTA[tipo];
 	if (!this.economiaQuote)

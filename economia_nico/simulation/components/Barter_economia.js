@@ -1,5 +1,27 @@
 // Mod economia: al mercato si compra e si vende solo con i denari.
 // Barter e' il componente del gioco che gestisce il baratto; qui ne cambiamo due funzioni.
+// Chi gioca l'economia: ogni giocatore umano, e i computer che si presentano con il comando "economia-bot".
+// Il computer normale (Petra) non si presenta, quindi resta escluso e gioca come nel gioco classico.
+Barter.prototype.EconomiaAttivo = function(cmpPlayer)
+{
+	if (!cmpPlayer)
+		return false;
+	if (!cmpPlayer.IsAI())
+		return true;
+	return !!(this.economiaBot && this.economiaBot[cmpPlayer.GetPlayerID()]);
+};
+
+// Un computer dichiara di conoscere l'economia: da ora e' trattato come un giocatore umano.
+Barter.prototype.EconomiaBotAnnuncia = function(giocatore)
+{
+	const cmpPlayer = QueryPlayerIDInterface(giocatore);
+	if (!cmpPlayer || !cmpPlayer.IsAI() || giocatore <= 0)
+		return;
+	if (!this.economiaBot)
+		this.economiaBot = {};
+	this.economiaBot[giocatore] = true;
+};
+
 const economia_GetPrices = Barter.prototype.GetPrices;
 Barter.prototype.GetPrices = function(cmpPlayer)
 {
@@ -13,14 +35,14 @@ Barter.prototype.GetPrices = function(cmpPlayer)
 const economia_ExchangeResources = Barter.prototype.ExchangeResources;
 Barter.prototype.ExchangeResources = function(playerID, resourceToSell, resourceToBuy, amount)
 {
-	// Niente scambi diretti tra merci. L'intelligenza artificiale e' esclusa fino alla fase 11.
+	// Niente scambi diretti tra merci. Vale anche per i computer che si sono presentati.
 	if (resourceToSell === resourceToBuy ||
-		resourceToSell !== "denari" && resourceToBuy !== "denari" && !QueryPlayerIDInterface(playerID)?.IsAI())
+		resourceToSell !== "denari" && resourceToBuy !== "denari" && Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(QueryPlayerIDInterface(playerID)))
 		return;
 
 	// Il registro della cassa annota quanto il mercato ha fatto entrare o uscire.
 	const cmpPlayer = QueryPlayerIDInterface(playerID);
-	const conRegistro = cmpPlayer && !cmpPlayer.IsAI();
+	const conRegistro = cmpPlayer && Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer);
 	if (conRegistro)
 		this.EconomiaCassa(cmpPlayer);
 	const prima = conRegistro && cmpPlayer.GetResourceCounts().denari;

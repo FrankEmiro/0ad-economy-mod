@@ -492,7 +492,7 @@ Barter.prototype.EconomiaPuoArtigiano = function(ent)
 Barter.prototype.EconomiaOrdineArtigiano = function(giocatore, unita, azione)
 {
 	const cmpPlayer = QueryPlayerIDInterface(giocatore);
-	if (!cmpPlayer || cmpPlayer.IsAI())
+	if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer))
 		return;
 	let assunti = 0;
 	let senzaPosto = 0;
@@ -746,7 +746,7 @@ Barter.prototype.EconomiaPrezzoMerce = function(giocatore, merce)
 Barter.prototype.EconomiaOrdineMerci = function(giocatore, azione, merce, quanti)
 {
 	const cmpPlayer = QueryPlayerIDInterface(giocatore);
-	if (!cmpPlayer || cmpPlayer.IsAI() || !ECONOMIA_MERCI.hasOwnProperty(merce) && !ECONOMIA_EQUIP.hasOwnProperty(merce) && !ECONOMIA_ABITI.hasOwnProperty(merce))
+	if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer) || !ECONOMIA_MERCI.hasOwnProperty(merce) && !ECONOMIA_EQUIP.hasOwnProperty(merce) && !ECONOMIA_ABITI.hasOwnProperty(merce))
 		return;
 	const dati = this.EconomiaMagazzinoMerci(giocatore);
 	if (azione === "uomini")

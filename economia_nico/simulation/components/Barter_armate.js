@@ -46,7 +46,7 @@ Barter.prototype.EconomiaSoldatiCitta = function(giocatore, centro)
 Barter.prototype.EconomiaOrdineArmate = function(giocatore, scelti, azione, x, z)
 {
 	const cmpPlayer = QueryPlayerIDInterface(giocatore);
-	if (!cmpPlayer || cmpPlayer.IsAI() || (azione !== "marcia" && azione !== "richiama"))
+	if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer) || (azione !== "marcia" && azione !== "richiama"))
 		return;
 	if (azione === "marcia" && !(isFinite(x) && isFinite(z)))
 		return;

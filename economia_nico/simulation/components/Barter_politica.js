@@ -79,7 +79,7 @@ Barter.prototype.EconomiaRevoca = function(giocatore, carica)
 Barter.prototype.EconomiaNominaCarica = function(giocatore, carica, nobile)
 {
 	const cmpPlayer = QueryPlayerIDInterface(giocatore);
-	if (!cmpPlayer || cmpPlayer.IsAI() || !ECONOMIA_CARICHE.hasOwnProperty(carica))
+	if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer) || !ECONOMIA_CARICHE.hasOwnProperty(carica))
 		return;
 	if (!nobile)
 		return this.EconomiaRevoca(giocatore, carica);

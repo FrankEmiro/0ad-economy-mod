@@ -49,7 +49,7 @@ Barter.prototype.EconomiaOrdineRotta = function(giocatore, entita, automatico)
 Barter.prototype.EconomiaStatoRotta = function(ent)
 {
 	const cmpPlayer = QueryOwnerInterface(ent, IID_Player);
-	if (!Engine.QueryInterface(ent, IID_Trader) || !cmpPlayer || cmpPlayer.IsAI())
+	if (!Engine.QueryInterface(ent, IID_Trader) || !cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer))
 		return null;
 	return { "auto": !this.economiaRotteManuali || !this.economiaRotteManuali.has(ent) };
 };

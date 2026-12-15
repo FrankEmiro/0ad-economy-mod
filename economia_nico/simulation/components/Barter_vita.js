@@ -116,7 +116,7 @@ Barter.prototype.EconomiaStato = function(ent)
 	if (!categoria || !ECONOMIA_CATEGORIE[categoria].paga && categoria !== "schiavo")
 		return null;
 	const cmpOwnership = Engine.QueryInterface(ent, IID_Ownership);
-	if (!cmpOwnership || cmpOwnership.GetOwner() <= 0 || QueryPlayerIDInterface(cmpOwnership.GetOwner()).IsAI())
+	if (!cmpOwnership || cmpOwnership.GetOwner() <= 0 || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(QueryPlayerIDInterface(cmpOwnership.GetOwner())))
 		return null;
 	const regole = ECONOMIA_CATEGORIE[categoria];
 	const scheda = this.economiaUnita && this.economiaUnita.get(ent);
@@ -540,7 +540,7 @@ Barter.prototype.EconomiaSecondo = function()
 	for (let id = 1; id < numeroGiocatori; ++id)
 	{
 		const cmpPlayer = QueryPlayerIDInterface(id);
-		if (!cmpPlayer || cmpPlayer.IsAI() || cmpPlayer.GetState() !== "active")
+		if (!cmpPlayer || !Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaAttivo(cmpPlayer) || cmpPlayer.GetState() !== "active")
 			continue;
 
 		const unita = cmpRangeManager.GetEntitiesByPlayer(id);

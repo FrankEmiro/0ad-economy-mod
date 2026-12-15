@@ -2,16 +2,19 @@
 
 An overhaul mod for **0 A.D. Alpha 28** (0.28.0) that adds a real economy to the game while keeping the classic rules intact: with money you get shortcuts and strategic advantages.
 
-**Status: early work in progress (0.0.104).** Tested mainly in single player with the Athenians; network play is only lightly tested. Expect bugs; saved games from other versions may not load.
+**Status: early work in progress (0.0.107).** Tested mainly in single player with the Athenians; network play is only lightly tested. Expect bugs; saved games from other versions may not load.
 
-## Important: the AI does not use the economy
-The computer opponent (the built-in AI) does **not** know the new economy system: it plays the classic game and never uses money, markets, nobles or offices. Teaching the AI all this would be a very large job and is not planned for now.
+## Important: the built-in AI does not use the economy
+The standard computer opponent (Petra) does **not** know the new economy system: it plays the classic game and never uses money, markets, nobles or offices. For it, every economy rule is switched off.
+
+Since 0.0.107 a **custom bot can opt in**: a bot that knows the economy sends the command `{ "type": "economia-bot" }` once at the start of the match (`Engine.PostCommand(PlayerID, { "type": "economia-bot" })`). From then on only that bot is treated like a human player (treasury "denari", wages, King, economy commands). Other AIs are not affected. A first example is lilypoppy's *petrabot_economia* (see the forum thread).
 
 The mod is therefore meant to be played:
 - **against other human players** (network game, everybody with the same mod version), or
-- **in single player with the AI opponents disabled** (for example a map with no AI, or testing alone), to try the economy.
+- **against a bot that supports the economy**, or
+- **in single player with the AI opponents disabled**, to try the economy.
 
-Playing against the AI works, but the AI will not react to the new mechanics, so the game is not balanced that way.
+Playing against the standard AI works, but it will not react to the new mechanics, so the game is not balanced that way.
 
 ## Features
 - Denarii as a resource: a treasury, a purse for every unit, daily pay, food and wood consumption, taxes by category.
