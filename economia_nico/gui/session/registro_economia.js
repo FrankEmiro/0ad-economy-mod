@@ -103,7 +103,8 @@ function economiaAggiornaRegistro()
 	vendita.caption = "Automatic selling: " + (cassa && cassa.vendita ? "on" : "off");
 	vendita.enabled = !!cassa && Engine.GetPlayerID() === g_ViewedPlayer;
 	vendita.tooltip = "With the treasury below 300 denarii the market sells by itself, in lots of 100,\n" +
-		"the most abundant resource, without going below 500. A market is needed.";
+		"the most plentiful resource, never going below 500. Needs a market.\n" +
+		"Workshop goods have their own automatic selling in Trade (Alt+R).";
 
 	ECONOMIA_GRUPPI_TASSA.forEach(([gruppo, , spiega], g) =>
 		ECONOMIA_TASSE.forEach((aliquota, i) =>

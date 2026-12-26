@@ -9,6 +9,12 @@ g_Commands["economia-vendita"] = function(player, cmd, data)
 	Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaImpostaVendita(player, !!cmd.attiva);
 };
 
+// Vendita automatica delle merci: accesa o spenta, ordine di vendita, pezzi da tenere.
+g_Commands["economia-vendita-merci"] = function(player, cmd, data)
+{
+	Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaOrdineVenditaMerci(player, cmd.azione, "" + cmd.gruppo, cmd.valore);
+};
+
 // Il giocatore ordina alle unita' scelte di comprare una quota di campo, magazzino o mercato.
 g_Commands["economia-investi"] = function(player, cmd, data)
 {

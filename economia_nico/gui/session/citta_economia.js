@@ -72,6 +72,7 @@ function economiaAggiornaCitta()
 			cella.caption = alto + "\n" + colorato;
 		}
 	}
+	economiaAggiornaVenditaMerci(stato, elenco);
 	economiaAggiornaScambio(stato, elenco);
 	const tot = stato ? stato.viaggioGruppi : {};
 	for (const colonna of ECONOMIA_COLONNE)
@@ -79,8 +80,8 @@ function economiaAggiornaCitta()
 	const viaggi = stato ? stato.viaggioElenco : [];
 	const rotte = stato && stato.rotte;
 	Engine.GetGUIObjectByName("economiaViaggi").caption =
-		(viaggi.length ? viaggi.slice(0, 5).map(v => v.nome + ": " + v.quanti + " " + v.articolo + (v.verso ? " to " + v.verso : "") +
-			(v.valore ? " (value " + v.valore + ")" : "")).join("\n") + (viaggi.length > 5 ? "\n... and " + (viaggi.length - 5) : "") :
+		(viaggi.length ? viaggi.slice(0, 3).map(v => v.nome + ": " + v.quanti + " " + v.articolo + (v.verso ? " to " + v.verso : "") +
+			(v.valore ? " (value " + v.valore + ")" : "")).join("\n") + (viaggi.length > 3 ? "\n... and " + (viaggi.length - 3) : "") :
 			"No merchant is carrying a load now.") +
 		(rotte && rotte.totale ? "\n\nAutomatic route: " + rotte.auto + " merchants out of " + rotte.totale + "." : "\n\nYou have no merchants yet.");
 	const affari = stato ? stato.affari : [];
@@ -161,4 +162,51 @@ function economiaAggiornaScambio(stato, elenco)
 		"azione": azione, "articolo": articolo.chiave, "quanti": g_EconomiaSel.quanti });
 	compra.onPress = comando("compra");
 	vendi.onPress = comando("vendi");
+}
+
+// Vendita automatica delle merci: una casella per merce (1 = si vende per prima, 2, 3, no = mai).
+const ECONOMIA_AUTO_RISERVE_VISTA = [0, 3, 5, 10, 20];
+const ECONOMIA_AUTO_SPIEGA = ["Never: it stays in storage.", "Priority 1: sold first.", "Priority 2: sold after goods marked 1.", "Priority 3: sold last."];
+
+function economiaOrdineVenditaMerci(azione, gruppo, valore)
+{
+	if (Engine.GetPlayerID() > 0)
+		Engine.PostNetworkCommand({ "type": "economia-vendita-merci", "azione": azione, "gruppo": gruppo, "valore": valore });
+	g_EconomiaCittaQuando = 0;
+}
+
+function economiaAggiornaVenditaMerci(stato, elenco)
+{
+	const auto = stato ? stato.venditaMerci : null;
+	const mio = !!auto && Engine.GetPlayerID() > 0 && g_ViewedPlayer == Engine.GetPlayerID();
+	const acceso = Engine.GetGUIObjectByName("economiaAutoMerci");
+	acceso.caption = "Auto-sell: " + (auto && auto.attiva ? "yes" : "no");
+	economiaStileTasto(acceso, !!auto && auto.attiva);
+	acceso.enabled = mio;
+	acceso.tooltip = "If yes, every 10 seconds each of your cities with a market sells up to 3 surplus items from its storage.\n" +
+		"The numbers on the right say what to sell first. If the price has dropped too far, it waits for it to recover.\nIt never resells what you bought in the last 3 days. Click to change.";
+	acceso.onPress = () => economiaOrdineVenditaMerci("attiva", "", !auto.attiva);
+	for (const colonna of ECONOMIA_COLONNE)
+	{
+		const b = Engine.GetGUIObjectByName("economiaAutoP_" + colonna);
+		const p = auto ? auto.priorita[colonna] : 0;
+		b.caption = p ? "" + p : "no";
+		economiaStileTasto(b, !!auto && auto.attiva && p > 0);
+		b.enabled = mio && auto.attiva;
+		b.tooltip = ECONOMIA_AUTO_SPIEGA[p] +
+			(ECONOMIA_COLONNE_MATERIE.indexOf(colonna) >= 0 ? "\nRaw material: sold in lots of 50, always keeping at least 500." : "") +
+			"\nClick to change: 1, 2, 3, no.";
+		b.onPress = () => economiaOrdineVenditaMerci("priorita", colonna, (p + 1) % 4);
+	}
+	const riserva = Engine.GetGUIObjectByName("economiaAutoRiserva");
+	const tiene = auto ? auto.riserva : 0;
+	riserva.caption = "Keep for my men: " + tiene;
+	riserva.enabled = mio && auto.attiva;
+	riserva.tooltip = "How many items of each good stay in every city for your men and merchants (all levels count together).\nClick to change: 0, 3, 5, 10, 20.";
+	riserva.onPress = () => economiaOrdineVenditaMerci("riserva", "",
+		ECONOMIA_AUTO_RISERVE_VISTA[(ECONOMIA_AUTO_RISERVE_VISTA.indexOf(tiene) + 1) % ECONOMIA_AUTO_RISERVE_VISTA.length]);
+	Engine.GetGUIObjectByName("economiaAutoInfo").caption = !auto ? "" :
+		!auto.attiva ? "Off: goods stay in storage until you or the merchants sell them." :
+		!elenco.some(c => c.conMercato) ? "Automatic selling needs your own market (or dock) in one of your cities." :
+		"Sold automatically: today " + auto.oggi.pezzi + " items for " + auto.oggi.denari + " denarii, yesterday " + auto.ieri.pezzi + " for " + auto.ieri.denari + ".";
 }

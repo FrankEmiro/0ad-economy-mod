@@ -76,7 +76,7 @@
 		<object name="economiaTassa2_3" type="button" size="868 102 950 128" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
 			<action on="Press">economiaScegliTassa(2, 3);</action>
 		</object>
-		<object size="500 160 956 182" type="text" style="ModernLeftLabelText" font="sans-bold-14" ghost="true"><translatableAttribute id="caption">Automatic selling</translatableAttribute></object>
+		<object size="500 160 956 182" type="text" style="ModernLeftLabelText" font="sans-bold-14" ghost="true"><translatableAttribute id="caption">Automatic selling of raw materials</translatableAttribute></object>
 		<object name="economiaVendita" type="button" size="500 190 780 218" style="EcoBottone" font="sans-bold-12" tooltip_style="sessionToolTip" z="1">
 			<action on="Press">economiaCambiaVendita();</action>
 		</object>
@@ -185,7 +185,27 @@
 			<object name="economiaViaggioTot_vestiti" size="826 0 878 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
 			<object name="economiaViaggioTot_gioielli" size="878 0 930 38" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
 		</object>
-		<object size="20 346 100%-20 370">
+		<object size="20 344 100%-20 396">
+			<object name="economiaAutoMerci" type="button" style="EcoBottone" size="0 0 146 24" font="sans-bold-12" tooltip_style="sessionToolTip"/>
+			<object name="economiaAutoP_food" type="button" style="EcoBottone" size="156 0 196 24" font="sans-bold-12" tooltip_style="sessionToolTip"/>
+			<object name="economiaAutoP_wood" type="button" style="EcoBottone" size="208 0 248 24" font="sans-bold-12" tooltip_style="sessionToolTip"/>
+			<object name="economiaAutoP_stone" type="button" style="EcoBottone" size="260 0 300 24" font="sans-bold-12" tooltip_style="sessionToolTip"/>
+			<object name="economiaAutoP_metal" type="button" style="EcoBottone" size="312 0 352 24" font="sans-bold-12" tooltip_style="sessionToolTip"/>
+			<object name="economiaAutoP_pane" type="button" style="EcoBottone" size="364 0 404 24" font="sans-bold-12" tooltip_style="sessionToolTip"/>
+			<object name="economiaAutoP_attrezzi" type="button" style="EcoBottone" size="416 0 456 24" font="sans-bold-12" tooltip_style="sessionToolTip"/>
+			<object name="economiaAutoP_spada" type="button" style="EcoBottone" size="468 0 508 24" font="sans-bold-12" tooltip_style="sessionToolTip"/>
+			<object name="economiaAutoP_lancia" type="button" style="EcoBottone" size="520 0 560 24" font="sans-bold-12" tooltip_style="sessionToolTip"/>
+			<object name="economiaAutoP_scudo" type="button" style="EcoBottone" size="572 0 612 24" font="sans-bold-12" tooltip_style="sessionToolTip"/>
+			<object name="economiaAutoP_arco" type="button" style="EcoBottone" size="624 0 664 24" font="sans-bold-12" tooltip_style="sessionToolTip"/>
+			<object name="economiaAutoP_vino" type="button" style="EcoBottone" size="676 0 716 24" font="sans-bold-12" tooltip_style="sessionToolTip"/>
+			<object name="economiaAutoP_ceramiche" type="button" style="EcoBottone" size="728 0 768 24" font="sans-bold-12" tooltip_style="sessionToolTip"/>
+			<object name="economiaAutoP_medicine" type="button" style="EcoBottone" size="780 0 820 24" font="sans-bold-12" tooltip_style="sessionToolTip"/>
+			<object name="economiaAutoP_vestiti" type="button" style="EcoBottone" size="832 0 872 24" font="sans-bold-12" tooltip_style="sessionToolTip"/>
+			<object name="economiaAutoP_gioielli" type="button" style="EcoBottone" size="884 0 924 24" font="sans-bold-12" tooltip_style="sessionToolTip"/>
+			<object name="economiaAutoRiserva" type="button" style="EcoBottone" size="0 28 146 52" font="sans-bold-12" tooltip_style="sessionToolTip"/>
+			<object name="economiaAutoInfo" size="156 28 100% 52" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true"/>
+		</object>
+		<object size="20 404 100%-20 428">
 			<object size="4 0 100 24" type="text" style="ModernLeftLabelText" font="sans-bold-12" ghost="true"><translatableAttribute id="caption">Buying and selling</translatableAttribute></object>
 			<object name="economiaScambioQ0" type="button" style="EcoBottone" size="104 0 146 24" font="sans-bold-12" tooltip_style="sessionToolTip"/>
 			<object name="economiaScambioQ1" type="button" style="EcoBottone" size="150 0 192 24" font="sans-bold-12" tooltip_style="sessionToolTip"/>
@@ -198,14 +218,14 @@
 			<object name="economiaScambioL2" type="button" style="EcoBottone" size="544 0 616 24" font="sans-bold-12" tooltip_style="sessionToolTip" hidden="true"/>
 			<object name="economiaScambioL3" type="button" style="EcoBottone" size="620 0 692 24" font="sans-bold-12" tooltip_style="sessionToolTip" hidden="true"/>
 			<object name="economiaScambioCompra" type="button" style="EcoBottone" size="702 0 810 24" font="sans-bold-12" tooltip_style="sessionToolTip"><translatableAttribute id="caption">Buy</translatableAttribute></object>
-			<object name="economiaScambioVendi" type="button" style="EcoBottone" size="816 0 924 24" font="sans-bold-12" tooltip_style="sessionToolTip"><translatableAttribute id="caption">Vendi</translatableAttribute></object>
+			<object name="economiaScambioVendi" type="button" style="EcoBottone" size="816 0 924 24" font="sans-bold-12" tooltip_style="sessionToolTip"><translatableAttribute id="caption">Sell</translatableAttribute></object>
 		</object>
-		<object name="economiaScambioInfo" size="24 374 100%-24 406" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true"/>
-		<object size="24 412 956 413" type="image" sprite="color:140 116 64 160" ghost="true"/>
-		<object size="24 420 470 442" type="text" style="ModernLeftLabelText" font="sans-bold-14" ghost="true"><translatableAttribute id="caption">Merchants on the road</translatableAttribute></object>
-		<object name="economiaViaggi" size="24 446 482 586" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true" text_valign="top"/>
-		<object size="500 420 956 442" type="text" style="ModernLeftLabelText" font="sans-bold-14" ghost="true"><translatableAttribute id="caption">Latest deals</translatableAttribute></object>
-		<object name="economiaAffariElenco" size="500 446 956 586" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true" text_valign="top"/>
+		<object name="economiaScambioInfo" size="24 430 100%-24 462" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true"/>
+		<object size="24 466 956 467" type="image" sprite="color:140 116 64 160" ghost="true"/>
+		<object size="24 470 470 492" type="text" style="ModernLeftLabelText" font="sans-bold-14" ghost="true"><translatableAttribute id="caption">Merchants on the road</translatableAttribute></object>
+		<object name="economiaViaggi" size="24 494 482 594" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true" text_valign="top"/>
+		<object size="500 470 956 492" type="text" style="ModernLeftLabelText" font="sans-bold-14" ghost="true"><translatableAttribute id="caption">Latest deals</translatableAttribute></object>
+		<object name="economiaAffariElenco" size="500 494 956 594" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true" text_valign="top"/>
 	</object>
 	<object name="economiaMagazzino" size="0 84 100% 100%" hidden="true">
 		<action on="Tick">economiaAggiornaMerci();</action>

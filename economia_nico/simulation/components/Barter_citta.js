@@ -610,7 +610,7 @@ Barter.prototype.EconomiaStatoCitta = function(giocatore)
 	citta.sort((a, b) => b.mio - a.mio);
 	const viaggio = this.EconomiaInViaggio(giocatore);
 	return { "citta": citta, "affari": this.economiaAffari && this.economiaAffari.get(giocatore) || [],
-		"viaggio": viaggio.righe, "viaggioElenco": viaggio.elenco, "viaggioGruppi": viaggio.gruppi, "articoli": this.EconomiaElencoArticoli(), "mercato": this.EconomiaHaMercato(giocatore), "lavoroAuto": this.EconomiaLavoroAutoAcceso(giocatore), "rotte": this.EconomiaContaRotte(giocatore) };
+		"viaggio": viaggio.righe, "viaggioElenco": viaggio.elenco, "viaggioGruppi": viaggio.gruppi, "articoli": this.EconomiaElencoArticoli(), "venditaMerci": this.EconomiaVenditaMerciStato(giocatore), "mercato": this.EconomiaHaMercato(giocatore), "lavoroAuto": this.EconomiaLavoroAutoAcceso(giocatore), "rotte": this.EconomiaContaRotte(giocatore) };
 };
 
 // ---- Compravendita manuale: il giocatore compra e vende da solo, in una sua citta' con un mercato ----

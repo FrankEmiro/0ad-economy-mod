@@ -554,6 +554,7 @@ Barter.prototype.EconomiaSecondo = function()
 			this.EconomiaGuadagniNuovoGiorno(unita);
 			cassa.ieri = this.EconomiaConti(cmpPlayer, cassa.oggi);
 			cassa.oggi = this.EconomiaGiornata(cmpPlayer);
+			this.EconomiaVenditaMerciGiorno(cassa);
 			this.EconomiaPoliticaGiorno(cmpPlayer);
 		}
 
@@ -590,6 +591,7 @@ Barter.prototype.EconomiaSecondo = function()
 
 		if (this.economiaSecondo % ECONOMIA_VENDITA_OGNI === 0)
 			this.EconomiaVenditaAutomatica(cmpPlayer);
+		this.EconomiaVenditaMerci(cmpPlayer);
 
 		this.EconomiaLavoraOfficine(id);
 		this.EconomiaBotteghe(id);
