@@ -22,6 +22,7 @@ GuiInterface.prototype.GetEntityState = function(player, ent)
 		stato.economiaCorruzione = cmpBarter.EconomiaPrezzoCorruzione(player, ent);
 		stato.economiaOfficina = cmpBarter.EconomiaStatoOfficina(ent);
 		stato.economiaRotta = cmpBarter.EconomiaStatoRotta(ent);
+		stato.economiaAmbasciatore = cmpBarter.EconomiaStatoAmbasciatore(ent);
 		stato.economiaPilota = cmpBarter.EconomiaStatoPilota(player, ent);
 		// Direzione in cui guarda: serve alla visuale ravvicinata.
 		const cmpPosition = Engine.QueryInterface(ent, IID_Position);
@@ -47,6 +48,8 @@ GuiInterface.prototype.ScriptCall = function(player, name, args)
 {
 	if (name === "EconomiaRecluta")
 		return Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaStatoRecluta(player, args.edificio);
+	if (name === "EconomiaTrattative")
+		return Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaTrattative(player);
 	if (name === "EconomiaElenco")
 		return Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaElenco(player);
 	if (name === "EconomiaPopolo")

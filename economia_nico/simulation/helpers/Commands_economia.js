@@ -275,3 +275,10 @@ g_Commands["economia-bot"] = function(player, cmd, data)
 {
 	Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaBotAnnuncia(player);
 };
+
+// Ambasciatore: "dai" e "chiedi" (importo), "tradisci", "espelli", "accetta", "rifiuta", "ritira" e "rilancia" (numero della proposta).
+// L'unita' puo' essere di un altro giocatore (chi ospita): i controlli li fa il gestore.
+g_Commands["economia-ambasciatore"] = function(player, cmd, data)
+{
+	Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaOrdineAmbasciatore(player, cmd.target, cmd.azione, cmd.importo, cmd.numero);
+};

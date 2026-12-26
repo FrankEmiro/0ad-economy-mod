@@ -30,7 +30,7 @@ Barter.prototype.EconomiaOrdineBomba = function(giocatore, unita, x, z)
 		const cmpAI = Engine.QueryInterface(ent, IID_UnitAI);
 		const cmpPos = Engine.QueryInterface(ent, IID_Position);
 		const cmpOwn = Engine.QueryInterface(ent, IID_Ownership);
-		if (!cmpAI || !cmpPos || !cmpPos.IsInWorld() || !cmpOwn || cmpOwn.GetOwner() != giocatore || this.EconomiaEUnDrago(ent))
+		if (!cmpAI || !cmpPos || !cmpPos.IsInWorld() || !cmpOwn || cmpOwn.GetOwner() != giocatore || this.EconomiaEUnDrago(ent) || this.EconomiaAmbasciatoreInPace(ent))
 			continue;
 		const p = cmpPos.GetPosition2D(), dist = Math.hypot(p.x - x, p.y - z);
 		if (dist < distMeglio) { meglio = ent; distMeglio = dist; }

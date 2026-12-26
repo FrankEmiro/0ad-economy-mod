@@ -185,7 +185,7 @@ Barter.prototype.EconomiaOrdineFuoco = function(giocatore, unita, x, z)
 		const cmpUnitAI = Engine.QueryInterface(ent, IID_UnitAI);
 		const cmpPosition = Engine.QueryInterface(ent, IID_Position);
 		const cmpOwnership = Engine.QueryInterface(ent, IID_Ownership);
-		if (!cmpUnitAI || !cmpPosition || !cmpPosition.IsInWorld() || !cmpOwnership || cmpOwnership.GetOwner() != giocatore)
+		if (!cmpUnitAI || !cmpPosition || !cmpPosition.IsInWorld() || !cmpOwnership || cmpOwnership.GetOwner() != giocatore || this.EconomiaAmbasciatoreInPace(ent))
 			continue;
 		// Il drago sputa il fuoco da lontano: si ferma 15 metri prima del punto (altrimenti brucerebbe).
 		let ax = x, az = z;

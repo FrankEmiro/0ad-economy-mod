@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Mod economia: la trattativa con l'ambasciatore. Sta a destra, per non coprire la battaglia. -->
+<object>
+	<!-- Fuori dalla finestra: il Tick deve girare anche quando e' chiusa, per aprirla all'arrivo di una proposta. -->
+	<object size="0 0 1 1" ghost="true">
+		<action on="Tick">economiaAggiornaTrattativa();</action>
+	</object>
+	<object name="economiaFinestraTrattativa" size="100%-400 120 100%-20 380" type="image" sprite="EcoFinestra" hidden="true" z="204">
+		<object size="8 8 100%-8 40" type="image" sprite="EcoTitolo" ghost="true"/>
+		<object size="22 12 240 36" type="text" style="ModernLeftLabelText" font="sans-bold-18" ghost="true">
+			<translatableAttribute id="caption">Negotiation</translatableAttribute>
+		</object>
+		<object type="button" size="100%-108 12 100%-14 36" style="EcoBottone" font="sans-bold-12" z="20">
+			<translatableAttribute id="caption">Close</translatableAttribute>
+			<action on="Press">economiaChiudiTrattativa();</action>
+		</object>
+		<object name="economiaTrattativaTesto" size="16 48 100%-16 116" type="text" style="ModernLabelText" font="sans-14" ghost="true"/>
+		<object name="economiaTrattativaCassa" size="16 118 100%-16 138" type="text" style="ModernLabelText" font="sans-bold-13" ghost="true"/>
+		<object name="economiaTrattativaScelta" size="0 144 100% 180">
+			<object name="economiaTrattativaMeno100" size="16 2 76 32" type="button" style="EcoBottone" font="sans-bold-13"><translatableAttribute id="caption">-100</translatableAttribute>
+				<action on="Press">economiaCambiaImporto(-100);</action>
+			</object>
+			<object name="economiaTrattativaMeno10" size="80 2 130 32" type="button" style="EcoBottone" font="sans-bold-13"><translatableAttribute id="caption">-10</translatableAttribute>
+				<action on="Press">economiaCambiaImporto(-10);</action>
+			</object>
+			<object name="economiaTrattativaImporto" size="134 2 246 32" type="text" style="ModernLabelText" font="sans-bold-16" ghost="true"/>
+			<object name="economiaTrattativaPiu10" size="250 2 300 32" type="button" style="EcoBottone" font="sans-bold-13"><translatableAttribute id="caption">+10</translatableAttribute>
+				<action on="Press">economiaCambiaImporto(10);</action>
+			</object>
+			<object name="economiaTrattativaPiu100" size="304 2 364 32" type="button" style="EcoBottone" font="sans-bold-13"><translatableAttribute id="caption">+100</translatableAttribute>
+				<action on="Press">economiaCambiaImporto(100);</action>
+			</object>
+		</object>
+		<object name="economiaTrattativaA" size="16 192 128 224" type="button" style="EcoBottone" font="sans-bold-14" tooltip_style="sessionToolTip"/>
+		<object name="economiaTrattativaB" size="134 192 246 224" type="button" style="EcoBottone" font="sans-bold-14" tooltip_style="sessionToolTip"/>
+		<object name="economiaTrattativaC" size="252 192 364 224" type="button" style="EcoBottone" font="sans-bold-14" tooltip_style="sessionToolTip"/>
+		<object name="economiaTrattativaNota" size="16 230 100%-16 252" type="text" style="ModernLabelText" font="sans-12" ghost="true"/>
+	</object>
+</object>

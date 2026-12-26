@@ -52,3 +52,22 @@ StatusBars.prototype.AddEconomiaFaccina = function(cmpOverlayRenderer, yoffset)
 		"255 255 255 255");
 	return lato + 0.2;
 };
+
+// La bandiera dell'ambasciatore, sempre visibile: bianca piena se e' neutrale, bianca trasparente se non lo e', rossa se ha tradito.
+StatusBars.prototype.Sprites.splice(StatusBars.prototype.Sprites.indexOf("HealthBar") + 1, 0, "EconomiaBandiera");
+
+StatusBars.prototype.AddEconomiaBandiera = function(cmpOverlayRenderer, yoffset)
+{
+	const cmpBarter = Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter);
+	const dati = cmpBarter.economiaAmbasciatori && cmpBarter.economiaAmbasciatori.get(this.entity);
+	if (!dati)
+		return 0;
+	const lato = +this.template.BarWidth * 0.9;
+	cmpOverlayRenderer.AddSprite(
+		"art/textures/ui/session/icons/" + (dati.traditore ? "bandiera_rossa" : "bandiera_bianca") + ".png",
+		{ "x": -lato / 2, "y": yoffset + 0.1 },
+		{ "x": lato / 2, "y": yoffset + 0.1 + lato },
+		{ "x": 0, "y": +this.template.HeightOffset, "z": 0 },
+		dati.neutrale || dati.traditore ? "255 255 255 255" : "255 255 255 120");
+	return lato + 0.2;
+};

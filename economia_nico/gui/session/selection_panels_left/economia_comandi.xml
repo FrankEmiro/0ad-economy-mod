@@ -306,4 +306,16 @@
 		<object name="economiaRe_tributo_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
 		<action on="Press">economiaRe("tributo");</action>
 	</object>
+	<object name="economiaAmbTratta" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaAmbTratta_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/tratta.png"/>
+		<action on="Press">economiaApriTrattativa();</action>
+	</object>
+	<object name="economiaAmbTradisci" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaAmbTradisci_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/tradisci.png"/>
+		<action on="Press">economiaAmbasciatoreOrdine("tradisci");</action>
+	</object>
+	<object name="economiaAmbEspelli" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
+		<object name="economiaAmbEspelli_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/espelli.png"/>
+		<action on="Press">economiaAmbasciatoreOrdine("espelli");</action>
+	</object>
 </object>

@@ -2,7 +2,7 @@
 
 An overhaul mod for **0 A.D. Alpha 28** (0.28.0) that adds a real economy to the game while keeping the classic rules intact: with money you get shortcuts and strategic advantages.
 
-**Status: early work in progress (0.0.108).** Tested mainly in single player with the Athenians; network play is only lightly tested. Expect bugs; saved games from other versions may not load.
+**Status: early work in progress (0.0.109).** Tested mainly in single player with the Athenians; network play is only lightly tested. Expect bugs; saved games from other versions may not load.
 
 ## Important: the built-in AI does not use the economy
 The standard computer opponent (Petra) does **not** know the new economy system: it plays the classic game and never uses money, markets, nobles or offices. For it, every economy rule is switched off.
@@ -22,6 +22,7 @@ Playing against the standard AI works, but it will not react to the new mechanic
 - Workshops and shops: artisans make bread, tools, clothes, jewellery and weapons at four quality levels.
 - Nobles (bought or appointed), fiefs, subjects, guards, slaves, a King, offices (treasurer, general, judge) and laws.
 - Morale with faces above units, soldiers fight better or worse by mood, a Morale tab.
+- The Ambassador (200 denarii, civic centre, from the first phase): neutral in enemy land, he offers or asks for denarii near the enemy civic centre; both sides must accept. He can be expelled, and with one click he can betray his neutrality.
 - Priests that enchant wild animals and create dragons, hidden bombs, planted trees, mines you build with money.
 - One "Kingdom" window: Alt+E treasury, Alt+R trade, Alt+O production, Alt+U people (Alt+P person card), Politics and Morale tabs.
 - Other hotkeys: Alt+N gift, Alt+J loyalty, Alt+H fire, Alt+Q/Z/M shares, Alt+I faces mode, Alt+A faces category, I close view.

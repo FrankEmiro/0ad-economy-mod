@@ -60,7 +60,8 @@ Barter.prototype.EconomiaCategoria = function(ent)
 		return null;
 	const classi = cmpIdentity.GetClassesList();
 	const e = nome => classi.indexOf(nome) !== -1;
-	if (!e("Unit") || e("Animal"))
+	// L'ambasciatore e' mantenuto dalla corona: niente paga, borsa, consumi o umore.
+	if (!e("Unit") || e("Animal") || e("EconomiaAmbasciatore"))
 		return null;
 	if (e("Ship"))
 		return "nave";
@@ -631,6 +632,7 @@ Barter.prototype.EconomiaSecondo = function()
 	this.EconomiaOrdiniFuocoSecondo();
 	this.EconomiaFuocoSecondo();
 	this.EconomiaBombeSecondo();
+	this.EconomiaAmbasciatoriSecondo();
 	this.EconomiaAlberiSecondo();
 	this.EconomiaIncantiSecondo();
 	this.EconomiaDragoSecondo();
