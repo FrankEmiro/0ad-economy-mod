@@ -2,7 +2,7 @@
 
 An overhaul mod for **0 A.D. Alpha 28** (0.28.0) that adds a real economy to the game while keeping the classic rules intact: with money you get shortcuts and strategic advantages.
 
-**Status: early work in progress (0.0.107).** Tested mainly in single player with the Athenians; network play is only lightly tested. Expect bugs; saved games from other versions may not load.
+**Status: early work in progress (0.0.108).** Tested mainly in single player with the Athenians; network play is only lightly tested. Expect bugs; saved games from other versions may not load.
 
 ## Important: the built-in AI does not use the economy
 The standard computer opponent (Petra) does **not** know the new economy system: it plays the classic game and never uses money, markets, nobles or offices. For it, every economy rule is switched off.

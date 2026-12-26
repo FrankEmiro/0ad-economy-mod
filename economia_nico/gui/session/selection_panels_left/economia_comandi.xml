@@ -125,6 +125,7 @@
 	<object name="economiaPilota" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">
 		<object name="economiaPilota_icona" type="image" ghost="true" size="3 3 33 33" sprite="stretched:session/icons/economia/pilota.png"/>
 		<object name="economiaPilota_scelto" type="image" ghost="true" hidden="true" size="3 3 33 33" sprite="stretched:session/icons/corners.png"/>
+		<object name="economiaPilota_attesa" type="text" ghost="true" hidden="true" size="22 2 34 16" font="sans-bold-14" textcolor="255 210 80" text_align="center" sprite="color:0 0 0 170">!</object>
 		<action on="Press">economiaPilotaCambia();</action>
 	</object>
 	<object name="economiaPilotaLav" type="button" style="iconButton" size="0 0 36 36" hidden="true" tooltip_style="sessionToolTipBottomBold" z="100">

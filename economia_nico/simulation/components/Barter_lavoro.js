@@ -52,6 +52,9 @@ Barter.prototype.EconomiaLavoroAutoSecondo = function()
 			const cmpPos = Engine.QueryInterface(ent, IID_Position);
 			if (!cmpUnitAI || !cmpPos || !cmpPos.IsInWorld() || cmpUnitAI.GetCurrentState().indexOf("IDLE") === -1)
 				continue;
+			// Dove comanda il pilota automatico ci pensa lui: altrimenti finirebbero tutti in bottega e nessuno costruirebbe.
+			if (this.EconomiaPilotaComanda(giocatore, cmpPos.GetPosition2D()))
+				continue;
 			const officina = this.EconomiaOfficinaVicina(giocatore, ent);
 			const dove = officina !== null && Engine.QueryInterface(officina, IID_Position);
 			if (!dove || !dove.IsInWorld() || cmpPos.GetPosition2D().distanceTo(dove.GetPosition2D()) > d.distanzaMassima)

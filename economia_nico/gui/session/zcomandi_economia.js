@@ -276,9 +276,10 @@ function economiaBottonePilota(stati)
 		const senza = centri.some(c => !c.nobile);
 		bottone.enabled = true;
 		bottone.tooltip = (tutti ?
-			"Autopilot ON: the city runs itself (trains men here, opens shops, builds market, forge and houses, sends idle people to work and to dig). Click: turn it off." :
+			"Autopilot ON: the city runs itself (trains men here, opens shops, builds houses, fields, storehouses, market and forge, and moves gatherers where something is missing). Click: turn it off." :
 			"Turn on the autopilot: the city runs itself, within the worker and warrior limits you choose. You can turn it off whenever you like.") +
-			"\n" + (senza ? "WARNING: there is no noble in the city. The autopilot works only when there is one (or the King)." : "Guided by: " + centri[0].nobile + ".");
+			"\n" + (senza ? "WARNING: there is no noble in the city. The autopilot works only when there is one (or the King)." : "Guided by: " + centri[0].nobile + ".") +
+			economiaPilotaMotivi(accesi, senza);
 	}
 	for (const [chi, nome, chiave] of [["Lav", "lavoratori", "lav"], ["Guer", "guerrieri", "guer"]])
 	{
@@ -293,6 +294,20 @@ function economiaBottonePilota(stati)
 	}
 	economiaBottoneStrategia(accesi);
 	economiaBottoneArmate(centri.length > 0);
+}
+
+/** Cosa aspetta il pilota: le righe in fondo alla spiegazione del bottone, e un punto esclamativo sull'icona quando e' in attesa. */
+function economiaPilotaMotivi(accesi, senza)
+{
+	const motivi = [];
+	for (const c of accesi)
+		for (const m of c.motivi || [])
+			if (motivi.indexOf(m) === -1)
+				motivi.push(m);
+	Engine.GetGUIObjectByName("economiaPilota_attesa").hidden = !accesi.length || !motivi.length && !senza;
+	if (!accesi.length || senza)
+		return "";
+	return "\n" + (motivi.length ? "Waiting for: " + motivi.slice(0, 5).join("; ") + "." : "All going well: nothing is blocking it.");
 }
 
 /** "Armate" e "Richiama" sul centro civico: i soldati della citta' marciano in un punto della mappa o tornano a casa. */
