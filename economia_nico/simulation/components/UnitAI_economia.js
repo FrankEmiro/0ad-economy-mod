@@ -41,7 +41,7 @@ UnitAI.prototype.EconomiaDistanzaDalPosto = function(posto)
 {
 	const punto = this.EconomiaPuntoScorta(posto);
 	const qui = Engine.QueryInterface(this.entity, IID_Position);
-	return punto && qui && qui.IsInWorld() ? Math.hypot(qui.GetPosition2D().x - punto.x, qui.GetPosition2D().y - punto.z) : Infinity;
+	return punto && qui && qui.IsInWorld() ? Math.euclidDistance2D(punto.x, punto.z, qui.GetPosition2D().x, qui.GetPosition2D().y) : Infinity;
 };
 
 const economia_MoveToTargetRangeExplicit = UnitAI.prototype.MoveToTargetRangeExplicit;

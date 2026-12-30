@@ -2,19 +2,16 @@
 
 An overhaul mod for **0 A.D. Alpha 28** (0.28.0) that adds a real economy to the game while keeping the classic rules intact: with money you get shortcuts and strategic advantages.
 
-**Status: early work in progress (0.0.110).** Tested mainly in single player with the Athenians; network play is only lightly tested. Expect bugs; saved games from other versions may not load.
+**Status: early work in progress (0.0.111).** Tested mainly in single player with the Athenians; network play is only lightly tested. Expect bugs; saved games from other versions may not load.
 
-## Important: the built-in AI does not use the economy
-The standard computer opponent (Petra) does **not** know the new economy system: it plays the classic game and never uses money, markets, nobles or offices. For it, every economy rule is switched off.
+## Playing against the computer
+Since 0.0.111 the mod includes a computer opponent that **uses the economy**: choose the AI **"Petra Economy (uses denarii)"** in the match setup. It pays and feeds its people, sets taxes, keeps a food reserve, sells its surplus and buys what it needs at the market, hires mercenaries and bribes wounded enemies. It does not use dragons, workshops' special orders, offices, ambassadors or bombs yet. It is based on Petra and on *petrabot_economia* by Felix LilyPoppy (GPL).
 
-Since 0.0.107 a **custom bot can opt in**: a bot that knows the economy sends the command `{ "type": "economia-bot" }` once at the start of the match (`Engine.PostCommand(PlayerID, { "type": "economia-bot" })`). From then on only that bot is treated like a human player (treasury "denari", wages, King, economy commands). Other AIs are not affected. A first example is lilypoppy's *petrabot_economia* (see the forum thread).
+The standard **Petra Bot** still plays the classic game: every economy rule is switched off for it (no wages, no hunger), so that match is not balanced.
 
-The mod is therefore meant to be played:
-- **against other human players** (network game, everybody with the same mod version), or
-- **against a bot that supports the economy**, or
-- **in single player with the AI opponents disabled**, to try the economy.
+Other bots can opt in: send the command `{ "type": "economia-bot" }` once at the start of the match (`Engine.PostCommand(PlayerID, { "type": "economia-bot" })`).
 
-Playing against the standard AI works, but it will not react to the new mechanics, so the game is not balanced that way.
+In a network game with an AI, a player who drops and rejoins may go out of sync (the original Petra has the same limit in our tests).
 
 ## Features
 - Denarii as a resource: a treasury, a purse for every unit, daily pay, food and wood consumption, taxes by category.

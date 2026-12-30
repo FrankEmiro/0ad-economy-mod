@@ -1,0 +1,6 @@
+Petra Economia
+Economy bridge: Felix LilyPoppy (petrabot_economia, December 2026).
+Changes for Economy Mod 0.0.111: announce command, food reserve and earlier farms, earlier town phase,
+training on hold when food or money are short, sale of surplus, food purchases, state saved with the match.
+Based on Petra, the AI of 0 A.D. 0.28 (Wildfire Games and contributors, mainly mimo, based on Aegis by wraitii).
+License: GPL-2.0-or-later (see LICENSE.txt). Not affiliated with or endorsed by Wildfire Games.

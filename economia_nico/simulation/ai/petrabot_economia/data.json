@@ -1,0 +1,7 @@
+{
+  "name": "Petra Economy (uses denarii)",
+  "description": "The computer player that uses the economy of the mod: it pays and feeds its people, sets taxes, trades at the market, hires mercenaries and bribes the wounded. Based on Petra (Wildfire Games) and on the bot by Felix LilyPoppy, GPL.\n\nThe gathering rate depends on the difficulty: Sandbox -58%, Very Easy -44%, Easy -25%, Medium 0%, Hard +25%, Very Hard +56%. Sandbox does not expand nor attack.",
+  "constructor": "PetraBot",
+  "filename": "_petrabot.js",
+  "useShared": true
+}
