@@ -369,7 +369,25 @@ Barter.prototype.EconomiaCambiaPeso = function(giocatore, ent, livello, delta)
 	mix.pesi[gruppo] = pesi;
 	// Si riparte da zero: le nuove percentuali valgono dai prossimi pezzi.
 	mix.fatti[gruppo] = pesi.map(() => 0);
+	this.EconomiaBottegaAMano(ent, gruppo);
 	this.EconomiaRidisegnaBottega(ent);
+};
+
+/** I pesi dei livelli tutti insieme (li usa il pilota); non fa niente se sono gia' quelli. */
+Barter.prototype.EconomiaImpostaPesi = function(ent, gruppo, pesi)
+{
+	if (!this.economiaMix)
+		this.economiaMix = new Map();
+	let mix = this.economiaMix.get(ent);
+	if (!mix)
+	{
+		mix = { "pesi": {}, "fatti": {} };
+		this.economiaMix.set(ent, mix);
+	}
+	if (mix.pesi[gruppo] && mix.pesi[gruppo].every((p, i) => p === pesi[i]))
+		return;
+	mix.pesi[gruppo] = pesi.slice();
+	mix.fatti[gruppo] = pesi.map(() => 0);
 };
 
 /** Il simbolo di una bottega (il nome del file in icons/merci e della bandiera); null se non e' una bottega. Solo lettura. */
@@ -542,6 +560,11 @@ Barter.prototype.EconomiaRinominaOfficina = function(vecchia, nuova)
 		this.economiaProduzione.set(nuova, this.economiaProduzione.get(vecchia));
 		this.economiaProduzione.delete(vecchia);
 	}
+	if (this.EconomiaBottegaScelta(vecchia))
+	{
+		this.EconomiaBottegaAMano(nuova, this.EconomiaBottegaScelta(vecchia));
+		this.EconomiaBottegaAMano(vecchia, null);
+	}
 	if (this.economiaMix && this.economiaMix.has(vecchia))
 	{
 		this.economiaMix.set(nuova, this.economiaMix.get(vecchia));
@@ -582,6 +605,7 @@ Barter.prototype.EconomiaImpostaProdotto = function(giocatore, ent, gruppo)
 		if (apribile || !ECONOMIA_BOTTEGHE_APRIBILI.includes(tipo))
 			return;
 		this.economiaProduzione.delete(ent);
+		this.EconomiaBottegaAMano(ent, "chiudi");
 		this.EconomiaTingiBottega(ent, null);
 		this.EconomiaRidisegnaBottega(ent);
 		return;
@@ -589,6 +613,7 @@ Barter.prototype.EconomiaImpostaProdotto = function(giocatore, ent, gruppo)
 	if (typeof gruppo !== "string" || !ECONOMIA_GRUPPI[tipo].includes(gruppo))
 		return;
 	this.economiaProduzione.set(ent, gruppo);
+	this.EconomiaBottegaAMano(ent, gruppo);
 	if (apribile)
 		this.EconomiaTingiBottega(ent, apribile);
 	this.EconomiaRidisegnaBottega(ent);
@@ -663,13 +688,23 @@ Barter.prototype.EconomiaLavoraOfficine = function(giocatore)
 		scheda.lavoro = Math.min(secondi, (scheda.lavoro || 0) + 1);
 		if (scheda.lavoro < secondi)
 			continue;
-		const scorte = cmpPlayer.GetResourceCounts();
+		let scorte = cmpPlayer.GetResourceCounts();
+		// Le botteghe guidate dal pilota lasciano da parte le materie per costruire.
+		const riserva = this.EconomiaRiservaBottega(giocatore, scheda.officina);
+		if (riserva)
+		{
+			scorte = Object.assign({}, scorte);
+			for (const r in riserva)
+				scorte[r] -= riserva[r];
+		}
 		const merce = this.EconomiaProdotto(scheda.officina, scorte);
 		const ricetta = ECONOMIA_MERCI[merce].ricetta;
 		if (Object.keys(ricetta).some(risorsa => scorte[risorsa] < ricetta[risorsa]))
 		{
 			// Il pezzo resta in attesa; si avvisa al massimo una volta al giorno.
 			const dati = this.EconomiaMagazzinoMerci(giocatore);
+			if (riserva)
+				continue;
 			if (dati.avviso === undefined || this.economiaSecondo - dati.avviso >= 60)
 			{
 				dati.avviso = this.economiaSecondo;

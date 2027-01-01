@@ -31,7 +31,7 @@ g_Commands["economia-mestiere"] = function(player, cmd, data)
 g_Commands["economia-recluta"] = function(player, cmd, data)
 {
 	for (const edificio of (data.entities || []).slice(0, 1))
-		Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaRecluta(player, edificio, cmd.tipo, cmd.quanti, cmd.nobile);
+		Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaRecluta(player, edificio, cmd.tipo, cmd.quanti, cmd.nobile, cmd.modello);
 };
 
 g_Commands["economia-arruola"] = function(player, cmd, data)

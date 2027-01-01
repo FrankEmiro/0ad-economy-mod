@@ -12,14 +12,26 @@
 		<translatableAttribute id="caption">Close</translatableAttribute>
 		<action on="Press">economiaChiudiRecluta();</action>
 	</object>
-	<object size="20 48 100%-20 70" type="text" style="ModernLeftLabelText" font="sans-13" ghost="true">
-		<translatableAttribute id="caption">They arrive at once, for denarii only. Then they receive normal pay.</translatableAttribute>
+	<object name="economiaReclutaPaginaUomini" size="20 45 130 73" type="button" style="EcoBottone" font="sans-bold-13" z="2">
+		<translatableAttribute id="caption">Men</translatableAttribute>
+		<action on="Press">economiaReclutaMostra("uomini");</action>
+	</object>
+	<object name="economiaReclutaPaginaCampioni" size="136 45 246 73" type="button" style="EcoBottone" font="sans-bold-13" z="2">
+		<translatableAttribute id="caption">Champions</translatableAttribute>
+		<action on="Press">economiaReclutaMostra("campioni");</action>
+	</object>
+	<object name="economiaReclutaVuota" size="20 180 100%-20 210" type="text" style="ModernLabelText" font="sans-13" ghost="true" hidden="true">
+		<translatableAttribute id="caption">Your civilization has no champions to recruit.</translatableAttribute>
+	</object>
+	<object size="256 50 100%-16 72" type="text" style="ModernLeftLabelText" font="sans-13" ghost="true">
+		<translatableAttribute id="caption">They arrive at once, for denarii only. Then normal pay.</translatableAttribute>
 	</object>
 	<object size="20 78 100%-20 378">
 		<repeat count="6">
 			<object name="economiaReclutaRiga[n]" size="0 0 100% 46" type="image" sprite="EcoScheda" hidden="true">
-				<object name="economiaReclutaNome[n]" size="12 3 330 24" type="text" style="ModernLeftLabelText" font="sans-bold-14" ghost="true"/>
-				<object name="economiaReclutaCosa[n]" size="12 23 330 43" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true"/>
+				<object name="economiaReclutaRitratto[n]" size="5 3 45 43" type="image" ghost="true"/>
+				<object name="economiaReclutaNome[n]" size="54 3 334 24" type="text" style="ModernLeftLabelText" font="sans-bold-14" ghost="true"/>
+				<object name="economiaReclutaCosa[n]" size="54 23 334 43" type="text" style="ModernLeftLabelText" font="sans-12" ghost="true"/>
 				<object name="economiaReclutaPrezzo[n]" size="330 0 430 100%" type="text" style="ModernLabelText" font="sans-bold-14" ghost="true"/>
 				<object name="economiaReclutaUno[n]" size="438 8 512 38" type="button" style="EcoBottone" font="sans-bold-13" tooltip_style="sessionToolTip" z="2"/>
 				<object name="economiaReclutaCinque[n]" size="518 8 592 38" type="button" style="EcoBottone" font="sans-bold-13" tooltip_style="sessionToolTip" z="2"/>

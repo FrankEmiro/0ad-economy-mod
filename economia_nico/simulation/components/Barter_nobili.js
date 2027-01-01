@@ -100,6 +100,7 @@ Barter.prototype.EconomiaTitolo = function(ent)
 	const aspirante = !!scheda && scheda.carriera === "notabile" && !scheda.nobile;
 	return {
 		"nobile": !!(scheda && scheda.nobile),
+		"carica": scheda && scheda.nobile ? this.EconomiaCaricaDi(Engine.QueryInterface(ent, IID_Ownership)?.GetOwner(), ent) || "" : "",
 		"aspiraTitolo": aspirante,
 		"puoTitolo": aspirante && scheda.borsa >= ECONOMIA_TITOLO_PREZZO &&
 			this.EconomiaPatrimonio(ent) >= ECONOMIA_TITOLO_PATRIMONIO,

@@ -1,5 +1,5 @@
 // Mod economia: pilota automatico della citta'. Il giocatore lo accende sul centro civico e gli da due limiti
-// (lavoratori e guerrieri). Finche' in citta' c'e' un nobile (o il Re), lui la gestisce: fa addestrare uomini nel centro civico
+// (lavoratori e guerrieri). Con un nobile (o il Re) in citta' va a pieno ritmo, senza va piu' piano: fa addestrare uomini nel centro civico
 // fino ai limiti, apre le botteghe, costruisce mercato, fucina e case, manda i disoccupati al lavoro (anche nelle miniere).
 // Il giocatore lo spegne quando vuole. Tutto avviene nella simulazione (uguale su tutti i computer, niente Math.random).
 
@@ -44,7 +44,7 @@ Barter.prototype.economiaPilotaDati = {
 Barter.prototype.economiaPilotaNomi = {
 	"food": "food", "wood": "wood", "stone": "stone", "metal": "metal", "denari": "money in the treasury",
 	"house": "houses", "market": "the market", "forge": "the forge", "barracks": "the barracks", "field": "a field",
-	"storehouse": "a storehouse", "farmstead": "a farmstead"
+	"temple": "the temple", "defense_tower": "a tower", "storehouse": "a storehouse", "farmstead": "a farmstead"
 };
 
 /** Le priorita' del pilota di una citta' (anche per partite salvate prima della strategia). */
@@ -108,7 +108,8 @@ Barter.prototype.EconomiaOrdinePilota = function(giocatore, scelti, azione, delt
 			this.economiaPiloti.set(centro, { "lav": d.lavoratoriInizio, "guer": d.guerrieriInizio, "attesa": 0, "preset": 0,
 					"strat": { "mil": d.preset[0].mil, "com": d.preset[0].com, "mat": d.preset[0].mat, "cib": d.preset[0].cib } });
 			this.EconomiaAvviso(giocatore, "Autopilot on: workers at most " + d.lavoratoriInizio + ", warriors at most " + d.guerrieriInizio + "." +
-				(this.EconomiaPilotaNobile(giocatore, centro) === null ? " It starts when there is a noble in this city." : ""));
+				(this.EconomiaPilotaNobile(giocatore, centro) === null ? " Without a noble in the city it runs more slowly." : ""));
+			this.EconomiaBottegheAlPilota(giocatore, centro);
 		}
 		else if (azione === "off" && p)
 		{
@@ -338,7 +339,7 @@ Barter.prototype.EconomiaPilotaRisorsa = function(centroPos, tipi, ent, risorse)
 	return null;
 };
 
-/** Ogni 5 secondi: ogni citta' con il pilota acceso e un nobile dentro si gestisce da sola. */
+/** Ogni 5 secondi (15 senza un nobile): ogni citta' con il pilota acceso si gestisce da sola. */
 Barter.prototype.EconomiaPilotaSecondo = function()
 {
 	const d = this.economiaPilotaDati;
@@ -372,18 +373,23 @@ Barter.prototype.EconomiaPilotaSecondo = function()
 			this.economiaPiloti.delete(centro);
 			continue;
 		}
-		if (this.EconomiaPilotaNobile(giocatore, centro) !== null)
+		// Senza un nobile (o il Re) la citta' non si ferma: va tre volte piu' piano, e non studia niente di nuovo.
+		const nobile = this.EconomiaPilotaNobile(giocatore, centro) !== null;
+		if (!nobile && !p.senzaNobile)
+			this.EconomiaAvviso(giocatore, (this.economiaCitta?.get(centro)?.nome || "A city") + " has no noble: the autopilot goes on, but more slowly.");
+		p.senzaNobile = !nobile;
+		if (nobile || this.economiaSecondo % (d.ogniSecondi * this.economiaSviluppoDati.senzaNobile) === 0)
 			this.EconomiaPilotaCitta(giocatore, cmpPlayer, p, centro, cmpRange);
 	}
 };
 
-/** Vero se in questo punto comanda un pilota acceso con un nobile in citta' (allora ai liberi ci pensa lui). Solo lettura. */
+/** Vero se in questo punto comanda un pilota acceso (allora ai liberi ci pensa lui). Solo lettura. */
 Barter.prototype.EconomiaPilotaComanda = function(giocatore, pos)
 {
 	if (!this.economiaPiloti || !this.economiaPiloti.size)
 		return false;
 	const centro = this.EconomiaCittaPunto(pos, giocatore);
-	return centro !== null && this.economiaPiloti.has(centro) && this.EconomiaPilotaNobile(giocatore, centro) !== null;
+	return centro !== null && this.economiaPiloti.has(centro);
 };
 
 /** Tutto quello che serve sapere della citta': chi lavora e cosa fa, i soldati, gli edifici, i cantieri, i depositi. Solo lettura. */
@@ -395,7 +401,7 @@ Barter.prototype.EconomiaPilotaConta = function(giocatore, centro, cmpRange)
 	const centri = this.EconomiaCentri(giocatore);
 	const armata = this.economiaArmate && this.economiaArmate.get(centro) || [];
 	const c = { "lavoratori": [], "guerrieri": 0, "genere": { "mischia": 0, "tiro": 0, "cavalleria": 0 },
-		"case": 0, "postiInCorso": 0, "mercato": 0, "fucina": 0, "fucine": [], "apribili": [], "aperte": 0, "campi": 0, "campiEnt": [],
+		"case": 0, "postiInCorso": 0, "mercato": 0, "fucina": 0, "fucine": [], "apribili": [], "aperte": 0, "botteghe": [], "studi": [], "templi": 0, "torri": 0, "campi": 0, "campiEnt": [],
 		"militari": [], "militariInCorso": 0, "magazzini": 0, "fattorie": 0, "depositoInCorso": 0, "depositi": [], "cantieri": [] };
 	for (const ent of cmpRange.GetEntitiesByPlayer(giocatore))
 	{
@@ -479,15 +485,27 @@ Barter.prototype.EconomiaPilotaConta = function(giocatore, centro, cmpRange)
 			++c.fattorie;
 			c.depositoInCorso += cantiere ? 1 : 0;
 		}
+		if (id.HasClass("Temple") || /temple/.test(nome))
+			++c.templi;
+		else if (id.HasClass("StoneTower") || /defense_tower/.test(nome))
+			++c.torri;
 		if (cantiere)
 			continue;
+		if (id.HasClass("Storehouse") || id.HasClass("Farmstead"))
+			c.studi.push(ent);
 		const cmpDeposito = Engine.QueryInterface(ent, IID_ResourceDropsite);
 		if (cmpDeposito)
 			c.depositi.push({ "pos": pos, "tipi": cmpDeposito.GetTypes() });
 		if (this.EconomiaApribile(ent))
-			c.apribili.push(ent);
+		{
+			if (this.EconomiaBottegaScelta(ent) !== "chiudi")
+				c.apribili.push(ent);
+		}
 		else if (this.EconomiaTipoOfficina(ent))
+		{
 			++c.aperte;
+			c.botteghe.push(ent);
+		}
 	}
 	return c;
 };
@@ -651,6 +669,11 @@ Barter.prototype.EconomiaPilotaCitta = function(giocatore, cmpPlayer, p, centro,
 	// 3. Botteghe: apre case e mercati finche' ce n'e' bisogno (una ogni 15 lavoratori, una ogni 5 col commercio al massimo; almeno una).
 	if (c.apribili.length && c.aperte < 1 + Math.floor(nLav / Math.max(5, 15 - 2 * pesi.com)))
 		this.EconomiaCambiaProdotto(giocatore, c.apribili[0]);
+	this.EconomiaPilotaProdotti(giocatore, cmpPlayer, centro, c.botteghe, pesi);
+
+	this.EconomiaPilotaAcquisti(giocatore, cmpPlayer, centro, pesi, servono);
+	if (!p.senzaNobile)
+		this.EconomiaPilotaStudia(giocatore, cmpPlayer, cmpTech, centro, c, nLav);
 
 	// 4. Quanti lavoratori servono su ogni risorsa: priorita' della strategia divisa per la scorta; il triplo dove manca qualcosa.
 	const risorse = this.EconomiaPilotaRisorse(centroPos, c, cmpRange);
@@ -757,10 +780,22 @@ Barter.prototype.EconomiaPilotaCitta = function(giocatore, cmpPlayer, p, centro,
 		voglio.push("market");
 	if (!c.fucina)
 		voglio.push("forge");
+	// Una citta' grande continua a crescere: tempio, torri, seconda fucina e una caserma. Uno solo per volta, e mai prima delle case.
+	if (c.mercato && c.fucina && nLav >= 30 && !c.cantieri.length)
+	{
+		if (!c.templi)
+			voglio.push("temple");
+		else if (c.torri < Math.min(3, Math.floor(nLav / 25)))
+			voglio.push("defense_tower");
+		else if (nLav >= 50 && c.fucina < 2 && pesi.com >= 2)
+			voglio.push("forge");
+		if (nLav >= 40 && p.guer >= 20 && pesi.mil === 2 && !c.militari.length)
+			voglio.push("barracks");
+	}
 	const bloccate = new Set();
 	// Mentre si risparmia per la fase di citta' si costruiscono solo case, campi e depositi.
 	if (fase && !fase.edifici)
-		for (const nome of ["barracks", "forge"])
+		for (const nome of ["barracks", "forge", "temple", "defense_tower"])
 			if (voglio.indexOf(nome) !== -1)
 				voglio.splice(voglio.indexOf(nome), 1);
 	for (const nome of voglio)
@@ -839,7 +874,17 @@ Barter.prototype.EconomiaPilotaCitta = function(giocatore, cmpPlayer, p, centro,
 			--artigiani;
 			liberi.push(u);
 		}
-	const massimoArtigiani = affamati || nLav < d.lavoratoriArtigiani ? 0 : Math.min(c.aperte * 3, Math.floor((nLav - d.lavoratoriArtigiani + 2) * (0.25 + 0.05 * pesi.com)));
+	// Col legno o la pietra finiti le botteghe si fermano: meta' degli artigiani torna a raccogliere.
+	const scarse = cmpPlayer.GetResourceCounts().wood < this.economiaSviluppoDati.riservaMaterie.wood || cmpPlayer.GetResourceCounts().stone < this.economiaSviluppoDati.riservaMaterie.stone;
+	const massimoArtigiani = (scarse ? 0.5 : 1) * this.EconomiaPilotaMassimoArtigiani(c, nLav, pesi, affamati);
+	if (scarse && artigiani > massimoArtigiani + 2 && ora % d.ogniRiordino < d.ogniSecondi)
+		for (const u of c.lavoratori.filter(x => x.artigiano && x.saRaccogliere).slice(0, 2))
+		{
+			this.EconomiaOrdineArtigiano(giocatore, [u.ent], "smetti");
+			u.artigiano = false;
+			--artigiani;
+			liberi.push(u);
+		}
 	const troppi = vogliono();
 	// Prima i liberi, poi chi raccoglie dove ce n'e' piu' del necessario.
 	const candidati = liberi.concat(altri.filter(u => u.cantiere === null && u.raccoglie)
@@ -904,4 +949,11 @@ Barter.prototype.EconomiaPilotaCitta = function(giocatore, cmpPlayer, p, centro,
 		p.prossimoAvviso = ora + d.attesaAvviso;
 		this.EconomiaAvviso(giocatore, "Autopilot waiting: " + gravi.join("; ") + ".");
 	}
+};
+
+/** Quanti artigiani al massimo in questa citta'. Solo lettura. */
+Barter.prototype.EconomiaPilotaMassimoArtigiani = function(c, nLav, pesi, affamati)
+{
+	const d = this.economiaPilotaDati;
+	return affamati || nLav < d.lavoratoriArtigiani ? 0 : Math.min(c.aperte * 3, Math.floor((nLav - d.lavoratoriArtigiani + 2) * (0.25 + 0.05 * pesi.com)));
 };

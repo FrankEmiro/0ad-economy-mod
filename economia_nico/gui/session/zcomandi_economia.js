@@ -277,9 +277,9 @@ function economiaBottonePilota(stati)
 		const senza = centri.some(c => !c.nobile);
 		bottone.enabled = true;
 		bottone.tooltip = (tutti ?
-			"Autopilot ON: the city runs itself (trains men here, opens shops, builds houses, fields, storehouses, market and forge, researches the town phase, trains merchants when you have two markets, and moves gatherers where something is missing). Click: turn it off." :
+			"Autopilot ON: the city runs itself (trains people here, opens shops, builds houses, fields, storehouses, a market, a forge, a temple and towers, researches the town and city phases, trains merchants when you have two markets, and moves gatherers where something is missing). It changes what the workshops make and, when the treasury is full, buys the missing materials. Workshops you set by hand stay as you want them: to give them back to the autopilot, turn it off and on again. Click: turn it off." :
 			"Turn on the autopilot: the city runs itself, within the worker and warrior limits you choose. You can turn it off whenever you like.") +
-			"\n" + (senza ? "WARNING: there is no noble in the city. The autopilot works only when there is one (or the King)." : "Guided by: " + centri[0].nobile + ".") +
+			"\n" + (senza ? "WARNING: there is no noble in the city. The autopilot goes on, but three times slower and without researching upgrades: bring a noble or the King here." : "Guided by: " + centri[0].nobile + ".") +
 			economiaPilotaMotivi(accesi, senza);
 	}
 	for (const [chi, nome, chiave] of [["Lav", "lavoratori", "lav"], ["Guer", "guerrieri", "guer"]])
@@ -311,7 +311,7 @@ function economiaPilotaMotivi(accesi, senza)
 				note.push(n);
 	}
 	Engine.GetGUIObjectByName("economiaPilota_attesa").hidden = !accesi.length || !motivi.length && !senza;
-	if (!accesi.length || senza)
+	if (!accesi.length)
 		return "";
 	return "\n" + (motivi.length ? "Waiting for: " + motivi.slice(0, 5).join("; ") + "." : "All going well: nothing is blocking it.") +
 		(note.length ? "\nDa sapere: " + note.join("; ") + "." : "");

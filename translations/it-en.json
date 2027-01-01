@@ -1238,5 +1238,22 @@
  "I soldati al seguito attaccano: con il tasto 3 vanno dove punta il mirino, con il bottone dritto davanti a te.": "The soldiers following you attack: with key 3 they go where the crosshair points, with the button straight ahead of you.",
  "I soldati al seguito tornano al centro civico più vicino.": "The soldiers following you go back to the nearest civic centre.",
  "Nessun soldato libero qui vicino: chi raccoglie o lavora non lascia il suo posto.": "No free soldiers nearby: those gathering or working do not leave their place.",
- "Non c'e' un centro civico dove ritirarsi.": "There is no civic centre to retreat to."
+ "Non c'e' un centro civico dove ritirarsi.": "There is no civic centre to retreat to.",
+ "Serve prima la ricerca che lo sblocca": "The research that unlocks it comes first",
+ "Serve l'edificio che lo addestra": "You need the building that trains it",
+ "La tua civilta' non ha questo campione": "Your civilization does not have this champion",
+ "il tempio": "the temple",
+ "una torre": "a tower",
+ " Senza un nobile in citta' va piu' piano.": " Without a noble in the city it runs more slowly.",
+ "Una citta'": "A city",
+ " e' senza nobile: il pilota continua, ma piu' piano.": " has no noble: the autopilot goes on, but more slowly.",
+ "Il pilota compra a ": "The autopilot buys in ",
+ "Il pilota automatico ricerca l'ultima fase della citta': poi potrai avere i campioni.": "The autopilot is researching the City Phase: then you can have champions.",
+ "Pilota automatico ACCESO: la citta' si gestisce da sola (addestra uomini qui, apre botteghe, costruisce case, campi, magazzini, mercato, fucina, tempio e torri, ricerca le fasi della citta', addestra mercanti quando hai due mercati, e sposta chi raccoglie dove manca qualcosa). Cambia da solo cosa producono le botteghe e, con la cassa piena, compra le materie che mancano. Le botteghe che hai scelto a mano restano come le vuoi tu: per ridarle al pilota spegnilo e riaccendilo. Clic: lo spegni.": "Autopilot ON: the city runs itself (trains people here, opens shops, builds houses, fields, storehouses, a market, a forge, a temple and towers, researches the town and city phases, trains merchants when you have two markets, and moves gatherers where something is missing). It changes what the workshops make and, when the treasury is full, buys the missing materials. Workshops you set by hand stay as you want them: to give them back to the autopilot, turn it off and on again. Click: turn it off.",
+ "ATTENZIONE: in citta' non c'e' un nobile. Il pilota continua, ma tre volte piu' piano e senza studiare migliorie: porta qui un nobile o il Re.": "WARNING: there is no noble in the city. The autopilot goes on, but three times slower and without researching upgrades: bring a noble or the King here.",
+ "Serve prima: ": "You need: ",
+ "Campioni": "Champions",
+ "La tua civilta' non ha campioni da reclutare.": "Your civilization has no champions to recruit.",
+ "Arrivano subito, solo con i denari. Poi paga normale.": "They arrive at once, for denarii only. Then normal pay.",
+ "Il Re": "The King"
 }

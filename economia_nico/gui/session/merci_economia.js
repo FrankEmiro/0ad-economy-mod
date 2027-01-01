@@ -4,7 +4,7 @@ const ECONOMIA_NOMI_MERCI = { "pane": "Bread", "attrezzi": "Tools", "spada": "Sw
 // Nomi degli oggetti della finestra e dei contatori (spade, scudi e archi hanno il plurale).
 const ECONOMIA_OGGETTO_MERCE = { "pane": "pane", "attrezzi": "attrezzi", "spada": "spade", "lancia": "lance", "scudo": "scudi", "arco": "archi",
 	"vino": "vino", "ceramiche": "ceramiche", "medicine": "medicine", "vestiti": "vestiti", "gioielli": "gioielli" };
-const ECONOMIA_NOMI_RISORSE = { "food": "cibo", "wood": "legna", "metal": "metallo", "stone": "pietra" };
+const ECONOMIA_NOMI_RISORSE = { "food": "food", "wood": "wood", "metal": "metal", "stone": "stone" };
 const ECONOMIA_EFFETTI_MERCI = {
 	"pane": "Anyone with a purse: happiness +6.",
 	"attrezzi": "Civilians: work and build 15% faster.",

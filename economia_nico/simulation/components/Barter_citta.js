@@ -26,10 +26,10 @@ const ECONOMIA_COMMERCIO_MARGINE = 5;        // denari minimi per caricare
 
 // base: denari per unita'; passo: quanto un carico pieno (o un pezzo) muove il prezzo.
 const ECONOMIA_ARTICOLI = {
-	"food":     { "nome": "cibo",     "base": 1,  "merce": false, "passo": 0.08 },
-	"wood":     { "nome": "legna",    "base": 1,  "merce": false, "passo": 0.08 },
-	"stone":    { "nome": "pietra",   "base": 1,  "merce": false, "passo": 0.08 },
-	"metal":    { "nome": "metallo",  "base": 1,  "merce": false, "passo": 0.08 },
+	"food":     { "nome": "food",     "base": 1,  "merce": false, "passo": 0.08 },
+	"wood":     { "nome": "wood",    "base": 1,  "merce": false, "passo": 0.08 },
+	"stone":    { "nome": "stone",   "base": 1,  "merce": false, "passo": 0.08 },
+	"metal":    { "nome": "metal",  "base": 1,  "merce": false, "passo": 0.08 },
 	"pane":     { "nome": "pane",     "base": 14, "merce": true,  "passo": 0.05 },
 	"attrezzi": { "nome": "attrezzi", "base": 22, "merce": true,  "passo": 0.05 }
 };

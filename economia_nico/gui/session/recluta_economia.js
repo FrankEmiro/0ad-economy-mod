@@ -4,6 +4,7 @@ var g_ReclutaEdificio = 0;
 var g_ReclutaNobile = 0;      // 0: nessuna scorta, le reclute restano libere
 var g_ReclutaNobili = [];
 var g_ReclutaQuando = 0;
+var g_ReclutaPagina = "uomini";   // oppure "campioni"
 
 function economiaApriRecluta()
 {
@@ -38,15 +39,25 @@ function economiaAggiornaRecluta()
 		g_ReclutaNobile = 0;
 	Engine.GetGUIObjectByName("economiaReclutaCassa").caption =
 		coloredText("Treasury: " + dati.cassa + " denarii", "240 200 75") + "     Free places: " + dati.posti;
+	const campioni = g_ReclutaPagina == "campioni";
+	Engine.GetGUIObjectByName("economiaReclutaPaginaUomini").enabled = campioni;
+	Engine.GetGUIObjectByName("economiaReclutaPaginaCampioni").enabled = !campioni;
+	const elenco = campioni ? dati.campioni.map(economiaReclutaCampione) : dati.tipi;
+	Engine.GetGUIObjectByName("economiaReclutaVuota").hidden = elenco.length > 0;
 	for (let i = 0; i < 6; ++i)
 	{
-		const tipo = dati.tipi[i];
+		const tipo = elenco[i];
 		const riga = Engine.GetGUIObjectByName("economiaReclutaRiga[" + i + "]");
 		riga.hidden = !tipo;
 		if (!tipo)
 			continue;
 		riga.size = { "left": 0, "top": i * 50, "right": 0, "bottom": i * 50 + 46, "rright": 100 };
 		Engine.GetGUIObjectByName("economiaReclutaNome[" + i + "]").caption = tipo.nome;
+		const ritratto = GetTemplateData(tipo.modello)?.icon;
+		const immagine = Engine.GetGUIObjectByName("economiaReclutaRitratto[" + i + "]");
+		immagine.hidden = !ritratto;
+		if (ritratto)
+			immagine.sprite = "stretched:" + (tipo.bloccato ? "grayscale:" : "") + "session/portraits/" + ritratto;
 		Engine.GetGUIObjectByName("economiaReclutaCosa[" + i + "]").caption =
 			tipo.bloccato ? coloredText(tipo.bloccato, "238 141 107") : tipo.cosa;
 		Engine.GetGUIObjectByName("economiaReclutaPrezzo[" + i + "]").caption = coloredText(tipo.prezzo + " denarii", "240 200 75");
@@ -60,7 +71,7 @@ function economiaAggiornaRecluta()
 				possibili <= 0 ? "Not enough denarii." :
 				"Recruit " + quanti + " (" + quanti * tipo.prezzo + " denarii)" +
 				(possibili < quanti ? ". Now only this many would arrive: " + possibili + "." : ".");
-			bottone.onPress = () => economiaRecluta(tipo.id, quanti);
+			bottone.onPress = () => economiaRecluta(tipo.id, quanti, tipo.modello);
 		}
 	}
 	const scorta = Engine.GetGUIObjectByName("economiaReclutaScorta");
@@ -72,6 +83,26 @@ function economiaAggiornaRecluta()
 		coloredText(nobile.nome + " has a full escort: the soldiers stay free.", "238 141 107") : "";
 }
 
+/** Un campione nella lista: nome e armi dal gioco, e che cosa manca se non si puo' ancora avere. */
+function economiaReclutaCampione(campione)
+{
+	const modello = GetTemplateData(campione.modello);
+	const edificio = campione.edificio && GetTemplateData(campione.edificio);
+	return {
+		"id": "campione", "modello": campione.modello, "prezzo": campione.prezzo,
+		"nome": modello?.name?.generic || "Champion",
+		"cosa": modello?.name?.specific || "Elite soldier",
+		"bloccato": edificio ? "You need: " + edificio.name.generic : campione.bloccato
+	};
+}
+
+function economiaReclutaMostra(pagina)
+{
+	g_ReclutaPagina = pagina;
+	g_ReclutaQuando = 0;
+	economiaAggiornaRecluta();
+}
+
 function economiaReclutaCambiaScorta()
 {
 	const scelte = [0, ...g_ReclutaNobili.map(n => n.id)];
@@ -80,8 +111,8 @@ function economiaReclutaCambiaScorta()
 	economiaAggiornaRecluta();
 }
 
-function economiaRecluta(tipo, quanti)
+function economiaRecluta(tipo, quanti, modello)
 {
 	if (Engine.GetPlayerID() > 0)
-		Engine.PostNetworkCommand({ "type": "economia-recluta", "entities": [g_ReclutaEdificio], "tipo": tipo, "quanti": quanti, "nobile": g_ReclutaNobile });
+		Engine.PostNetworkCommand({ "type": "economia-recluta", "entities": [g_ReclutaEdificio], "tipo": tipo, "quanti": quanti, "nobile": g_ReclutaNobile, "modello": modello });
 }

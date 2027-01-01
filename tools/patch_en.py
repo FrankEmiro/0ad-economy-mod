@@ -13,4 +13,10 @@ PATCH += [
  ("simulation/components/Barter_umore.js", '[20, "scontento", "scontento", 0.85]', '[20, "scontento", "unhappy", 0.85]'),
  ("simulation/components/Barter_umore.js", '"taxes (" + gruppo + ") at "',
   '"taxes (" + ({ "lavoratori": "workers", "mercanti": "merchants", "guerrieri": "warriors" }[gruppo] || gruppo) + ") at "'),
+ ("simulation/components/Barter_citta.js", '"nome": "cibo"', '"nome": "food"'),
+ ("simulation/components/Barter_citta.js", '"nome": "legna"', '"nome": "wood"'),
+ ("simulation/components/Barter_citta.js", '"nome": "pietra"', '"nome": "stone"'),
+ ("simulation/components/Barter_citta.js", '"nome": "metallo"', '"nome": "metal"'),
+ ("simulation/components/Barter_pilota_sviluppo.js", '{ "food": "cibo", "wood": "legna", "stone": "pietra", "metal": "metallo" }', '{ "food": "food", "wood": "wood", "stone": "stone", "metal": "metal" }'),
+ ("gui/session/merci_economia.js", '{ "food": "cibo", "wood": "legna", "metal": "metallo", "stone": "pietra" }', '{ "food": "food", "wood": "wood", "metal": "metal", "stone": "stone" }'),
 ]
