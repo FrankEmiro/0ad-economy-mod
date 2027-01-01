@@ -103,3 +103,12 @@ for (const nome of ["AttackEntitiesByPreference", "RespondToSightedEntities"])
 		return originale.call(this, ents);
 	};
 }
+
+// Chi tiene la parata non risponde da solo ai colpi: decide il giocatore quando abbassarla.
+const economia_RespondToTargetedEntities = UnitAI.prototype.RespondToTargetedEntities;
+UnitAI.prototype.RespondToTargetedEntities = function(ents)
+{
+	if (ents && ents.length && Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaDuelloPara(this.entity))
+		return false;
+	return economia_RespondToTargetedEntities.call(this, ents);
+};

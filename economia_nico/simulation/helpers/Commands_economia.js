@@ -295,5 +295,5 @@ g_Commands["economia-guida"] = function(player, cmd, data)
 	const unita = (data.entities || []).slice(0, 1);
 	if (!unita.length)
 		return;
-	Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaGuidaOrdine(player, unita[0], cmd.azione, +cmd.x, +cmd.z, !!cmd.corre);
+	Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaGuidaOrdine(player, unita[0], cmd.azione, +cmd.x, +cmd.z, !!cmd.corre, +cmd.bersaglio || 0);
 };

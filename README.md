@@ -2,7 +2,7 @@
 
 An overhaul mod for **0 A.D. Alpha 28** (0.28.0) that adds a real economy to the game while keeping the classic rules intact: with money you get shortcuts and strategic advantages.
 
-**Status: early work in progress (0.0.113).** Tested mainly in single player with the Athenians; network play is only lightly tested. Expect bugs; saved games from other versions may not load.
+**Status: early work in progress (0.0.114).** Tested mainly in single player with the Athenians; network play is only lightly tested. Expect bugs; saved games from other versions may not load.
 
 ## Playing against the computer
 Since 0.0.111 the mod includes a computer opponent that **uses the economy**: choose the AI **"Petra Economy (uses denarii)"** in the match setup. It pays and feeds its people, sets taxes, keeps a food reserve, sells its surplus and buys what it needs at the market, hires mercenaries and bribes wounded enemies. Since 0.0.112 it keeps people on stone and metal, reaches the town phase before training more soldiers, may use merchants at Very Easy too, attacks with larger groups and calls its armies home when its civic centre is in danger. It does not use dragons, workshops' special orders, offices, ambassadors or bombs yet. It is based on Petra and on *petrabot_economia* by Felix LilyPoppy (GPL).
@@ -25,6 +25,8 @@ In a network game with an AI, a player who drops and rejoins may go out of sync 
 - Priests that enchant wild animals and create dragons, hidden bombs, planted trees, mines you build with money.
 - One "Kingdom" window: Alt+E treasury, Alt+R trade, Alt+O production, Alt+U people (Alt+P person card), Politics and Morale tabs.
 - **Play from the ground** (since 0.0.113): select any of your units and press **I** (from above, over the shoulder, through their eyes). **WASD** walks, **Shift** runs while they have stamina, **click** does the right action for what is under the crosshair (attack, gather, build; Ctrl+click garrisons), **hold the right button** to look around, **R** straightens the view, **Shift+I** goes back. While you control somebody, the autopilot and the automatic jobs leave that person alone.
+- **Fight from the ground** (since 0.0.114): **hold the click** on an enemy and release it for a heavy blow (up to double damage, once) or, with ranged units, an aimed shot (more accurate, up to +50% damage); **hold Space** to parry: blows from the front do 60% less damage, missiles 40% less. Both cost stamina, and the rules are the same for every player.
+- **Field orders** (since 0.0.114): while you control the King, the general or another noble, keys **1-4** (or the buttons at the top) command the free soldiers nearby: **Follow me, Hold, Charge, Retreat**. Soldiers who are gathering or working stay at their job.
 - Other hotkeys: Alt+N gift, Alt+J loyalty, Alt+H fire, Alt+Q/Z/M shares, Alt+I faces mode, Alt+A faces category, I close-up view.
 
 ## Install

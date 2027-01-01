@@ -178,7 +178,7 @@ handleInputBeforeGui = function(ev, hoveredObject)
 {
 	if (g_EconomiaVisuale)
 	{
-		if (economiaGuidaMouse(ev, hoveredObject))
+		if (economiaGuidaMouse(ev, hoveredObject) || economiaGuidaTasti(ev))
 			return true;
 		if (ev.type === "mousemotion")
 		{

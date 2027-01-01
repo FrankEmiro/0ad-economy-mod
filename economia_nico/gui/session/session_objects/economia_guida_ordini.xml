@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mod economia: ordini ai soldati vicini, per il Re, il generale e i nobili guidati dal basso. -->
+<object name="economiaGuidaOrdini" size="50%-210 134 50%+210 160" hidden="true" z="16">
+	<object name="economiaGuidaOrdine_seguimi" type="button" size="0%+2 0 25%-2 100%" style="EcoBottone" font="sans-bold-13" tooltip_style="sessionToolTip">
+		<translatableAttribute id="caption">1  Follow me</translatableAttribute>
+		<translatableAttribute id="tooltip">Gathers the free soldiers nearby: they escort you and fight beside you. Those gathering or working stay where they are.</translatableAttribute>
+		<action on="Press">economiaGuidaOrdina("seguimi", false);</action>
+	</object>
+	<object name="economiaGuidaOrdine_fermi" type="button" size="25%+2 0 50%-2 100%" style="EcoBottone" font="sans-bold-13" tooltip_style="sessionToolTip">
+		<translatableAttribute id="caption">2  Hold</translatableAttribute>
+		<translatableAttribute id="tooltip">The soldiers following you stop where they are and hold their ground.</translatableAttribute>
+		<action on="Press">economiaGuidaOrdina("fermi", false);</action>
+	</object>
+	<object name="economiaGuidaOrdine_assalto" type="button" size="50%+2 0 75%-2 100%" style="EcoBottone" font="sans-bold-13" tooltip_style="sessionToolTip">
+		<translatableAttribute id="caption">3  Charge</translatableAttribute>
+		<translatableAttribute id="tooltip">The soldiers following you attack: with key 3 they go where the crosshair points, with the button straight ahead of you.</translatableAttribute>
+		<action on="Press">economiaGuidaOrdina("assalto", false);</action>
+	</object>
+	<object name="economiaGuidaOrdine_ritirata" type="button" size="75%+2 0 100%-2 100%" style="EcoBottone" font="sans-bold-13" tooltip_style="sessionToolTip">
+		<translatableAttribute id="caption">4  Retreat</translatableAttribute>
+		<translatableAttribute id="tooltip">The soldiers following you go back to the nearest civic centre.</translatableAttribute>
+		<action on="Press">economiaGuidaOrdina("ritirata", false);</action>
+	</object>
+</object>

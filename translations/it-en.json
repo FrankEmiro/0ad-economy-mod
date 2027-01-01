@@ -1225,5 +1225,18 @@
  "Ha fame": "Hungry",
  "Ne restano %(quanti)s": "%(quanti)s left",
  "WASD cammina, Maiusc corre, clic agisce, tasto destro gira, I cambia vista": "WASD walk, Shift run, click to act, hold right button to look, I next view",
- "WASD cammina, Maiusc corre, I scende ancora, Maiusc+I torna in alto": "WASD walk, Shift run, I goes lower, Shift+I back to normal view"
+ "WASD cammina, Maiusc corre, I scende ancora, Maiusc+I torna in alto": "WASD walk, Shift run, I goes lower, Shift+I back to normal view",
+ "Soldati al seguito %(quanti)s": "Soldiers following %(quanti)s",
+ "In guardia": "On guard",
+ "Spazio para, clic tenuto su un nemico: colpo forte o mira": "Space parries, hold click on an enemy: heavy blow or aimed shot",
+ "1  Seguimi": "1  Follow me",
+ "2  Fermi": "2  Hold",
+ "3  Assalto": "3  Charge",
+ "4  Ritirata": "4  Retreat",
+ "Raduna i soldati liberi qui vicino: ti scortano e combattono accanto a te. Chi raccoglie o lavora resta al suo posto.": "Gathers the free soldiers nearby: they escort you and fight beside you. Those gathering or working stay where they are.",
+ "I soldati al seguito si fermano dove sono e tengono il posto.": "The soldiers following you stop where they are and hold their ground.",
+ "I soldati al seguito attaccano: con il tasto 3 vanno dove punta il mirino, con il bottone dritto davanti a te.": "The soldiers following you attack: with key 3 they go where the crosshair points, with the button straight ahead of you.",
+ "I soldati al seguito tornano al centro civico più vicino.": "The soldiers following you go back to the nearest civic centre.",
+ "Nessun soldato libero qui vicino: chi raccoglie o lavora non lascia il suo posto.": "No free soldiers nearby: those gathering or working do not leave their place.",
+ "Non c'e' un centro civico dove ritirarsi.": "There is no civic centre to retreat to."
 }

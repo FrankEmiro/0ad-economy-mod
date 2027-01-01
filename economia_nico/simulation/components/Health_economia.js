@@ -7,3 +7,11 @@ Health.prototype.Reduce = function(amount)
 		return { "healthChange": 0 };
 	return economia_Reduce.call(this, amount);
 };
+
+// Chi e' guidato e tiene la parata riceve meno danno dai colpi che arrivano davanti (Barter_duello.js).
+const economia_TakeDamage = Health.prototype.TakeDamage;
+Health.prototype.TakeDamage = function(amount, attacker, attackerOwner)
+{
+	const quota = amount && this.hitpoints ? Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaDuelloParato(this.entity, attacker) : 1;
+	return economia_TakeDamage.call(this, amount * quota, attacker, attackerOwner);
+};
