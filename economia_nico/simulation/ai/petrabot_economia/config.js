@@ -116,7 +116,7 @@ export function Config(difficulty = difficultyLevel.MEDIUM, behavior)
 	{
 		"villager": 300,      // should be slightly lower than the citizen soldier one to not get all the food
 		"citizenSoldier": 600,
-		"trader": 1,
+		"trader": 60,	// Economy Mod: merchants are an income, Petra leaves them last (1)
 		"healer": 20,
 		"ships": 1,
 		"house": 250,
@@ -304,7 +304,7 @@ Config.prototype.setConfig = function(gameState)
 	this.Military.popForBarracks1 = Math.min(Math.max(Math.floor(this.Military.popForBarracks1 * this.popScaling), 12), Math.floor(maxPop/5));
 	this.Military.popForBarracks2 = Math.min(Math.max(Math.floor(this.Military.popForBarracks2 * this.popScaling), 45), Math.floor(maxPop*2/3));
 	this.Military.popForForge = Math.min(Math.max(Math.floor(this.Military.popForForge * this.popScaling), 30), Math.floor(maxPop/2));
-	this.Economy.popPhase2 = Math.min(Math.max(Math.floor(this.Economy.popPhase2 * this.popScaling), 20), Math.floor(maxPop/2));
+	this.Economy.popPhase2 = Math.min(Math.max(Math.floor(this.Economy.popPhase2 * this.popScaling), 25), Math.floor(maxPop/2));
 	this.Economy.workPhase3 = Math.min(Math.max(Math.floor(this.Economy.workPhase3 * this.popScaling), 40), Math.floor(maxPop*2/3));
 	this.Economy.workPhase4 = Math.min(Math.max(Math.floor(this.Economy.workPhase4 * this.popScaling), 45), Math.floor(maxPop*2/3));
 	this.Economy.targetNumTraders = Math.round(this.Economy.targetNumTraders * this.popScaling);

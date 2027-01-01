@@ -394,6 +394,37 @@ DefenseManager.prototype.checkEnemyArmies = function(gameState)
 	}
 };
 
+/**
+ * Economy Mod: the enemy army (at least 5 men) near one of our civic centres, or undefined.
+ * Losing the centre means losing the city, the store and the income: it comes before any attack.
+ */
+DefenseManager.prototype.threatenedCentre = function(gameState)
+{
+	const centres = gameState.getOwnEntitiesByClass("CivCentre", true).toEntityArray();
+	return this.armies.find(army => army.foeEntities.length >= 5 && army.foePosition &&
+		centres.some(cc => cc.position() && SquareVectorDistance(cc.position(), army.foePosition) < 14400));
+};
+
+/** Economy Mod: our armies come home when the men left there cannot save the centre. True if somebody was called back. */
+DefenseManager.prototype.recallAttacks = function(gameState)
+{
+	const attackManager = gameState.ai.HQ.attackManager;
+	let recalled = false;
+	for (const attacks of [attackManager.startedAttacks, attackManager.upcomingAttacks])
+		for (const type in attacks)
+			for (let i = 0; i < attacks[type].length; ++i)
+			{
+				const attack = attacks[type][i];
+				// Overseas armies would arrive too late; a plan in preparation has its men at home already.
+				if (attack.overseas || !attack.unitCollection.hasEntities() || attack.state === AttackPlan.STATE_UNEXECUTED)
+					continue;
+				attack.Abort(gameState);
+				attacks[type].splice(i--, 1);
+				recalled = true;
+			}
+	return recalled;
+};
+
 DefenseManager.prototype.assignDefenders = function(gameState)
 {
 	if (!this.armies.length)
@@ -512,6 +543,10 @@ DefenseManager.prototype.assignDefenders = function(gameState)
 				return;
 		}
 	}
+
+	const threat = this.threatenedCentre(gameState);
+	if (threat && armiesNeeding.some(a => a.army === threat))
+		this.recallAttacks(gameState);
 
 	// If shortage of defenders, produce infantry garrisoned in nearest civil center.
 	const armiesPos = [];

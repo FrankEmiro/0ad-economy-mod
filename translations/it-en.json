@@ -1210,5 +1210,13 @@
  " pezzi per ": " items for ",
  " denari, ieri ": " denarii, yesterday ",
  "Vendita automatica delle materie prime": "Automatic selling of raw materials",
- "Vendi": "Sell"
+ "Vendi": "Sell",
+ "ricercare la fase di citta'": "research the town phase",
+ "Il pilota automatico ricerca la fase di citta': poi potra' costruire il mercato.": "The autopilot is researching the town phase: then it can build the market.",
+ "fase di citta': servono altri edifici del villaggio (case, magazzini, caserma)": "town phase: more village buildings are needed (houses, storehouses, barracks)",
+ "addestrare mercanti": "train merchants",
+ "niente mercanti: serve un mercato anche in un'altra citta' (tua o di un alleato)": "no merchants: a market is also needed in another city (yours or an ally's)",
+ " (prima la fase di citta')": " (town phase first)",
+ "\\nDa sapere: ": "\\nGood to know: ",
+ "Pilota automatico ACCESO: la citta' si gestisce da sola (addestra uomini qui, apre botteghe, costruisce case, campi, magazzini, mercato e fucina, ricerca la fase di citta', addestra mercanti quando hai due mercati, e sposta chi raccoglie dove manca qualcosa). Clic: lo spegni.": "Autopilot ON: the city runs itself (trains men here, opens shops, builds houses, fields, storehouses, market and forge, researches the town phase, trains merchants when you have two markets, and moves gatherers where something is missing). Click: turn it off."
 }

@@ -474,7 +474,8 @@ QueueManager.prototype.checkPausedQueues = function(gameState)
 		}
 
 		// Economy Mod: queues held because food or money are short.
-		if (gameState.ai.HQ.economyManager.held[q])
+		// The soldiers of an attack in preparation (plan_...) wait like the others.
+		if (gameState.ai.HQ.economyManager.held[q.indexOf("plan_") == 0 ? "citizenSoldier" : q])
 			toBePaused = true;
 
 		const queue = this.queues[q];

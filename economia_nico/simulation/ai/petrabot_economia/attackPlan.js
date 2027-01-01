@@ -182,13 +182,14 @@ export function AttackPlan(gameState, config, uniqueID, type = AttackPlan.TYPE_D
 	// and lower priority and smaller sizes for easier difficulty levels
 	if (this.Config.difficulty < difficulty.EASY)
 	{
-		priority *= 0.4;
-		variation *= 0.2;
+		// Economy Mod: small groups only feed the enemy (Petra used 0.4 and 0.2 here).
+		priority *= 0.7;
+		variation *= 0.5;
 	}
 	else if (this.Config.difficulty < difficulty.MEDIUM)
 	{
-		priority *= 0.8;
-		variation *= 0.6;
+		priority *= 0.9;
+		variation *= 0.8;
 	}
 
 	if (this.Config.difficulty < difficulty.EASY)
@@ -196,7 +197,7 @@ export function AttackPlan(gameState, config, uniqueID, type = AttackPlan.TYPE_D
 		for (const cat in this.unitStat)
 		{
 			this.unitStat[cat].targetSize = Math.ceil(variation * this.unitStat[cat].targetSize);
-			this.unitStat[cat].minSize = Math.min(this.unitStat[cat].targetSize, Math.min(this.unitStat[cat].minSize, 2));
+			this.unitStat[cat].minSize = Math.min(this.unitStat[cat].targetSize, Math.ceil(0.5 * this.unitStat[cat].minSize));
 			this.unitStat[cat].batchSize = this.unitStat[cat].minSize;
 		}
 	}
@@ -217,6 +218,8 @@ export function AttackPlan(gameState, config, uniqueID, type = AttackPlan.TYPE_D
 		this.unitStat[cat].minSize = Math.ceil(this.Config.popScaling * this.unitStat[cat].minSize);
 	}
 
+	this.enlarge(gameState, type);
+
 	// TODO: there should probably be one queue per type of training building
 	gameState.ai.queueManager.addQueue("plan_" + this.name, priority);
 	gameState.ai.queueManager.addQueue("plan_" + this.name +"_champ", priority+1);
@@ -235,6 +238,34 @@ export function AttackPlan(gameState, config, uniqueID, type = AttackPlan.TYPE_D
 
 	return true;
 }
+
+/**
+ * Economy Mod: the army must be worth the journey. A normal attack aims at half of the soldiers of the strongest enemy
+ * (at most twice the usual size), and it does not wait for ever: see mustStart.
+ */
+AttackPlan.prototype.enlarge = function(gameState, type)
+{
+	this.startTime = gameState.ai.elapsedTime;
+	if (type !== AttackPlan.TYPE_DEFAULT && type !== AttackPlan.TYPE_HUGE_ATTACK)
+		return;
+	let enemies = 0;
+	for (let i = 1; i < gameState.sharedScript.playersData.length; ++i)
+		if (gameState.isPlayerEnemy(i))
+			enemies = Math.max(enemies, gameState.getEnemyUnits(i).filter(filters.byClasses(["Infantry", "Cavalry", "Champion"])).length);
+	let size = 0;
+	for (const cat in this.unitStat)
+		size += this.unitStat[cat].targetSize;
+	// The easier levels look at the enemy less carefully.
+	const share = this.Config.difficulty < difficulty.EASY ? 0.3 : this.Config.difficulty < difficulty.MEDIUM ? 0.4 : 0.5;
+	const factor = Math.min(2, enemies * share / Math.max(size, 1));
+	if (factor > 1)
+		for (const cat in this.unitStat)
+			if (cat != "Hero")
+				this.unitStat[cat].targetSize = Math.ceil(this.unitStat[cat].targetSize * factor);
+};
+
+/** Economy Mod: after this time (seconds) an army with two thirds of its men leaves anyway. */
+AttackPlan.MAX_PREPARATION = 420;
 
 AttackPlan.PREPARATION_FAILED = 0;
 AttackPlan.PREPARATION_KEEP_GOING = 1;
@@ -322,13 +353,17 @@ AttackPlan.prototype.canStart = function()
 	return true;
 };
 
-AttackPlan.prototype.mustStart = function()
+AttackPlan.prototype.mustStart = function(gameState)
 {
 	if (this.isPaused())
 		return false;
 
 	if (!this.canBuildUnits)
 		return this.unitCollection.hasEntities();
+
+	// Economy Mod: nobody leaves while the enemy is at our civic centre.
+	if (this.type !== AttackPlan.TYPE_RAID && gameState.ai.HQ.defenseManager.threatenedCentre(gameState))
+		return false;
 
 	let MaxReachedEverywhere = true;
 	let MinReachedEverywhere = true;
@@ -346,6 +381,15 @@ AttackPlan.prototype.mustStart = function()
 
 	if (MaxReachedEverywhere)
 		return true;
+	if (MinReachedEverywhere && this.type !== AttackPlan.TYPE_RAID &&
+		gameState.ai.elapsedTime > (this.startTime || 0) + AttackPlan.MAX_PREPARATION)
+	{
+		let wanted = 0;
+		for (const unitCat in this.unitStat)
+			wanted += this.unitStat[unitCat].targetSize;
+		if (this.unitCollection.length >= wanted * 2 / 3)
+			return true;
+	}
 	if (MinReachedEverywhere)
 		return this.type === AttackPlan.TYPE_RAID && this.target && this.target.foundationProgress() &&
 		                                             this.target.foundationProgress() > 50;
@@ -501,7 +545,7 @@ AttackPlan.prototype.updatePreparation = function(gameState)
 	}
 
 	// special case: if we've reached max pop, and we can start the plan, start it.
-	if (gameState.getPopulationMax() - gameState.getPopulation() < 5)
+	if (gameState.getPopulationMax() - gameState.getPopulation() < 5 && !gameState.ai.HQ.defenseManager.threatenedCentre(gameState))
 	{
 		let lengthMin = 16;
 		if (gameState.getPopulationMax() < 300)
@@ -528,7 +572,7 @@ AttackPlan.prototype.updatePreparation = function(gameState)
 			return AttackPlan.PREPARATION_FAILED;
 		}
 	}
-	else if (this.mustStart())
+	else if (this.mustStart(gameState))
 	{
 		if (gameState.countOwnQueuedEntitiesWithMetadata("plan", +this.name) > 0)
 		{
@@ -2248,6 +2292,7 @@ AttackPlan.prototype.Serialize = function()
 		"overseas": this.overseas,
 		"paused": this.paused,
 		"maxCompletingTime": this.maxCompletingTime,
+		"startTime": this.startTime,
 		"neededShips": this.neededShips,
 		"unitStat": this.unitStat,
 		"siegeState": this.siegeState,

@@ -683,7 +683,7 @@ TradeManager.prototype.update = function(gameState, events, queues)
 	if (gameState.ai.HQ.canBarter && Resources.GetBarterableCodes().length)
 		this.performBarter(gameState);
 
-	if (this.Config.difficulty <= difficulty.VERY_EASY)
+	if (this.Config.difficulty < difficulty.VERY_EASY)  // Economy Mod: merchants also at Very Easy
 		return;
 
 	if (this.checkEvents(gameState, events))  // true if one market was built or destroyed

@@ -2,10 +2,10 @@
 
 An overhaul mod for **0 A.D. Alpha 28** (0.28.0) that adds a real economy to the game while keeping the classic rules intact: with money you get shortcuts and strategic advantages.
 
-**Status: early work in progress (0.0.111).** Tested mainly in single player with the Athenians; network play is only lightly tested. Expect bugs; saved games from other versions may not load.
+**Status: early work in progress (0.0.112).** Tested mainly in single player with the Athenians; network play is only lightly tested. Expect bugs; saved games from other versions may not load.
 
 ## Playing against the computer
-Since 0.0.111 the mod includes a computer opponent that **uses the economy**: choose the AI **"Petra Economy (uses denarii)"** in the match setup. It pays and feeds its people, sets taxes, keeps a food reserve, sells its surplus and buys what it needs at the market, hires mercenaries and bribes wounded enemies. It does not use dragons, workshops' special orders, offices, ambassadors or bombs yet. It is based on Petra and on *petrabot_economia* by Felix LilyPoppy (GPL).
+Since 0.0.111 the mod includes a computer opponent that **uses the economy**: choose the AI **"Petra Economy (uses denarii)"** in the match setup. It pays and feeds its people, sets taxes, keeps a food reserve, sells its surplus and buys what it needs at the market, hires mercenaries and bribes wounded enemies. Since 0.0.112 it keeps people on stone and metal, reaches the town phase before training more soldiers, may use merchants at Very Easy too, attacks with larger groups and calls its armies home when its civic centre is in danger. It does not use dragons, workshops' special orders, offices, ambassadors or bombs yet. It is based on Petra and on *petrabot_economia* by Felix LilyPoppy (GPL).
 
 The standard **Petra Bot** still plays the classic game: every economy rule is switched off for it (no wages, no hunger), so that match is not balanced.
 
@@ -21,6 +21,7 @@ In a network game with an AI, a player who drops and rejoins may go out of sync 
 - Morale with faces above units, soldiers fight better or worse by mood, a Morale tab.
 - The Ambassador (200 denarii, civic centre, from the first phase): neutral in enemy land, he offers or asks for denarii near the enemy civic centre; both sides must accept. He can be expelled, and with one click he can betray his neutrality.
 - Automatic selling of workshop goods (on by default, Trade tab, Alt+R): choose what to sell first and how many items to keep for your men.
+- Autopilot for each city with a noble (civic centre panel): houses, fields, shops, workers and soldiers up to your limits; since 0.0.112 it also researches the town phase and, when you have markets in two cities, trains merchants.
 - Priests that enchant wild animals and create dragons, hidden bombs, planted trees, mines you build with money.
 - One "Kingdom" window: Alt+E treasury, Alt+R trade, Alt+O production, Alt+U people (Alt+P person card), Politics and Morale tabs.
 - Other hotkeys: Alt+N gift, Alt+J loyalty, Alt+H fire, Alt+Q/Z/M shares, Alt+I faces mode, Alt+A faces category, I close view.

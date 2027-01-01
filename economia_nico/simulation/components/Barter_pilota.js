@@ -158,6 +158,7 @@ Barter.prototype.EconomiaStatoPilota = function(giocatore, ent)
 		"passo": this.economiaPilotaDati.passo,
 		"nobile": nobile === null ? "" : this.economiaUnita.get(nobile).nome,
 		"motivi": p && p.motivi ? p.motivi.slice() : [],
+		"note": p && p.note ? p.note.slice() : [],
 		"mil": p ? (p.strat || this.economiaPilotaDati.preset[0]).mil : 0,
 		"com": p ? (p.strat || this.economiaPilotaDati.preset[0]).com : 0,
 		"mat": p ? (p.strat || this.economiaPilotaDati.preset[0]).mat : 0,
@@ -534,7 +535,7 @@ Barter.prototype.EconomiaPilotaCitta = function(giocatore, cmpPlayer, p, centro,
 	const nLav = c.lavoratori.length;
 	const pesi = this.EconomiaPilotaPesi(p, cmpPlayer, nLav, c.guerrieri);
 	// Perche' il pilota e' fermo (si legge sul bottone) e quali risorse servono subito (chi raccoglie ci va per primo).
-	const motivi = [], gravi = [], servono = new Set();
+	const motivi = [], gravi = [], note = [], servono = new Set();
 	const manca = (cosa, risorse, grave) =>
 	{
 		const testo = cosa + ": not enough " + risorse.map(r => nomi[r] || r).join(", ");
@@ -568,9 +569,23 @@ Barter.prototype.EconomiaPilotaCitta = function(giocatore, cmpPlayer, p, centro,
 			gravi.push(testo);
 	}
 
+	// La fase di citta' apre il mercato: quando i lavoratori bastano il pilota mette da parte il costo e la ricerca da solo.
+	const cmpProduzione = Engine.QueryInterface(centro, IID_ProductionQueue);
+	const fase = !c.mercato && !permesso("market") ? this.EconomiaPilotaFase(cmpPlayer, cmpTech, centro, nLav, p.lav) : null;
+	const costoFase = fase && !fase.edifici ? fase.costo : {};
+	if (fase && !fase.edifici)
+	{
+		if (fase.manca.length)
+			manca("research the town phase", fase.manca);
+		else if (cmpProduzione && !cmpProduzione.HasQueuedProduction() && cmpProduzione.AddItem(fase.tech, "technology", 1))
+			this.EconomiaAvviso(giocatore, "The autopilot is researching the town phase: then it can build the market.");
+	}
+	else if (fase)
+		note.push("town phase: more village buildings are needed (houses, storehouses, barracks)");
+
 	// 2. Addestra: caserme e simili fanno i soldati migliori (il centro civico ci pensa solo se non ce ne sono).
 	const cibo = cmpPlayer.GetResourceCounts().food;
-	const affamati = cibo < pop * d.ciboPerAbitante, viveri = pop * (pesi.mil >= 4 && nLav >= d.lavoratoriGuerra ? d.ciboPerGuerra : d.ciboPerSoldati), pochiViveri = cibo < viveri;
+	const affamati = cibo < pop * d.ciboPerAbitante, viveri = pop * (pesi.mil >= 4 && nLav >= d.lavoratoriGuerra ? d.ciboPerGuerra : d.ciboPerSoldati), pochiViveri = cibo < viveri + (costoFase.food || 0);
 	const cassaBassa = cmpPlayer.GetResourceCounts().denari < pop * (pesi.mil >= 4 ? 3 : d.denariPerSoldati);
 	let mancaMil = mancaGuer;
 	if (mancaGuer > 0 && nLav >= Math.min(p.lav, d.lavoratoriPrima) && (pochiViveri || cassaBassa))
@@ -581,7 +596,6 @@ Barter.prototype.EconomiaPilotaCitta = function(giocatore, cmpPlayer, p, centro,
 	if (pesi.mil >= 3 && p.guer > 0 && ora % 30 < 5 && c.fucine.length)
 		this.EconomiaPilotaMigliora(cmpPlayer, c.fucine[0]);
 	const cmpTrainer = Engine.QueryInterface(centro, IID_Trainer);
-	const cmpProduzione = Engine.QueryInterface(centro, IID_ProductionQueue);
 	if (cmpTrainer && cmpProduzione && !cmpProduzione.HasQueuedProduction() && posti)
 	{
 		const mancaG = c.militari.length || pochiViveri || cassaBassa ? 0 : mancaGuer;
@@ -600,6 +614,8 @@ Barter.prototype.EconomiaPilotaCitta = function(giocatore, cmpPlayer, p, centro,
 		const daParte = { "food": pop * (nLav < d.lavoratoriPrima ? d.ciboPerAbitante : d.ciboCittaGrande) };
 		for (const r in costoCasa)
 			daParte[r] = (daParte[r] || 0) + costoCasa[r];
+		for (const r in costoFase)
+			daParte[r] = (daParte[r] || 0) + costoFase[r];
 		for (const g of gruppi)
 		{
 			if (g.quanti <= 0 || g.chi === "guerrieri" && mancaLav > 0 && nLav < d.lavoratoriPrima)
@@ -610,7 +626,7 @@ Barter.prototype.EconomiaPilotaCitta = function(giocatore, cmpPlayer, p, centro,
 			// Anche meno di 5 alla volta, se le scorte non bastano; il costo della prossima casa resta da parte.
 			const costo = this.EconomiaPilotaCosto(giocatore, modello);
 			let quanti = Math.min(5, g.quanti, posti);
-			const riserva = r => r === "food" && g.chi === "guerrieri" ? viveri : daParte[r] || 0;
+			const riserva = r => r === "food" && g.chi === "guerrieri" ? viveri + (costoFase.food || 0) : daParte[r] || 0;
 			for (const r in costo)
 				quanti = Math.min(quanti, Math.floor(((scorte[r] || 0) - riserva(r)) / costo[r]));
 			if (quanti > 0)
@@ -620,6 +636,16 @@ Barter.prototype.EconomiaPilotaCitta = function(giocatore, cmpPlayer, p, centro,
 			}
 			manca(g.testo, Object.keys(costo).filter(r => (scorte[r] || 0) - riserva(r) < costo[r]), true);
 		}
+	}
+
+	// I mercanti si addestrano al mercato, uno per volta, quando ci sono due citta' fra cui commerciare.
+	if (c.mercato && nLav >= Math.min(p.lav, d.lavoratoriPrima))
+	{
+		const esito = this.EconomiaPilotaMercanti(giocatore, cmpPlayer, centro, pesi.com, cmpPlayer.GetPopulationLimit() - cmpPlayer.GetPopulationCount());
+		if (esito && esito.manca)
+			manca("train merchants", esito.manca);
+		else if (esito && esito.nota)
+			note.push(esito.nota);
 	}
 
 	// 3. Botteghe: apre case e mercati finche' ce n'e' bisogno (una ogni 15 lavoratori, una ogni 5 col commercio al massimo; almeno una).
@@ -708,7 +734,8 @@ Barter.prototype.EconomiaPilotaCitta = function(giocatore, cmpPlayer, p, centro,
 
 	// 6. Costruzioni in ordine di bisogno. Chi non si puo' pagare aspetta e nessun altro consuma la risorsa che gli manca.
 	const voglio = [];
-	if (serveCasa)
+	// Una casa in piu' anche quando i posti bastano, se alla fase di citta' mancano edifici.
+	if (serveCasa || fase && fase.edifici && casa && !c.case && !c.depositoInCorso)
 		voglio.push("house");
 	const quote = vogliono();
 	const selvatico = risorse.filter(r => r.tipo === "food" && !r.campo && !r.carne && r.deposito <= 60).reduce((n, r) => n + r.posti, 0);
@@ -731,6 +758,11 @@ Barter.prototype.EconomiaPilotaCitta = function(giocatore, cmpPlayer, p, centro,
 	if (!c.fucina)
 		voglio.push("forge");
 	const bloccate = new Set();
+	// Mentre si risparmia per la fase di citta' si costruiscono solo case, campi e depositi.
+	if (fase && !fase.edifici)
+		for (const nome of ["barracks", "forge"])
+			if (voglio.indexOf(nome) !== -1)
+				voglio.splice(voglio.indexOf(nome), 1);
 	for (const nome of voglio)
 	{
 		const modello = permesso(nome);
@@ -858,13 +890,14 @@ Barter.prototype.EconomiaPilotaCitta = function(giocatore, cmpPlayer, p, centro,
 			chi.raccoglie = verso;
 		}
 	if (cassaBassa && !c.mercato)
-		motivi.unshift("the treasury is running dry: a market is needed to sell" + (permesso("market") ? "" : " (research the town phase first)"));
+		motivi.unshift("the treasury is running dry: a market is needed to sell" + (permesso("market") ? "" : " (town phase first)"));
 	for (const t of servono)
 		if (t in raccolgono && !risorse.some(r => r.tipo === t))
 			motivi.push("not found near the city: " + nomi[t]);
 
 	// 9. Spiega: i motivi stanno sul bottone; quello che blocca la crescita per 30 secondi di fila diventa anche un avviso, ogni tanto.
 	p.motivi = motivi.slice(0, 4);
+	p.note = note;
 	p.fermo = gravi.length ? (p.fermo || 0) + d.ogniSecondi : 0;
 	if (p.fermo >= 30 && ora >= (p.prossimoAvviso || 0))
 	{

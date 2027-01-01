@@ -14,7 +14,7 @@ import { ConstructionPlan } from "simulation/ai/petrabot_economia/queueplanBuild
  *   POOR  (less than 2 days of wages): taxes 25 %, stop training new soldiers.
  *   NORMAL:                            taxes 10 %, train normally.
  *   RICH  (more than 4 days of wages): no taxes, buy missing resources at the market.
- *   WAR   (attacked, or rich and attacking): no taxes on warriors, hire mercenaries if money allows.
+ *   WAR   (enemies at home, or an attack on the march): no taxes on warriors, hire mercenaries if money allows.
  *
  * Food comes first: people eat every day, so the bot keeps a reserve, builds farms early,
  * stops training when food is short, reaches the town phase early and sells its surplus.
@@ -48,6 +48,9 @@ const FOOD = [
 	["Siege", 4], ["Cavalry", 6], ["Infantry", 4], ["Human", 3]
 ];
 const FOOD_DAYS = 6;       // food reserve we aim at, in days
+// From the town phase on somebody is always on stone and metal while the stock is low (they pay for the phases, the upgrades, the champions and the siege engines).
+const MINE_SHARE = { "stone": 0.08, "metal": 0.14 };
+const MINE_STOCK = 400;    // below this stock the minimum share of miners applies
 const FOOD_DAYS_MIN = 2;   // below this we stop training: with a small stock food costs more than a wage
 const SELL_KEEP = 300;     // never sell below this stock
 const SELL_AMOUNT = 100;
@@ -153,13 +156,13 @@ EconomyManager.prototype.dailyWages = function(gameState)
 	return total;
 };
 
-/** True if we are defending or preparing an attack. */
+/** True if enemies are at home or one of our armies is on the march (a plan still in preparation is not war). */
 EconomyManager.prototype.atWar = function(gameState)
 {
 	const HQ = gameState.ai.HQ;
 	if (HQ.defenseManager.armies.length)
 		return true;
-	return Object.values(HQ.attackManager.upcomingAttacks).some(attacks => attacks.length > 0);
+	return Object.values(HQ.attackManager.startedAttacks).some(attacks => attacks.length > 0);
 };
 
 /** Logs the situation only when it changes (poor / normal / rich, at war or not). */
@@ -245,6 +248,16 @@ EconomyManager.prototype.addConsumption = function(gameState, rates)
 	rates.food += day.food / 60 + Math.max(0, day.food * FOOD_DAYS - stock.food) / 40;
 	rates.wood += day.wood / 60;
 	rates[MONEY] = 0;  // nobody can gather denarii
+
+	// In the village phase the starting stock is enough, and food decides how fast we grow.
+	if (gameState.currentPhase() < 2)
+		return;
+	// The missing food reserve is worth more than everything else together: without a minimum nobody would ever mine.
+	const scarce = stock.food < day.food * RESERVE_DAYS;
+	const total = rates.food + rates.wood + rates.stone + rates.metal;
+	for (const res in MINE_SHARE)
+		if (stock[res] < MINE_STOCK)
+			rates[res] = Math.max(rates[res], total * MINE_SHARE[res] * (scarce ? 0.5 : 1));
 };
 
 /**
@@ -255,9 +268,12 @@ EconomyManager.prototype.holdTraining = function(gameState, treasury, wages)
 {
 	const day = this.dailyConsumption(gameState);
 	const hungry = gameState.getPopulation() > 15 && gameState.getResources().food < day.food * FOOD_DAYS_MIN;
+	// The town phase opens the market: while we save for it the soldiers wait.
+	const saving = gameState.currentPhase() == 1 && !!gameState.ai.HQ.phasing && !gameState.ai.HQ.defenseManager.armies.length &&
+		!gameState.isResearching(gameState.getPhaseName(2));
 	const hold = {
 		"villager": hungry || treasury < wages * 0.5,
-		"citizenSoldier": hungry || treasury < wages * POOR_DAYS
+		"citizenSoldier": hungry || saving || treasury < wages * POOR_DAYS
 	};
 	for (const name in hold)
 	{
