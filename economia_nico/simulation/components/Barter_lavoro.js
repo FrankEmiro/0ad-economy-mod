@@ -46,7 +46,7 @@ Barter.prototype.EconomiaLavoroAutoSecondo = function()
 			if (mandati >= d.massimoPerGiro)
 				break;
 			const scheda = this.economiaUnita.get(ent);
-			if (!scheda || scheda.nobile || !this.EconomiaPuoArtigiano(ent))
+			if (!scheda || scheda.nobile || this.EconomiaGuidato(ent) || !this.EconomiaPuoArtigiano(ent))
 				continue;
 			const cmpUnitAI = Engine.QueryInterface(ent, IID_UnitAI);
 			const cmpPos = Engine.QueryInterface(ent, IID_Position);

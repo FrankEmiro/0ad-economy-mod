@@ -215,7 +215,7 @@ Barter.prototype.EconomiaControllaSudditi = function(giocatore, unita)
 			++liberati;
 			continue;
 		}
-		if (scheda.legame !== "guardia")
+		if (scheda.legame !== "guardia" || this.EconomiaGuidato(ent))
 			continue;
 		// Una guardia che ha finito un altro ordine torna alla scorta.
 		const cmpUnitAI = Engine.QueryInterface(ent, IID_UnitAI);
@@ -326,7 +326,7 @@ Barter.prototype.EconomiaSignoreAttaccato = function(signore, aggressore)
 	{
 		const accorre = suddito.legame === "suddito" || suddito.legame === "schiavo" && this.EconomiaBenNutrito(suddito);
 		const qui = accorre && Engine.QueryInterface(ent, IID_Position);
-		if (!qui || !qui.IsInWorld() || qui.GetPosition2D().distanceTo(la.GetPosition2D()) > ECONOMIA_RAGGIO_DIFESA)
+		if (!qui || !qui.IsInWorld() || this.EconomiaGuidato(ent) || qui.GetPosition2D().distanceTo(la.GetPosition2D()) > ECONOMIA_RAGGIO_DIFESA)
 			continue;
 		const cmpUnitAI = Engine.QueryInterface(ent, IID_UnitAI);
 		if (cmpUnitAI && cmpUnitAI.order?.type !== "Attack" && cmpUnitAI.CanAttack(aggressore))

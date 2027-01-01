@@ -24,6 +24,7 @@ GuiInterface.prototype.GetEntityState = function(player, ent)
 		stato.economiaRotta = cmpBarter.EconomiaStatoRotta(ent);
 		stato.economiaAmbasciatore = cmpBarter.EconomiaStatoAmbasciatore(ent);
 		stato.economiaPilota = cmpBarter.EconomiaStatoPilota(player, ent);
+		stato.economiaGuida = cmpBarter.EconomiaStatoGuida(ent);
 		// Direzione in cui guarda: serve alla visuale ravvicinata.
 		const cmpPosition = Engine.QueryInterface(ent, IID_Position);
 		if (cmpPosition && cmpPosition.IsInWorld())

@@ -170,7 +170,7 @@ Barter.prototype.EconomiaRotteSecondo = function(unita)
 	this.EconomiaRottaPrepara();
 	for (const ent of unita)
 	{
-		if (!Engine.QueryInterface(ent, IID_Trader) || this.economiaRotteManuali.has(ent))
+		if (!Engine.QueryInterface(ent, IID_Trader) || this.economiaRotteManuali.has(ent) || this.EconomiaGuidato(ent))
 			continue;
 		const nuova = this.economiaRotteNuove.get(ent);
 		if (nuova)

@@ -2,7 +2,7 @@
 
 An overhaul mod for **0 A.D. Alpha 28** (0.28.0) that adds a real economy to the game while keeping the classic rules intact: with money you get shortcuts and strategic advantages.
 
-**Status: early work in progress (0.0.112).** Tested mainly in single player with the Athenians; network play is only lightly tested. Expect bugs; saved games from other versions may not load.
+**Status: early work in progress (0.0.113).** Tested mainly in single player with the Athenians; network play is only lightly tested. Expect bugs; saved games from other versions may not load.
 
 ## Playing against the computer
 Since 0.0.111 the mod includes a computer opponent that **uses the economy**: choose the AI **"Petra Economy (uses denarii)"** in the match setup. It pays and feeds its people, sets taxes, keeps a food reserve, sells its surplus and buys what it needs at the market, hires mercenaries and bribes wounded enemies. Since 0.0.112 it keeps people on stone and metal, reaches the town phase before training more soldiers, may use merchants at Very Easy too, attacks with larger groups and calls its armies home when its civic centre is in danger. It does not use dragons, workshops' special orders, offices, ambassadors or bombs yet. It is based on Petra and on *petrabot_economia* by Felix LilyPoppy (GPL).
@@ -24,7 +24,8 @@ In a network game with an AI, a player who drops and rejoins may go out of sync 
 - Autopilot for each city with a noble (civic centre panel): houses, fields, shops, workers and soldiers up to your limits; since 0.0.112 it also researches the town phase and, when you have markets in two cities, trains merchants.
 - Priests that enchant wild animals and create dragons, hidden bombs, planted trees, mines you build with money.
 - One "Kingdom" window: Alt+E treasury, Alt+R trade, Alt+O production, Alt+U people (Alt+P person card), Politics and Morale tabs.
-- Other hotkeys: Alt+N gift, Alt+J loyalty, Alt+H fire, Alt+Q/Z/M shares, Alt+I faces mode, Alt+A faces category, I close view.
+- **Play from the ground** (since 0.0.113): select any of your units and press **I** (from above, over the shoulder, through their eyes). **WASD** walks, **Shift** runs while they have stamina, **click** does the right action for what is under the crosshair (attack, gather, build; Ctrl+click garrisons), **hold the right button** to look around, **R** straightens the view, **Shift+I** goes back. While you control somebody, the autopilot and the automatic jobs leave that person alone.
+- Other hotkeys: Alt+N gift, Alt+J loyalty, Alt+H fire, Alt+Q/Z/M shares, Alt+I faces mode, Alt+A faces category, I close-up view.
 
 ## Install
 1. Download the `.pyromod` file from the Releases page and double-click it (0 A.D. opens its mod installer), **or** copy the `economia_nico` folder into your 0 A.D. user mods folder:

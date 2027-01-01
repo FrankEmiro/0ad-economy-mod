@@ -90,3 +90,16 @@ UnitAI.prototype.FaceTowardsTarget = function(target)
 	// In formazione tutti guardano dove guarda il nobile.
 	cmpUnitMotion.FaceTowardsPoint(qui.GetPosition2D().x + 10 * punto.sin, qui.GetPosition2D().y + 10 * punto.cos);
 };
+
+// Chi e' guidato con i tasti (vedi Barter_guida.js) non parte da solo verso i nemici che vede e non scappa:
+// decide il giocatore. Se viene colpito si difende come sempre.
+for (const nome of ["AttackEntitiesByPreference", "RespondToSightedEntities"])
+{
+	const originale = UnitAI.prototype[nome];
+	UnitAI.prototype[nome] = function(ents)
+	{
+		if (ents && ents.length && Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaGuidaUbbidisce(this.entity))
+			return false;
+		return originale.call(this, ents);
+	};
+}

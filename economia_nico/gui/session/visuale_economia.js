@@ -1,8 +1,9 @@
 // Mod economia: visuale ravvicinata su una propria unita'.
 // Con il tasto I si passa: dall'alto da vicino -> alle spalle -> con i suoi occhi -> visuale normale.
-// Restando sull'unita' ci si guarda attorno: frecce, WASD o Q/E per girare e inclinare,
-// tasto centrale del mouse tenuto premuto per trascinare, rotella per la distanza, R per raddrizzare.
-// Si cambia solo la telecamera: la partita non viene toccata.
+// Restando sull'unita' ci si guarda attorno: frecce o Q/E per girare e inclinare, tasto destro o centrale
+// del mouse tenuto premuto per trascinare, rotella per la distanza, R per raddrizzare.
+// WASD muove l'uomo e Maiuscolo lo fa correre: vedi guida_economia.js.
+// Qui si cambia solo la telecamera: la partita non viene toccata.
 
 // distanza dall'unita' (metri), inclinazione verso il basso (gradi) e limiti entro cui si puo' cambiare
 const ECONOMIA_VISUALI = [
@@ -13,6 +14,7 @@ const ECONOMIA_VISUALI = [
 const ECONOMIA_GIRO_TASTI = 2.0;       // radianti al secondo, come la telecamera normale
 const ECONOMIA_INCLINA_TASTI = 60;     // gradi al secondo
 const ECONOMIA_GIRO_MOUSE = 0.008;     // radianti per punto trascinato
+const ECONOMIA_TURNO = 200;            // millisecondi di un turno di gioco
 const ECONOMIA_ALTEZZA_OCCHI = 4;      // come la visuale in prima persona del gioco
 
 var g_EconomiaVisuale = null;
@@ -40,6 +42,7 @@ function economiaCambiaVisuale()
 			"attuale": null
 		};
 		economiaRaddrizza();
+		economiaGuidaInizia();
 		economiaScalaFaccine(ECONOMIA_VISUALI[0].faccine);
 		Engine.CameraFollow(0);
 		Engine.GameView_SetConstrainCameraEnabled(false);
@@ -62,6 +65,7 @@ function economiaRaddrizza()
 {
 	const visuale = ECONOMIA_VISUALI[g_EconomiaVisuale.modo];
 	g_EconomiaVisuale.giro = 0;
+	g_EconomiaVisuale.libera = false;
 	g_EconomiaVisuale.inclinazione = visuale.inclinazione;
 	g_EconomiaVisuale.distanza = visuale.distanza;
 }
@@ -90,14 +94,19 @@ function economiaLeggiTasti(secondi)
 		return economiaRaddrizza();
 	const premuto = (...nomi) => nomi.some(economiaTasto) ? 1 : 0;
 	// Stessi versi della telecamera normale.
-	const giro = premuto("camera.rotate.cw", "camera.right") - premuto("camera.rotate.ccw", "camera.left");
-	const inclina = premuto("camera.rotate.down", "camera.down") - premuto("camera.rotate.up", "camera.up");
+	// I tasti che muovono l'uomo (WASD) per il gioco sono anche quelli della telecamera: qui vale solo il passo.
+	const gira = (tasto, passo) => premuto(tasto) && !premuto(passo) ? 1 : 0;
+	const giro = (premuto("camera.rotate.cw") || gira("camera.right", "economia.guida.destra")) -
+		(premuto("camera.rotate.ccw") || gira("camera.left", "economia.guida.sinistra"));
+	const inclina = (premuto("camera.rotate.down") || gira("camera.down", "economia.guida.indietro")) -
+		(premuto("camera.rotate.up") || gira("camera.up", "economia.guida.avanti"));
 	economiaGira(giro * ECONOMIA_GIRO_TASTI * secondi, inclina * ECONOMIA_INCLINA_TASTI * secondi);
 }
 
 function economiaChiudiVisuale()
 {
 	const prima = g_EconomiaVisuale.prima;
+	economiaGuidaFinisce();
 	g_EconomiaVisuale = null;
 	economiaScalaFaccine(1);
 	Engine.CameraFollow(0);
@@ -119,21 +128,29 @@ function economiaAggiornaVisuale(millisecondi)
 		return;
 	}
 	economiaLeggiTasti(Math.min(millisecondi, 100) / 1000);
+	economiaGuidaTick(stato, millisecondi);
 
+	// La posizione arriva una volta per turno di gioco: la telecamera percorre il tratto nel tempo di un turno,
+	// come fa il modello disegnato, cosi' l'uomo resta fermo al suo posto nell'inquadratura.
 	const direzione = visuale.giraConUnita ? stato.economiaAngolo : 0;
-	const meta = { "x": stato.position.x, "y": stato.position.y, "z": stato.position.z, "angolo": direzione };
+	const p = stato.position;
 	let a = g_EconomiaVisuale.attuale;
 	if (!a)
-		a = g_EconomiaVisuale.attuale = meta;
-	else
+		a = g_EconomiaVisuale.attuale = { "x": p.x, "y": p.y, "z": p.z, "angolo": direzione, "da": p, "a": p, "fatto": 1 };
+	if (a.a.x !== p.x || a.a.z !== p.z || a.a.y !== p.y)
 	{
-		// Movimento morbido: la posizione dell'unita' arriva a scatti, una volta per turno di gioco.
-		const f = 1 - Math.exp(-Math.min(millisecondi, 100) / 180);
-		a.x += (meta.x - a.x) * f;
-		a.y += (meta.y - a.y) * f;
-		a.z += (meta.z - a.z) * f;
-		const giro = Math.atan2(Math.sin(meta.angolo - a.angolo), Math.cos(meta.angolo - a.angolo));
-		a.angolo += giro * f / 2;
+		a.da = { "x": a.x, "y": a.y, "z": a.z };
+		a.a = p;
+		a.fatto = 0;
+	}
+	a.fatto = Math.min(1, a.fatto + millisecondi * (Engine.GetSimRate() || 1) / ECONOMIA_TURNO);
+	for (const asse of ["x", "y", "z"])
+		a[asse] = a.da[asse] + (a.a[asse] - a.da[asse]) * a.fatto;
+	// Mentre si guida la telecamera guarda dove vuole il giocatore; altrimenti segue chi cammina da solo.
+	if (!g_EconomiaVisuale.libera)
+	{
+		const giro = Math.atan2(Math.sin(direzione - a.angolo), Math.cos(direzione - a.angolo));
+		a.angolo += giro * (1 - Math.exp(-Math.min(millisecondi, 100) / 180)) / 2;
 	}
 
 	const inclinazione = g_EconomiaVisuale.inclinazione * Math.PI / 180;
@@ -161,6 +178,8 @@ handleInputBeforeGui = function(ev, hoveredObject)
 {
 	if (g_EconomiaVisuale)
 	{
+		if (economiaGuidaMouse(ev, hoveredObject))
+			return true;
 		if (ev.type === "mousemotion")
 		{
 			if (g_EconomiaMouse && economiaTasto("camera.pan"))

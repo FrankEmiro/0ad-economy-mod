@@ -288,3 +288,12 @@ g_Commands["economia-ambasciatore"] = function(player, cmd, data)
 {
 	Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaOrdineAmbasciatore(player, cmd.target, cmd.azione, cmd.importo, cmd.numero);
 };
+
+// Guida dal basso: un solo uomo, mosso con i tasti. Chi e' in formazione ne esce, come con un ordine dato a lui solo.
+g_Commands["economia-guida"] = function(player, cmd, data)
+{
+	const unita = (data.entities || []).slice(0, 1);
+	if (!unita.length)
+		return;
+	Engine.QueryInterface(SYSTEM_ENTITY, IID_Barter).EconomiaGuidaOrdine(player, unita[0], cmd.azione, +cmd.x, +cmd.z, !!cmd.corre);
+};

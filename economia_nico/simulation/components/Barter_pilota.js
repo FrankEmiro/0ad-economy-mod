@@ -417,7 +417,7 @@ Barter.prototype.EconomiaPilotaConta = function(giocatore, centro, cmpRange)
 		if (cmpUnitAI)
 		{
 			const sch = this.economiaUnita.get(ent);
-			if (!sch || sch.nobile || id.HasClass("Trader"))
+			if (!sch || sch.nobile || id.HasClass("Trader") || this.EconomiaGuidato(ent))
 				continue;
 			const categoria = this.EconomiaCategoria(ent);
 			if (categoria === "civile" && !sch.carriera)

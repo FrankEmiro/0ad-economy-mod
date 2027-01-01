@@ -1218,5 +1218,12 @@
  "niente mercanti: serve un mercato anche in un'altra citta' (tua o di un alleato)": "no merchants: a market is also needed in another city (yours or an ally's)",
  " (prima la fase di citta')": " (town phase first)",
  "\\nDa sapere: ": "\\nGood to know: ",
- "Pilota automatico ACCESO: la citta' si gestisce da sola (addestra uomini qui, apre botteghe, costruisce case, campi, magazzini, mercato e fucina, ricerca la fase di citta', addestra mercanti quando hai due mercati, e sposta chi raccoglie dove manca qualcosa). Clic: lo spegni.": "Autopilot ON: the city runs itself (trains men here, opens shops, builds houses, fields, storehouses, market and forge, researches the town phase, trains merchants when you have two markets, and moves gatherers where something is missing). Click: turn it off."
+ "Pilota automatico ACCESO: la citta' si gestisce da sola (addestra uomini qui, apre botteghe, costruisce case, campi, magazzini, mercato e fucina, ricerca la fase di citta', addestra mercanti quando hai due mercati, e sposta chi raccoglie dove manca qualcosa). Clic: lo spegni.": "Autopilot ON: the city runs itself (trains men here, opens shops, builds houses, fields, storehouses, market and forge, researches the town phase, trains merchants when you have two markets, and moves gatherers where something is missing). Click: turn it off.",
+ "Stai guidando %(nome)s": "You are controlling %(nome)s",
+ "Vita %(ora)s/%(massimo)s": "Health %(ora)s/%(massimo)s",
+ "Borsa %(denari)s denari": "Purse %(denari)s denarii",
+ "Ha fame": "Hungry",
+ "Ne restano %(quanti)s": "%(quanti)s left",
+ "WASD cammina, Maiusc corre, clic agisce, tasto destro gira, I cambia vista": "WASD walk, Shift run, click to act, hold right button to look, I next view",
+ "WASD cammina, Maiusc corre, I scende ancora, Maiusc+I torna in alto": "WASD walk, Shift run, I goes lower, Shift+I back to normal view"
 }
